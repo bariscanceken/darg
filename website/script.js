@@ -1,19 +1,10 @@
-// Theme button: cycles light / dark and remembers the choice in this browser. Without a saved choice the system
-// setting applies (style.css).
+// Page chrome: the nav gets its hairline once the page scrolls, and the footer shows this year. The site is dark only
+// (Vantage theme, style.css), so there is no theme button any more.
 (function () {
-  var root = document.documentElement;
-  var button = document.getElementById("theme-btn");
-
-  function isDark() {
-    if (root.dataset.theme) return root.dataset.theme === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  }
-
-  button.addEventListener("click", function () {
-    var next = isDark() ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("darg-theme", next); } catch (e) {}
-  });
+  var nav = document.querySelector("[data-nav]");
+  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
@@ -67,7 +58,7 @@
       link.target = "_blank";
       link.rel = "noopener";
       item.appendChild(link);
-      item.appendChild(document.createTextNode(" · resmî web sitesi, bilgi tarihini kontrol edin"));
+      item.appendChild(document.createTextNode(", resmî web sitesi; bilgi tarihini kontrol edin"));
     } else if (source.tur === "il_karti") {
       item.appendChild(document.createTextNode("İl bilgi kartı (AFAD il afet planından derlendi)"));
     } else {
@@ -82,7 +73,7 @@
       } else {
         item.appendChild(document.createTextNode(title));
       }
-      if (source.sayfa) item.appendChild(document.createTextNode(" · " + source.sayfa));
+      if (source.sayfa) item.appendChild(document.createTextNode(", " + source.sayfa));
     }
     return item;
   }
@@ -90,11 +81,9 @@
   function feedback(answer, box) {
     var bar = el("div", "rate");
     bar.appendChild(el("span", null, "Cevap işinize yaradı mı?"));
-    var good = el("button", null, "👍");
-    var bad = el("button", null, "👎");
+    var good = el("button", null, "Evet");
+    var bad = el("button", null, "Hayır");
     good.type = bad.type = "button";
-    good.setAttribute("aria-label", "İyi cevap");
-    bad.setAttribute("aria-label", "Kötü cevap");
     bar.appendChild(good);
     bar.appendChild(bad);
     var status = bar.appendChild(el("span"));
