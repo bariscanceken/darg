@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../edge/offline_card.dart';
+import '../edge/offline_store.dart';
 import '../library.dart';
 import '../theme.dart';
+import '../widgets/vantage.dart';
 import 'document_viewer_screen.dart';
 
 /// All AFAD source documents: read online, download for offline use, search the downloads without internet.
@@ -137,8 +140,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: c.surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: c.border),
+                borderRadius: BorderRadius.circular(kRadius),
+                border: Border.all(color: c.rule),
               ),
               child: Row(
                 children: [
@@ -146,13 +149,17 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'İnternet yok: yalnız indirdiğiniz belgeler açılabilir. Asistan da internetsiz çalışmaz.',
+                      OfflineStore.instance.isInstalled
+                          ? 'İnternet yok: yalnız indirdiğiniz belgeler açılabilir. Soruları telefondaki çevrimdışı '
+                                'asistan cevaplar.'
+                          : 'İnternet yok: yalnız indirdiğiniz belgeler açılabilir. Asistan da internetsiz çalışmaz.',
                       style: TextStyle(color: c.text, height: 1.4),
                     ),
                   ),
                 ],
               ),
             ),
+          if (OfflineStore.instance.canInstall && query.isEmpty) const OfflinePackCard(),
           if (_store.canDownload && query.isEmpty && catalog.core.isNotEmpty) _corePackage(catalog.core),
           TextField(
             onChanged: (value) => setState(() => _filter = value),
@@ -160,7 +167,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
               hintText: 'Belge ya da il ara',
               prefixIcon: const Icon(Icons.search),
               isDense: true,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             ),
           ),
           const SizedBox(height: 8),
@@ -180,8 +186,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 key: PageStorageKey('${entry.key}-${query.isNotEmpty}'),
                 initiallyExpanded: query.isNotEmpty || entry.value.first.category == 'vatandas_rehberi',
                 tilePadding: const EdgeInsets.symmetric(horizontal: 4),
-                title: Text(entry.key, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
-                subtitle: Text('${entry.value.length} belge', style: TextStyle(color: c.muted, fontSize: 12.5)),
+                title: Text(
+                  entry.key,
+                  style: displayStyle(19, color: c.text, weight: FontWeight.w400),
+                ),
+                subtitle: Text(
+                  '${entry.value.length} belge',
+                  style: TextStyle(color: c.muted, fontSize: 12.5, fontFeatures: tabularFigures),
+                ),
                 children: [for (final doc in entry.value) _docTile(doc)],
               ),
             ),
@@ -196,52 +208,71 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final busy = core.any((d) => _store.progress.containsKey(d.id));
     final total = core.fold<int>(0, (sum, d) => sum + d.size);
     final complete = done == core.length;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: complete ? c.afad : c.accent.withValues(alpha: 0.6)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                complete ? Icons.offline_pin_rounded : Icons.library_books_outlined,
-                color: complete ? c.afad : c.accent,
-              ),
-              const SizedBox(width: 10),
-              const Expanded(
-                child: Text('Temel rehberler paketi', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            '${core.length} belge · ${formatBytes(total)} · İlk 72 Saat, Psikolojik İlk Yardım, Toplanma Alanları, '
-            'Afet Çantası ve diğer vatandaş rehberleri. İnternet yokken de okunabilir.',
-            style: TextStyle(color: c.muted, fontSize: 13.5, height: 1.4),
-          ),
-          const SizedBox(height: 12),
-          if (busy) ...[
-            LinearProgressIndicator(value: done / core.length, minHeight: 6, borderRadius: BorderRadius.circular(3)),
-            const SizedBox(height: 6),
-            Text('İndiriliyor: $done / ${core.length}', style: TextStyle(color: c.muted, fontSize: 13)),
-          ] else if (complete)
-            Text(
-              'Telefonunuzda ✓',
-              style: TextStyle(color: c.afad, fontWeight: FontWeight.w600),
-            )
-          else
-            FilledButton.icon(
-              onPressed: _catalog!.offline ? null : () => _downloadCore(core),
-              icon: const Icon(Icons.download_rounded),
-              label: Text(done == 0 ? 'Paketi indir' : 'Kalanları indir (${core.length - done})'),
+    Widget figure(String value, String label) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          style: displayStyle(30, color: c.text).copyWith(fontFeatures: tabularFigures),
+        ),
+        Text(label, style: TextStyle(color: c.muted, fontSize: 12.5)),
+      ],
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: TickFrame(
+        fill: c.surface,
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  complete ? Icons.offline_pin_rounded : Icons.library_books_outlined,
+                  color: complete ? c.afad : c.muted,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text('Temel rehberler paketi', style: displayStyle(22, color: c.text)),
+                ),
+              ],
             ),
-        ],
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                figure('${core.length}', 'belge'),
+                Container(width: 1, height: 40, color: c.rule, margin: const EdgeInsets.symmetric(horizontal: 18)),
+                figure(formatBytes(total), 'toplam boyut'),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Text(
+              'İlk 72 Saat, Psikolojik İlk Yardım, Toplanma Alanları, Afet Çantası ve diğer vatandaş rehberleri. '
+              'İnternet yokken de okunabilir.',
+              style: TextStyle(color: c.textSoft, fontSize: 13.5, height: 1.45, fontWeight: FontWeight.w300),
+            ),
+            const SizedBox(height: 14),
+            if (busy) ...[
+              LinearProgressIndicator(value: done / core.length, minHeight: 4),
+              const SizedBox(height: 6),
+              Text(
+                'İndiriliyor: $done / ${core.length}',
+                style: TextStyle(color: c.muted, fontSize: 13, fontFeatures: tabularFigures),
+              ),
+            ] else if (complete)
+              Text(
+                'Telefonunuzda ✓',
+                style: TextStyle(color: c.afad, fontWeight: FontWeight.w500),
+              )
+            else
+              FilledButton.icon(
+                onPressed: _catalog!.offline ? null : () => _downloadCore(core),
+                icon: const Icon(Icons.download_rounded),
+                label: Text(done == 0 ? 'Paketi indir' : 'Kalanları indir (${core.length - done})'),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -342,7 +373,6 @@ class _DownloadsTabState extends State<_DownloadsTab> {
             hintText: 'İndirilen belgelerde ara (internetsiz)',
             prefixIcon: const Icon(Icons.manage_search_rounded),
             isDense: true,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
         const SizedBox(height: 10),
@@ -356,9 +386,12 @@ class _DownloadsTabState extends State<_DownloadsTab> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
               title: Text(
                 '${hit.doc.title} · s. ${hit.page}',
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
               ),
-              subtitle: Text(hit.snippet, style: TextStyle(color: c.text, fontSize: 13.5, height: 1.4)),
+              subtitle: Text(
+                hit.snippet,
+                style: TextStyle(color: c.textSoft, fontSize: 13.5, height: 1.45, fontWeight: FontWeight.w300),
+              ),
               onTap: () => widget.onOpen(hit.doc, page: hit.page),
             ),
         ] else ...[

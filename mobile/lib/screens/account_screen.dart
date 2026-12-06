@@ -43,12 +43,8 @@ class _LoginOrApply extends StatelessWidget {
   }
 }
 
-InputDecoration _decoration(String label, {String? hint, IconData? icon}) => InputDecoration(
-  labelText: label,
-  hintText: hint,
-  prefixIcon: icon == null ? null : Icon(icon),
-  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-);
+InputDecoration _decoration(String label, {String? hint, IconData? icon}) =>
+    InputDecoration(labelText: label, hintText: hint, prefixIcon: icon == null ? null : Icon(icon));
 
 void _snack(BuildContext context, String text) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -288,7 +284,10 @@ class _Panel extends StatelessWidget {
             title: Row(
               children: [
                 Flexible(
-                  child: Text(account.orgName, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  child: Text(
+                    account.orgName,
+                    style: displayStyle(20, color: c.text, weight: FontWeight.w400),
+                  ),
                 ),
                 const SizedBox(width: 6),
                 Icon(Icons.verified_rounded, size: 18, color: c.afad),
@@ -327,16 +326,10 @@ class _Panel extends StatelessWidget {
   Widget _action(BuildContext context, IconData icon, String label, VoidCallback onTap) {
     final c = context.colors;
     return Card(
-      color: c.surface,
-      elevation: 0,
       margin: const EdgeInsets.only(bottom: 10),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: c.border),
-      ),
       child: ListTile(
-        leading: Icon(icon, color: c.accent),
-        title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        leading: Icon(icon, color: c.textSoft),
+        title: Text(label),
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       ),
@@ -458,11 +451,7 @@ class _ComposePostScreenState extends State<ComposePostScreen> {
                   child: TextFormField(
                     controller: _district,
                     enabled: _province != null,
-                    decoration: InputDecoration(
-                      labelText: 'İlçe (isteğe bağlı)',
-                      isDense: true,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
+                    decoration: InputDecoration(labelText: 'İlçe (isteğe bağlı)', isDense: true),
                   ),
                 ),
               ],
@@ -520,7 +509,7 @@ const statusNames = {
 
 Color statusColor(DargPalette c, String status) => switch (status) {
   'yayinda' => c.afad,
-  'beklemede' => c.accent,
+  'beklemede' => c.textSoft,
   _ => c.emergency,
 };
 
@@ -590,15 +579,15 @@ class _MyPostsScreenState extends State<MyPostsScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: statusColor(c, post.status).withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(6),
+                              borderRadius: BorderRadius.circular(kRadius),
+                              border: Border.all(color: statusColor(c, post.status)),
                             ),
                             child: Text(
                               statusNames[post.status] ?? post.status,
                               style: TextStyle(
                                 color: statusColor(c, post.status),
                                 fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),

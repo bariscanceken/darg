@@ -200,12 +200,10 @@ class _Message extends StatelessWidget {
   }
 }
 
+/// A warning is red; every other kind is told apart by its icon and name, so lime keeps meaning "found".
 Color kindColor(DargPalette c, String kind) => switch (kind) {
   'uyari' => c.emergency,
-  'saglik' => c.afad,
-  'toplanma' => c.web,
-  'yardim' => c.accent,
-  _ => c.muted,
+  _ => c.textSoft,
 };
 
 IconData kindIcon(String kind) => switch (kind) {
@@ -232,8 +230,8 @@ class PostCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 12, 6, 6),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: c.border),
+        borderRadius: BorderRadius.circular(kRadius),
+        border: Border.all(color: c.rule),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,7 +240,10 @@ class PostCard extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(6)),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(kRadius),
+                  border: Border.all(color: color.withValues(alpha: 0.6)),
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -250,7 +251,7 @@ class PostCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       post.kindName,
-                      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600),
+                      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w400),
                     ),
                   ],
                 ),
@@ -272,12 +273,18 @@ class PostCard extends StatelessWidget {
           const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: Text(post.title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, height: 1.3)),
+            child: Text(
+              post.title,
+              style: displayStyle(21, color: c.text, weight: FontWeight.w400, height: 1.2),
+            ),
           ),
           const SizedBox(height: 6),
           Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: SelectableText(post.body, style: TextStyle(fontSize: 15, height: 1.5, color: c.text)),
+            child: SelectableText(
+              post.body,
+              style: TextStyle(fontSize: 15, height: 1.5, color: c.textSoft, fontWeight: FontWeight.w300),
+            ),
           ),
           const SizedBox(height: 10),
           Row(
@@ -288,7 +295,7 @@ class PostCard extends StatelessWidget {
                 child: Text(
                   post.orgName ?? '',
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
                 ),
               ),
               Text(
@@ -345,12 +352,7 @@ class _ProvincePickerState extends State<ProvincePicker> {
             child: TextField(
               autofocus: false,
               onChanged: (value) => setState(() => _query = value),
-              decoration: InputDecoration(
-                hintText: 'İl ara',
-                prefixIcon: const Icon(Icons.search),
-                isDense: true,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-              ),
+              decoration: InputDecoration(hintText: 'İl ara', prefixIcon: const Icon(Icons.search), isDense: true),
             ),
           ),
           Expanded(

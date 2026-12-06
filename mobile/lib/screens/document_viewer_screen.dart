@@ -14,22 +14,23 @@ class DocumentViewerScreen extends StatelessWidget {
   final int page;
 
   /// Opens a document known only by id (e.g. an answer's source); looks it up in the downloads or the catalog.
+  /// The navigator is taken before the catalog request, so a caller whose widget closes meanwhile (a bottom sheet)
+  /// still gets the document.
   static Future<void> openById(BuildContext context, String id, {String? title, int? page}) async {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     final store = LibraryStore.instance;
     var doc = store.downloads[id];
     if (doc == null) {
       final catalog = await store.loadCatalog();
       doc = catalog.documents.where((d) => d.id == id).firstOrNull;
     }
-    if (!context.mounted) return;
+    if (!navigator.mounted) return;
     if (doc == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Belge açılamadı. İnternet bağlantınızı kontrol edin.')));
+      messenger.showSnackBar(const SnackBar(content: Text('Belge açılamadı. İnternet bağlantınızı kontrol edin.')));
       return;
     }
-    Navigator.push(
-      context,
+    navigator.push(
       MaterialPageRoute(
         builder: (_) => DocumentViewerScreen(doc: doc!, page: page ?? 1),
       ),

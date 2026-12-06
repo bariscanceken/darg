@@ -225,13 +225,16 @@ class _Organisations extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(14, 12, 8, 8),
                 decoration: BoxDecoration(
                   color: c.surface,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: c.border),
+                  borderRadius: BorderRadius.circular(kRadius),
+                  border: Border.all(color: c.rule),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(org.orgName, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    Text(
+                      org.orgName,
+                      style: displayStyle(20, color: c.text, weight: FontWeight.w400),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       '${orgTypes[org.orgType] ?? org.orgType} · ${org.contactName}\n${org.email}'

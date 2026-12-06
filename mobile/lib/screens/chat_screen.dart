@@ -1,16 +1,21 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
 import '../api.dart';
 import '../community.dart';
+import '../edge/offline_store.dart';
 import '../emergency_card.dart';
 import '../models.dart';
 import '../storage.dart';
 import '../theme.dart';
 import '../widgets/composer.dart';
+import '../widgets/ground_cloud.dart';
 import '../widgets/message_view.dart';
 import '../widgets/thinking.dart';
+import '../widgets/vantage.dart';
 import 'about_screen.dart';
 import 'account_screen.dart';
 import 'card_screen.dart';
@@ -78,7 +83,9 @@ class _ChatScreenState extends State<ChatScreen> {
       conversation.sessionId = result.sessionId;
       reply = result.message;
     } on ApiException catch (error) {
-      reply = ChatMessage.assistant(text: error.message, isError: true);
+      // No server: the offline assistant answers from the pack on the phone, if it is installed (lib/edge).
+      final offline = error.unreachable ? await OfflineStore.instance.answer(question) : null;
+      reply = offline ?? ChatMessage.assistant(text: _errorText(error), isError: true);
     }
     if (!mounted) return;
     setState(() {
@@ -89,6 +96,12 @@ class _ChatScreenState extends State<ChatScreen> {
       _persist();
       _scrollToEnd();
     }
+  }
+
+  String _errorText(ApiException error) {
+    final store = OfflineStore.instance;
+    if (!error.unreachable || store.isInstalled || !store.canInstall) return error.message;
+    return '${error.message}\n\nİnternet yokken de cevap almak için Kütüphane\'den çevrimdışı asistanı indirebilirsiniz.';
   }
 
   void _retry() {
@@ -175,7 +188,8 @@ class _ChatScreenState extends State<ChatScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text('DARG', style: TextStyle(fontWeight: FontWeight.w600, letterSpacing: 1.5)),
+        titleSpacing: 0,
+        title: const _Wordmark(),
         actions: [
           IconButton(
             onPressed: widget.storage.toggleTheme,
@@ -192,13 +206,16 @@ class _ChatScreenState extends State<ChatScreen> {
             child: TextButton.icon(
               onPressed: call112,
               style: TextButton.styleFrom(
-                foregroundColor: c.emergency,
-                backgroundColor: c.emergency.withValues(alpha: 0.12),
-                shape: StadiumBorder(),
-                padding: EdgeInsets.symmetric(horizontal: 12),
+                foregroundColor: c.emergencyInk,
+                backgroundColor: c.emergencyFill,
+                shape: const StadiumBorder(),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
               ),
-              icon: Icon(Icons.phone_in_talk, size: 18),
-              label: Text('112', style: TextStyle(fontWeight: FontWeight.w700)),
+              icon: const Icon(Icons.phone_in_talk, size: 18),
+              label: const Text(
+                '112',
+                style: TextStyle(fontWeight: FontWeight.w500, fontFeatures: tabularFigures),
+              ),
             ),
           ),
           IconButton(onPressed: _waiting ? null : _startNew, tooltip: 'Yeni sohbet', icon: Icon(Icons.edit_square)),
@@ -254,46 +271,66 @@ class _EmptyState extends StatelessWidget {
     final c = context.colors;
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 24),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(Icons.shield_outlined, size: 44, color: c.accent), // logo placeholder
-              SizedBox(height: 18),
-              Text(
-                'Nasıl yardımcı olabilirim?',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w500),
-              ),
-              SizedBox(height: 8),
-              Text(
-                'Deprem öncesi, sırası ve sonrası için AFAD kaynaklı bilgi',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: c.muted, fontSize: 15),
-              ),
-              SizedBox(height: 28),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final suggestion in _suggestions)
-                    ActionChip(
-                      label: Text(suggestion),
-                      onPressed: () => onPick(suggestion),
-                      backgroundColor: c.surface,
-                      side: BorderSide(color: c.border),
-                      labelStyle: TextStyle(color: c.text, fontSize: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+              // the ground as points, as on the web site; the head sits on plain ground below it
+              GroundCloud(height: math.min(280, math.max(180, constraints.maxHeight * 0.4))),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 4, 24, 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Nasıl yardımcı olabilirim?', style: displayStyle(32, color: c.text)),
+                    const SizedBox(height: 10),
+                    Text(
+                      'Deprem öncesi, sırası ve sonrası için AFAD kaynaklı bilgi',
+                      style: TextStyle(color: c.textSoft, fontSize: 16, fontWeight: FontWeight.w300, height: 1.45),
                     ),
-                ],
+                    const SizedBox(height: 24),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final suggestion in _suggestions)
+                          ActionChip(label: Text(suggestion), onPressed: () => onPick(suggestion)),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The mark and the name, as in the web site's nav.
+class _Wordmark extends StatelessWidget {
+  const _Wordmark();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const DargMark(size: 22),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Text(
+            'DARG',
+            overflow: TextOverflow.fade,
+            softWrap: false,
+            style: displayStyle(20, color: c.text, weight: FontWeight.w400).copyWith(letterSpacing: 0.6),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -331,21 +368,17 @@ class _HistoryDrawer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const Padding(padding: EdgeInsets.fromLTRB(20, 18, 20, 14), child: _Wordmark()),
             Padding(
-              padding: EdgeInsets.fromLTRB(12, 12, 12, 4),
-              child: FilledButton.tonalIcon(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+              child: OutlinedButton.icon(
                 onPressed: onNew,
-                icon: Icon(Icons.add),
-                label: Text('Yeni sohbet'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: c.surfaceHigh,
-                  foregroundColor: c.text,
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                ),
+                icon: const Icon(Icons.add),
+                label: const Text('Yeni sohbet'),
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, 6),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
               child: Text('Geçmiş', style: TextStyle(color: c.muted, fontSize: 13)),
             ),
             Expanded(

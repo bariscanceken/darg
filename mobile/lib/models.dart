@@ -96,7 +96,9 @@ class ChatMessage {
       recordId = null,
       usedWeb = false,
       rating = Rating.none,
-      isError = false;
+      isError = false,
+      offline = false,
+      notes = const [];
 
   ChatMessage.assistant({
     required this.text,
@@ -106,6 +108,8 @@ class ChatMessage {
     this.usedWeb = false,
     this.rating = Rating.none,
     this.isError = false,
+    this.offline = false,
+    this.notes = const [],
   }) : fromUser = false;
 
   final bool fromUser;
@@ -116,6 +120,8 @@ class ChatMessage {
   final bool usedWeb;
   Rating rating;
   final bool isError;
+  final bool offline; // answered on the phone from the offline pack (lib/edge), not by the server
+  final List<String> notes; // offline answers: notes shown under the sentences
 
   /// Text without the legend/notes the server appends (shown as UI elements instead).
   String get plainText => sentences.isNotEmpty ? sentences.map((s) => s.text).join('\n') : text;
@@ -130,6 +136,8 @@ class ChatMessage {
           usedWeb: json['usedWeb'] as bool? ?? false,
           rating: Rating.values.byName(json['rating'] as String? ?? 'none'),
           isError: json['isError'] as bool? ?? false,
+          offline: json['offline'] as bool? ?? false,
+          notes: (json['notes'] as List? ?? []).cast<String>(),
         );
 
   Map<String, dynamic> toJson() => {
@@ -141,6 +149,8 @@ class ChatMessage {
     'usedWeb': usedWeb,
     'rating': rating.name,
     'isError': isError,
+    if (offline) 'offline': true,
+    if (notes.isNotEmpty) 'notes': notes,
   };
 }
 

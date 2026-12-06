@@ -8,6 +8,7 @@ import 'package:torch_light/torch_light.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../theme.dart';
+import '../widgets/vantage.dart';
 
 /// SOS in Morse (· · · — — — · · ·) as (light on?, duration) steps; one unit = 200 ms.
 const _unit = Duration(milliseconds: 200);
@@ -165,15 +166,17 @@ class _SignalScreenState extends State<SignalScreen> {
           Text(
             'Enkaz altındaysanız ya da kaybolduysanız, kurtarma ekiplerinin sizi bulması için ses ve ışık sinyali '
             'verin. Ekran açık kalır.',
-            style: TextStyle(color: c.muted, height: 1.5),
+            style: TextStyle(color: c.textSoft, height: 1.5, fontSize: 15, fontWeight: FontWeight.w300),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
           _SignalButton(
             icon: Icons.campaign_rounded,
             title: 'Düdük',
             subtitle: 'Yüksek sesle üçlü düdük çalar (uluslararası yardım işareti)',
             active: _whistle,
             color: c.emergency,
+            fill: c.emergencyFill,
+            ink: c.emergencyInk,
             onTap: _toggleWhistle,
           ),
           const SizedBox(height: 12),
@@ -182,7 +185,9 @@ class _SignalScreenState extends State<SignalScreen> {
             title: 'SOS feneri',
             subtitle: 'Fener · · · — — — · · · şeklinde yanıp söner',
             active: _torch,
-            color: c.accent,
+            color: c.textSoft,
+            fill: c.accentFill,
+            ink: c.accentInk,
             onTap: _toggleTorch,
           ),
           const SizedBox(height: 12),
@@ -191,21 +196,18 @@ class _SignalScreenState extends State<SignalScreen> {
             title: 'Ekran ışığı',
             subtitle: 'Ekran SOS şeklinde beyaz yanıp söner; feneri olmayan telefonlarda da çalışır',
             active: false,
-            color: c.accent,
+            color: c.textSoft,
+            fill: c.accentFill,
+            ink: c.accentInk,
             onTap: _toggleScreen,
           ),
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: c.border),
-            ),
+          const SizedBox(height: 28),
+          TickFrame(
+            padding: const EdgeInsets.all(18),
             child: Text(
               'Pilinizi koruyun: sinyali sürekli değil, aralıklarla kullanın; yakınlarda ses duyduğunuzda açın. '
               'Bağırmak yerine düdük kullanın, enerjinizi korursunuz. Telefonunuz çekiyorsa 112\'yi arayın.',
-              style: TextStyle(fontSize: 14, height: 1.5, color: c.text),
+              style: TextStyle(fontSize: 14, height: 1.55, color: c.textSoft, fontWeight: FontWeight.w300),
             ),
           ),
         ],
@@ -221,6 +223,8 @@ class _SignalButton extends StatelessWidget {
     required this.subtitle,
     required this.active,
     required this.color,
+    required this.fill,
+    required this.ink,
     required this.onTap,
   });
 
@@ -228,44 +232,47 @@ class _SignalButton extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool active;
-  final Color color;
+  final Color color; // icon colour at rest
+  final Color fill; // the tile while the signal runs
+  final Color ink; // text on that fill
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(kRadius),
+      side: BorderSide(color: active ? fill : c.border),
+    );
     return Material(
-      color: active ? color : c.surface,
-      borderRadius: BorderRadius.circular(18),
+      color: active ? fill : c.surface,
+      shape: shape,
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        customBorder: shape,
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: active ? color : c.border, width: 1.5),
-          ),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
           child: Row(
             children: [
-              Icon(icon, size: 40, color: active ? Colors.white : color),
-              const SizedBox(width: 16),
+              Icon(icon, size: 36, color: active ? ink : color),
+              const SizedBox(width: 18),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      active ? '$title · AÇIK' : title,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: active ? Colors.white : c.text,
-                      ),
+                      active ? '$title açık' : title,
+                      style: displayStyle(23, color: active ? ink : c.text, weight: FontWeight.w400),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     Text(
                       active ? 'Durdurmak için dokunun' : subtitle,
-                      style: TextStyle(fontSize: 13.5, height: 1.35, color: active ? Colors.white70 : c.muted),
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        height: 1.4,
+                        color: active ? ink.withValues(alpha: 0.85) : c.muted,
+                        fontWeight: FontWeight.w300,
+                      ),
                     ),
                   ],
                 ),

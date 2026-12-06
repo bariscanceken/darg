@@ -6,8 +6,18 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models.dart';
 import '../screens/document_viewer_screen.dart';
 import '../theme.dart';
+import 'vantage.dart';
 
-TextStyle _answerStyle(DargPalette c) => TextStyle(fontSize: 16, height: 1.55, color: c.text);
+TextStyle _answerStyle(DargPalette c) =>
+    TextStyle(fontSize: 16, height: 1.55, color: c.textSoft, fontWeight: FontWeight.w300);
+
+/// The tag a source gets, as on the web site: an AFAD document is "found" (lime), a web site and a province card
+/// (compiled from AFAD plans, not a quote) are quieter.
+TagKind tagKindOf(SourceKind? kind) => switch (kind) {
+  SourceKind.web => TagKind.web,
+  SourceKind.card => TagKind.general,
+  _ => TagKind.afad,
+};
 
 class UserBubble extends StatelessWidget {
   const UserBubble({super.key, required this.text});
@@ -21,9 +31,9 @@ class UserBubble extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.8),
         child: Container(
-          margin: EdgeInsets.only(left: 40, top: 8, bottom: 8),
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-          decoration: BoxDecoration(color: c.surfaceHigh, borderRadius: BorderRadius.circular(20)),
+          margin: const EdgeInsets.only(left: 40, top: 10, bottom: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(color: c.surfaceHigh, borderRadius: BorderRadius.circular(kRadius)),
           child: SelectableText(text, style: TextStyle(fontSize: 16, height: 1.4, color: c.text)),
         ),
       ),
@@ -31,7 +41,7 @@ class UserBubble extends StatelessWidget {
   }
 }
 
-/// An answer the way Claude shows one: plain text on the background, sources and actions underneath.
+/// An answer: its sentences beside a hairline, each one ending on the tag of what it rests on, then the sources.
 class AssistantMessage extends StatelessWidget {
   const AssistantMessage({super.key, required this.message, required this.onRate, this.onRetry});
 
@@ -46,26 +56,45 @@ class AssistantMessage extends StatelessWidget {
     final cited = {for (final s in message.sentences) ...s.sources};
     final sources = message.sources.where((s) => cited.contains(s.number)).toList()
       ..sort((a, b) => a.number.compareTo(b.number));
-    final hasGeneral = message.sentences.any((s) => s.sources.isEmpty);
+    // Offline answers: a sentence without a source is one of DARG's fixed lines (112, not found), not general
+    // knowledge, so it gets no tag.
+    final hasGeneral = !message.offline && message.sentences.any((s) => s.sources.isEmpty);
     return Padding(
-      padding: EdgeInsets.only(top: 8, bottom: 4),
+      padding: const EdgeInsets.only(top: 8, bottom: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (message.sentences.isEmpty)
-            SelectableText(message.text, style: _answerStyle(c))
-          else
-            for (final sentence in message.sentences)
-              Padding(
-                padding: EdgeInsets.only(bottom: 6),
-                child: _SentenceText(sentence: sentence, sources: message.sources),
-              ),
-          if (sources.isNotEmpty) ...[SizedBox(height: 10), _SourceList(sources: sources)],
-          if (hasGeneral || sources.any((s) => s.kind == SourceKind.web)) ...[
-            SizedBox(height: 8),
-            _Legend(general: hasGeneral, web: sources.any((s) => s.kind == SourceKind.web)),
-          ],
-          SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.only(left: 16, top: 2, bottom: 2),
+            decoration: BoxDecoration(
+              border: Border(left: BorderSide(color: c.border)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (message.offline) const _OfflineLabel(),
+                if (message.sentences.isEmpty)
+                  SelectableText(message.text, style: _answerStyle(c))
+                else
+                  for (final sentence in message.sentences)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _SentenceText(sentence: sentence, sources: message.sources, tagGeneral: !message.offline),
+                    ),
+                if (sources.isNotEmpty) ...[const SizedBox(height: 6), _SourceList(sources: sources)],
+                for (final note in message.notes)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(note, style: TextStyle(fontSize: 12.5, height: 1.45, color: c.muted)),
+                  ),
+                if (hasGeneral || sources.any((s) => s.kind == SourceKind.web)) ...[
+                  const SizedBox(height: 10),
+                  _Legend(general: hasGeneral, web: sources.any((s) => s.kind == SourceKind.web)),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 2),
           _Actions(message: message, onRate: onRate),
         ],
       ),
@@ -74,9 +103,10 @@ class AssistantMessage extends StatelessWidget {
 }
 
 class _SentenceText extends StatelessWidget {
-  const _SentenceText({required this.sentence, required this.sources});
+  const _SentenceText({required this.sentence, required this.sources, this.tagGeneral = true});
   final Sentence sentence;
   final List<SourceRef> sources;
+  final bool tagGeneral;
 
   @override
   Widget build(BuildContext context) {
@@ -86,10 +116,10 @@ class _SentenceText extends StatelessWidget {
         style: _answerStyle(c),
         children: [
           TextSpan(text: sentence.text),
-          if (sentence.sources.isEmpty)
-            WidgetSpan(
+          if (sentence.sources.isEmpty && tagGeneral)
+            const WidgetSpan(
               alignment: PlaceholderAlignment.middle,
-              child: _Pill(label: 'genel bilgi', color: c.general),
+              child: SourceTag(label: 'genel bilgi', kind: TagKind.general),
             )
           else
             for (final number in sentence.sources)
@@ -100,9 +130,9 @@ class _SentenceText extends StatelessWidget {
                     final source = sources.where((s) => s.number == number).firstOrNull;
                     if (source != null) showSourceSheet(context, source);
                   },
-                  child: _Pill(
+                  child: SourceTag(
                     label: '$number',
-                    color: _kindColor(c, sources.where((s) => s.number == number).firstOrNull?.kind),
+                    kind: tagKindOf(sources.where((s) => s.number == number).firstOrNull?.kind),
                   ),
                 ),
               ),
@@ -112,35 +142,7 @@ class _SentenceText extends StatelessWidget {
   }
 }
 
-Color _kindColor(DargPalette c, SourceKind? kind) => switch (kind) {
-  SourceKind.web => c.web,
-  SourceKind.card => c.accent,
-  _ => c.afad,
-};
-
-class _Pill extends StatelessWidget {
-  const _Pill({required this.label, required this.color});
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(left: 5),
-      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: color.withValues(alpha: 0.35)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 11.5, height: 1.3, color: color, fontWeight: FontWeight.w600),
-      ),
-    );
-  }
-}
-
+/// The cited sources as hairline rows; a tap opens the source.
 class _SourceList extends StatelessWidget {
   const _SourceList({required this.sources});
   final List<SourceRef> sources;
@@ -148,55 +150,51 @@ class _SourceList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final source in sources)
-          Padding(
-            padding: EdgeInsets.only(bottom: 6),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(10),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: c.rule)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final source in sources)
+            InkWell(
               onTap: () => showSourceSheet(context, source),
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                padding: const EdgeInsets.symmetric(vertical: 9),
                 decoration: BoxDecoration(
-                  color: c.surface,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: c.border),
+                  border: Border(bottom: BorderSide(color: c.rule)),
                 ),
                 child: Row(
                   children: [
-                    Text(
-                      '${source.number}',
-                      style: TextStyle(color: _kindColor(c, source.kind), fontWeight: FontWeight.w700, fontSize: 12.5),
-                    ),
-                    SizedBox(width: 8),
+                    SourceTag(label: '${source.number}', kind: tagKindOf(source.kind), margin: EdgeInsets.zero),
+                    const SizedBox(width: 10),
                     Icon(
                       source.kind == SourceKind.web ? Icons.public : Icons.description_outlined,
                       size: 15,
                       color: c.muted,
                     ),
-                    SizedBox(width: 6),
+                    const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         source.displayName,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 12.5, color: c.muted),
+                        style: TextStyle(fontSize: 13, color: c.textSoft),
                       ),
                     ),
                     if (source.page != null) ...[
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Text(
                         source.page!.replaceFirst('Sayfa ', 's. '),
-                        style: TextStyle(fontSize: 12.5, color: c.muted),
+                        style: TextStyle(fontSize: 13, color: c.muted, fontFeatures: tabularFigures),
                       ),
                     ],
                   ],
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -211,29 +209,42 @@ void showSourceSheet(BuildContext context, SourceRef source) {
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
-    builder: (context) => SafeArea(
+    builder: (sheetContext) => SafeArea(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Kaynak ${source.number} · $kindLabel',
-              style: TextStyle(color: _kindColor(c, source.kind), fontWeight: FontWeight.w600),
+            Row(
+              children: [
+                SourceTag(label: 'Kaynak ${source.number}', kind: tagKindOf(source.kind), margin: EdgeInsets.zero),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(kindLabel, style: TextStyle(color: c.muted, fontSize: 13)),
+                ),
+              ],
             ),
-            SizedBox(height: 10),
-            Text(source.displayName, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 14),
+            Text(source.displayName, style: displayStyle(22, color: c.text)),
             if (source.kind != SourceKind.web) ...[
-              SizedBox(height: 6),
+              const SizedBox(height: 6),
               Text(source.source, style: TextStyle(color: c.muted)),
             ],
-            if (source.page != null) ...[SizedBox(height: 4), Text(source.page!, style: TextStyle(color: c.muted))],
+            if (source.page != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                source.page!,
+                style: TextStyle(color: c.muted, fontFeatures: tabularFigures),
+              ),
+            ],
             if (source.documentId != null) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 18),
               FilledButton.icon(
+                // Close the sheet with its own context, open the document with the chat's: the sheet's context is
+                // gone once the catalog lookup returns, and openById would then silently do nothing.
                 onPressed: () {
-                  Navigator.pop(context);
+                  Navigator.pop(sheetContext);
                   DocumentViewerScreen.openById(context, source.documentId!, page: source.firstPage);
                 },
                 icon: const Icon(Icons.menu_book_outlined, size: 18),
@@ -241,13 +252,13 @@ void showSourceSheet(BuildContext context, SourceRef source) {
               ),
             ],
             if (source.kind == SourceKind.web) ...[
-              SizedBox(height: 6),
-              Text(source.source, style: TextStyle(color: c.web)),
-              SizedBox(height: 14),
+              const SizedBox(height: 6),
+              Text(source.source, style: TextStyle(color: c.textSoft)),
+              const SizedBox(height: 18),
               FilledButton.icon(
                 onPressed: () => launchUrl(Uri.parse(source.source), mode: LaunchMode.externalApplication),
-                icon: Icon(Icons.open_in_new, size: 18),
-                label: Text('Sayfayı aç'),
+                icon: const Icon(Icons.open_in_new, size: 18),
+                label: const Text('Sayfayı aç'),
               ),
             ],
           ],
@@ -265,13 +276,14 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final style = TextStyle(fontSize: 12, height: 1.4, color: c.muted);
+    final style = TextStyle(fontSize: 12, height: 1.45, color: c.muted, fontWeight: FontWeight.w300);
     return Text.rich(
       TextSpan(
         style: style,
         children: [
-          if (general) TextSpan(text: '"genel bilgi": AFAD belgelerinde doğrulanmamış cümle. '),
-          if (web) TextSpan(text: 'Web bilgileri resmî sitelerden alındı; güncelliğini ilgili kurumdan kontrol edin.'),
+          if (general) const TextSpan(text: '"genel bilgi": AFAD belgelerinde doğrulanmamış cümle. '),
+          if (web)
+            const TextSpan(text: 'Web bilgileri resmî sitelerden alındı; güncelliğini ilgili kurumdan kontrol edin.'),
         ],
       ),
     );
@@ -293,7 +305,7 @@ class _Actions extends StatelessWidget {
           tooltip: 'Kopyala',
           onTap: () {
             Clipboard.setData(ClipboardData(text: message.plainText));
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Cevap kopyalandı')));
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Cevap kopyalandı')));
           },
         ),
         if (canRate) ...[
@@ -330,12 +342,38 @@ class _ActionIcon extends StatelessWidget {
       tooltip: tooltip,
       visualDensity: VisualDensity.compact,
       iconSize: 18,
-      color: active ? c.text : c.muted,
+      color: active ? c.accent : c.muted,
       icon: Icon(icon),
     );
   }
 }
 
+/// Above an answer made on the phone without internet (lib/edge): what it is.
+class _OfflineLabel extends StatelessWidget {
+  const _OfflineLabel();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          Icon(Icons.wifi_off_rounded, size: 15, color: c.muted),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              'Çevrimdışı cevap (deneysel): telefondaki AFAD paketinden seçilen cümleler',
+              style: TextStyle(fontSize: 12.5, color: c.muted),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A failed answer: a red hairline, what happened, and 112.
 class _ErrorNote extends StatelessWidget {
   const _ErrorNote({required this.text, this.onRetry});
   final String text;
@@ -345,36 +383,38 @@ class _ErrorNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 8),
-      padding: EdgeInsets.all(14),
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.only(left: 16, top: 2, bottom: 2),
       decoration: BoxDecoration(
-        color: c.emergency.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: c.emergency.withValues(alpha: 0.3)),
+        border: Border(left: BorderSide(color: c.emergency)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(text, style: TextStyle(color: c.text, height: 1.4)),
-          SizedBox(height: 4),
+          Text(text, style: TextStyle(color: c.text, height: 1.45)),
+          const SizedBox(height: 6),
           Text.rich(
             TextSpan(
               style: TextStyle(color: c.muted, fontSize: 13),
               children: [
-                TextSpan(text: 'Acil bir durumdaysanız '),
+                const TextSpan(text: 'Acil bir durumdaysanız '),
                 TextSpan(
                   text: '112\'yi arayın',
-                  style: TextStyle(color: c.emergency, fontWeight: FontWeight.w600),
+                  style: TextStyle(color: c.emergency, fontWeight: FontWeight.w500),
                   recognizer: TapGestureRecognizer()..onTap = () => launchUrl(Uri.parse('tel:112')),
                 ),
-                TextSpan(text: '.'),
+                const TextSpan(text: '.'),
               ],
             ),
           ),
           if (onRetry != null)
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton.icon(onPressed: onRetry, icon: Icon(Icons.refresh), label: Text('Tekrar dene')),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: OutlinedButton.icon(
+                onPressed: onRetry,
+                icon: const Icon(Icons.refresh, size: 18),
+                label: const Text('Tekrar dene'),
+              ),
             ),
         ],
       ),

@@ -18,8 +18,11 @@ String defaultServerUrl() {
 }
 
 class ApiException implements Exception {
-  ApiException(this.message);
+  ApiException(this.message, {this.unreachable = false});
   final String message;
+
+  /// The server could not answer (no connection, timeout, overload): the offline assistant may answer instead.
+  final bool unreachable;
   @override
   String toString() => message;
 }
@@ -49,9 +52,12 @@ class DargApi {
           )
           .timeout(_answerTimeout);
     } on TimeoutException {
-      throw ApiException('Cevap çok uzun sürdü. Lütfen tekrar deneyin.');
+      throw ApiException('Cevap çok uzun sürdü. Lütfen tekrar deneyin.', unreachable: true);
     } catch (_) {
-      throw ApiException('Sunucuya ulaşılamadı. İnternet bağlantınızı ve sunucu adresini kontrol edin.');
+      throw ApiException(
+        'Sunucuya ulaşılamadı. İnternet bağlantınızı ve sunucu adresini kontrol edin.',
+        unreachable: true,
+      );
     }
     if (response.statusCode != 200) {
       // The server explains known failures (e.g. 503: the AI service is unreachable) in "detail".
@@ -60,7 +66,10 @@ class DargApi {
         final body = jsonDecode(utf8.decode(response.bodyBytes));
         if (body is Map && body['detail'] is String) detail = body['detail'] as String;
       } catch (_) {}
-      throw ApiException(detail ?? 'Sunucu bir hata döndürdü (${response.statusCode}). Lütfen tekrar deneyin.');
+      throw ApiException(
+        detail ?? 'Sunucu bir hata döndürdü (${response.statusCode}). Lütfen tekrar deneyin.',
+        unreachable: response.statusCode == 429 || response.statusCode >= 500,
+      );
     }
     final json = jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     return AnswerResult(

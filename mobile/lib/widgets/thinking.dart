@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
-/// Shown while an answer is being prepared (~10 s, longer when the web is searched).
+/// Shown while an answer is being prepared (~10 s, longer when the web is searched): a lime "live" dot and the step.
 /// The API answers in one response, so the steps follow typical timings, not live progress.
 class ThinkingIndicator extends StatefulWidget {
   const ThinkingIndicator({super.key});
@@ -13,7 +13,7 @@ class ThinkingIndicator extends StatefulWidget {
   State<ThinkingIndicator> createState() => _ThinkingIndicatorState();
 }
 
-class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTickerProviderStateMixin {
+class _ThinkingIndicatorState extends State<ThinkingIndicator> {
   static const _steps = [
     (0, 'Soru anlaşılıyor'),
     (2, 'AFAD belgeleri aranıyor'),
@@ -22,21 +22,18 @@ class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTicker
     (35, 'Biraz daha sürüyor'),
   ];
 
-  late final AnimationController _pulse = AnimationController(vsync: this, duration: Duration(milliseconds: 900))
-    ..repeat(reverse: true);
   late final Timer _timer;
   final _clock = Stopwatch()..start();
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(Duration(milliseconds: 500), (_) => setState(() {}));
+    _timer = Timer.periodic(const Duration(milliseconds: 500), (_) => setState(() {}));
   }
 
   @override
   void dispose() {
     _timer.cancel();
-    _pulse.dispose();
     super.dispose();
   }
 
@@ -45,25 +42,26 @@ class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTicker
     final c = context.colors;
     final seconds = _clock.elapsed.inSeconds;
     final label = _steps.lastWhere((step) => seconds >= step.$1).$2;
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 14),
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.only(left: 16, top: 4, bottom: 4),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: c.border)),
+      ),
       child: Row(
         children: [
-          FadeTransition(
-            opacity: Tween(begin: 0.35, end: 1.0).animate(_pulse),
-            child: Container(
-              width: 12,
-              height: 12,
-              decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
-            ),
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
           ),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           AnimatedSwitcher(
-            duration: Duration(milliseconds: 250),
+            duration: const Duration(milliseconds: 250),
             child: Text(
               '$label…',
               key: ValueKey(label),
-              style: TextStyle(color: c.muted, fontSize: 15),
+              style: TextStyle(color: c.muted, fontSize: 15, fontWeight: FontWeight.w300),
             ),
           ),
         ],

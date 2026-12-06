@@ -11,6 +11,8 @@ services:
       - ./data/raw:/app/data/raw:ro
       - ./data/indexes:/app/data/indexes:ro
       - ./data/processed:/app/data/processed:ro
+      # offline assistant pack the app downloads (GET /cevrimdisi; built by src.edge.release, copied to the server)
+      - ./data/edge/release_v1:/app/data/edge/release_v1:ro
       # written by the API: organisation accounts and posts (SQLite), question/feedback logs
       - ./data/app:/app/data/app
       - ./data/logs:/app/data/logs

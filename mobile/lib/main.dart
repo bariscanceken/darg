@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'community.dart';
+import 'edge/offline_store.dart';
 import 'emergency_card.dart';
 import 'library.dart';
 import 'screens/card_screen.dart';
@@ -14,6 +15,7 @@ Future<void> main() async {
   final storage = await Storage.open();
   final prefs = await SharedPreferences.getInstance();
   LibraryStore.instance = await LibraryStore.open(prefs, () => storage.serverUrl);
+  OfflineStore.instance = await OfflineStore.open(prefs, () => storage.serverUrl);
   CommunitySession.instance = CommunitySession(prefs, () => storage.serverUrl);
   CommunitySession.instance.restore(); // a saved organisation login, checked in the background
   final cards = EmergencyCardStore();

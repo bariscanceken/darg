@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../emergency_card.dart';
 import '../storage.dart';
 import '../theme.dart';
+import '../widgets/vantage.dart';
 import 'chat_screen.dart';
 
 /// Fill in or view the emergency card. On first launch it is the welcome screen (and can be skipped).
@@ -157,21 +158,19 @@ class _CardScreenState extends State<CardScreen> {
               padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
               children: [
                 if (widget.firstLaunch) ...[
-                  Icon(Icons.badge_outlined, size: 40, color: c.accent),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Acil durum kartınızı oluşturun',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 8),
+                  Icon(Icons.badge_outlined, size: 30, color: c.muted),
+                  const SizedBox(height: 16),
+                  Text('Acil durum kartınızı oluşturun', style: displayStyle(32, color: c.text)),
+                  const SizedBox(height: 12),
                 ],
                 Text(
                   'Bir afette telefonunuz bulunursa ya da kendinizi ifade edemezseniz, kurtarma ekipleri bu bilgilere '
                   'ulaşabilir. Bilgiler yalnızca bu telefonda şifreli saklanır, sunucuya gönderilmez. Tüm alanlar '
                   'isteğe bağlıdır.',
-                  style: TextStyle(color: c.muted, height: 1.5),
+                  style: TextStyle(color: c.textSoft, height: 1.5, fontSize: 15, fontWeight: FontWeight.w300),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 _field(_name, 'Ad soyad', icon: Icons.person_outline),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
@@ -194,18 +193,14 @@ class _CardScreenState extends State<CardScreen> {
                 const SizedBox(height: 12),
                 _field(_address, 'Adres', icon: Icons.home_outlined, lines: 2),
                 const SizedBox(height: 24),
-                const Text('Yakınlarınız', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-                const SizedBox(height: 4),
+                const SizedBox(height: 8),
+                Text('Yakınlarınız', style: displayStyle(24, color: c.text)),
+                const SizedBox(height: 6),
                 Text('Size ulaşılamazsa aranacak kişiler', style: TextStyle(color: c.muted, fontSize: 13)),
                 const SizedBox(height: 12),
                 for (final (index, contact) in _contacts.indexed) ...[
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: c.surface,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: c.border),
-                    ),
+                  TickFrame(
+                    padding: const EdgeInsets.all(14),
                     child: Column(
                       children: [
                         Row(
@@ -268,13 +263,8 @@ class _CardScreenState extends State<CardScreen> {
     );
   }
 
-  InputDecoration _decoration(String label, IconData? icon, {String? hint, bool dense = false}) => InputDecoration(
-    labelText: label,
-    hintText: hint,
-    prefixIcon: icon == null ? null : Icon(icon),
-    isDense: dense,
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-  );
+  InputDecoration _decoration(String label, IconData? icon, {String? hint, bool dense = false}) =>
+      InputDecoration(labelText: label, hintText: hint, prefixIcon: icon == null ? null : Icon(icon), isDense: dense);
 
   Widget _field(
     TextEditingController controller,
@@ -302,14 +292,20 @@ class CardViewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    Widget row(String label, String value) => Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+    Widget row(String label, String value) => Container(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: c.rule)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: TextStyle(color: c.muted, fontSize: 14)),
-          const SizedBox(height: 2),
-          Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, height: 1.3)),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: displayStyle(26, color: c.text, weight: FontWeight.w400, height: 1.2),
+          ),
         ],
       ),
     );
@@ -326,14 +322,16 @@ class CardViewScreen extends StatelessWidget {
                 if (card.address.trim().isNotEmpty) row('Adres', card.address.trim()),
                 for (final contact in card.contacts.where((x) => !x.isEmpty))
                   Card(
-                    color: c.surface,
-                    margin: const EdgeInsets.only(bottom: 10),
+                    margin: const EdgeInsets.only(top: 12),
                     child: ListTile(
                       title: Text(
                         contact.name.trim() + (contact.relation.trim().isEmpty ? '' : ' (${contact.relation.trim()})'),
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500, color: c.text),
                       ),
-                      subtitle: Text(contact.phone.trim(), style: const TextStyle(fontSize: 16)),
+                      subtitle: Text(
+                        contact.phone.trim(),
+                        style: TextStyle(fontSize: 17, color: c.textSoft, fontFeatures: tabularFigures),
+                      ),
                       trailing: contact.phone.trim().isEmpty
                           ? null
                           : IconButton.filled(

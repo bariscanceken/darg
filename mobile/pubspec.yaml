@@ -72,6 +72,28 @@ flutter:
   assets:
     - assets/sounds/whistle.wav
 
+  # Geologica (SIL Open Font License, assets/fonts/OFL.txt): static Latin and Turkish cuts of the variable font, the
+  # body at sharpness 0 and the display face with its sharpened corners (lib/theme.dart).
+  fonts:
+    - family: Geologica
+      fonts:
+        - asset: assets/fonts/Geologica-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Geologica-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Geologica-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Geologica-SemiBold.ttf
+          weight: 600
+    - family: GeologicaDisplay
+      fonts:
+        - asset: assets/fonts/GeologicaDisplay-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/GeologicaDisplay-Light.ttf
+          weight: 300
+        - asset: assets/fonts/GeologicaDisplay-Regular.ttf
+          weight: 400
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

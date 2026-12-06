@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../theme.dart';
+import '../widgets/vantage.dart';
 import 'signal_screen.dart';
 
 /// Built into the app (no server, no internet): networks often fail right after an earthquake.
@@ -58,59 +59,80 @@ class EmergencyScreen extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: () => launchUrl(Uri.parse('tel:112')),
               style: FilledButton.styleFrom(
-                backgroundColor: c.emergency,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                backgroundColor: c.emergencyFill,
+                foregroundColor: c.emergencyInk,
+                shape: const StadiumBorder(),
               ),
-              icon: Icon(Icons.phone_in_talk, size: 26),
-              label: Text('112 Acil Çağrı', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+              icon: const Icon(Icons.phone_in_talk, size: 24),
+              label: const Text('112 Acil Çağrı', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500)),
             ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 10),
           Text(
             'Ambulans, itfaiye, polis, jandarma ve AFAD için tek numara.',
             textAlign: TextAlign.center,
             style: TextStyle(color: c.muted, fontSize: 13),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           SizedBox(
             height: 52,
             child: OutlinedButton.icon(
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SignalScreen())),
               style: OutlinedButton.styleFrom(
                 foregroundColor: c.emergency,
-                side: BorderSide(color: c.emergency, width: 1.5),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                side: BorderSide(color: c.emergency),
               ),
               icon: const Icon(Icons.campaign_outlined),
-              label: const Text('Yardım sinyali: düdük, SOS feneri', style: TextStyle(fontWeight: FontWeight.w600)),
+              label: const Text('Yardım sinyali: düdük, SOS feneri'),
             ),
           ),
           for (final (icon, title, items) in _sections) ...[
-            SizedBox(height: 24),
+            const SizedBox(height: 36),
             Row(
               children: [
-                Icon(icon, color: c.accent),
-                SizedBox(width: 10),
-                Text(title, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w600)),
+                Icon(icon, color: c.muted, size: 22),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(title, style: displayStyle(24, color: c.text)),
+                ),
               ],
             ),
-            SizedBox(height: 10),
-            for (final item in items)
-              Padding(
-                padding: EdgeInsets.only(bottom: 10),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(top: 9, right: 12, left: 4),
-                      child: CircleAvatar(radius: 2.5, backgroundColor: c.muted),
-                    ),
-                    Expanded(child: Text(item, style: TextStyle(fontSize: 16, height: 1.5))),
-                  ],
-                ),
+            const SizedBox(height: 12),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: c.rule)),
               ),
+              child: Column(
+                children: [
+                  for (final item in items)
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        border: Border(bottom: BorderSide(color: c.rule)),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Padding(padding: EdgeInsets.only(top: 12, right: 14), child: RuleMarker()),
+                          Expanded(
+                            child: Text(
+                              item,
+                              style: TextStyle(
+                                fontSize: 16,
+                                height: 1.5,
+                                color: c.textSoft,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ],
-          SizedBox(height: 16),
+          const SizedBox(height: 20),
           Text(
             'Kaynak: AFAD vatandaş rehberleri (Deprem Anında Yapılması Gerekenler, İlk 72 Saat).',
             style: TextStyle(color: c.muted, fontSize: 12),

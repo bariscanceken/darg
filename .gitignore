@@ -2,6 +2,8 @@
 data/raw/
 data/processed/
 data/indexes/
+# Offline assistant build output: pack, vectors, phone model, release (src/edge; rebuilt from the data above)
+data/edge/
 
 # Python
 __pycache__/

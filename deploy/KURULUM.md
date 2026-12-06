@@ -151,6 +151,22 @@ Site `website/` klasöründe (düz HTML/CSS); Caddy sunar, ayrı bir kurulum ger
 
 Sitede yapılan değişiklikler `git pull` ile gelir; Caddy dosyaları doğrudan klasörden okur.
 
+## 11. Çevrimdışı asistan paketi (internet yokken telefonda cevap)
+
+Uygulama bu paketi bir kez indirir (Kütüphane › Çevrimdışı asistan, ~45 MB); sunucuya ulaşamadığında soruları
+telefonda cevaplar. Paket git'te yok. **Windows'taki geliştirme bilgisayarında** üretilir (adımlar `src/edge/`
+dosyalarının başında; sonuncusu `python -m src.edge.release --model-name "..."`) ve kopyalanır:
+
+```
+ssh root@SUNUCU_IP "mkdir -p /root/darg/data/edge"
+scp -r data/edge/release_v1 root@SUNUCU_IP:/root/darg/data/edge/
+```
+
+Sonra sunucuda `./deploy/guncelle.sh` (klasör ilk kez bağlanıyorsa kapsayıcı yeniden oluşturulur) → dene:
+`curl -s https://api.darg.network/cevrimdisi | head -c 200` (sürüm ve dosya listesi görünmeli). Paket yoksa bu adres
+404 verir; uygulamadaki "İndir" düğmesi pasif kalır ("Şu an indirilemiyor"). Yeni paket kopyalandığında uygulamalar
+"Güncelle" düğmesi görür.
+
 ---
 
 ## Günlük kullanım

@@ -84,8 +84,8 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule)
 <header>
   <div class="eyebrow">TÜBİTAK 2209-A · KTÜ · Proje çalışma raporu</div>
   <h1>DARG: Claude ile yürütülen geliştirme çalışmaları</h1>
-  <p class="lede">AFAD belgelerine dayanarak Türkçe deprem sorularını cevaplayan RAG sisteminin Eylül–Kasım 2026 arasında Claude Code ile birlikte nasıl geliştirildiği, neyin ölçüldüğü, neyin işe yaramadığı ve sistemin bugün nerede durduğu.</p>
-  <p class="meta">Proje: Barışcan Çeken · Danışman: Dr. Öğr. Üyesi Murat Kılınç · Rapor tarihi: 2 Kasım 2026</p>
+  <p class="lede">AFAD belgelerine dayanarak Türkçe deprem sorularını cevaplayan RAG sisteminin Eylül–Aralık 2026 arasında Claude Code ile birlikte nasıl geliştirildiği, neyin ölçüldüğü, neyin işe yaramadığı ve sistemin bugün nerede durduğu.</p>
+  <p class="meta">Proje: Barışcan Çeken · Danışman: Dr. Öğr. Üyesi Murat Kılınç · Rapor tarihi: 6 Aralık 2026</p>
   <svg class="trace" viewBox="0 0 860 36" preserveAspectRatio="none" aria-hidden="true">
     <polyline fill="none" stroke="currentColor" stroke-width="1.5" points="0,18 120,18 140,17 150,19 160,18 300,18 310,12 318,26 326,6 334,30 342,10 350,24 358,16 366,20 380,18 520,18 530,15 538,22 546,17 560,18 860,18"/>
   </svg>
@@ -97,6 +97,7 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule)
     <p>Sistemin ana ölçütü başvuru formunda <b>cevap doğruluğu ≥ %85</b> olarak tanımlı. Çalışmalar boyunca her değişiklik ölçülerek benimsendi; ölçülmeyen hiçbir özellik varsayılan yapılmadı. En büyük kazanımlar, sistemin cevap üretme biçiminden çok <b>verinin nasıl işlendiğinden</b> geldi: bozuk Türkçe karakterler, modelin göremediği uzun parçalar, düzleşmiş tablolar ve hiç okunmamış görsel PDF'ler.</p>
     <p>16 Ekim'de sistem hibrit RAG'e (v3) geçti ve LangGraph ile orkestre edildi. Tek seferlik bağımsız test (Final Test v2, 42 soru) <b>uzman değerlendirmesinde 40/42 doğru (%95,2)</b> sonucunu verdi; formdaki %85 hedefi aşıldı. 16–17 Ekim'de formun 5–6. ay aşaması olan <b>Flutter mobil uygulama</b> geliştirildi: sohbet ekranı, acil durum araçları, internetsiz belge kütüphanesi ve yönetici onaylı kurum duyuruları.</p>
     <p>Sistem Ekim sonundan beri kendi sunucusunda (<code>api.darg.network</code>) çalışıyor; tanıtım sitesi <code>darg.network</code> adresinde. Maliyet için cevap modeli gpt-4.1-mini'ye geçirildi (bağımsız ölçümde %90,6). Kasım başında depo <b>açık kaynak</b> için hazırlandı: geçmişten kişisel veriler temizlendi, README, lisans ve katkı kuralları yazıldı, herkese açık sunucunun faturayı şişirmemesi için <b>istek sınırları</b> eklendi.</p>
+    <p>Aralık başında uygulamaya <b>çevrimdışı asistan</b> eklendi: internet yokken soru telefonda, DARG belgeleriyle ince ayarlanmış ve telefon için küçültülmüş bir yapay zekâ modeliyle cevaplanıyor. Cevaplar AFAD belgelerinden birebir seçilen cümleler; 112, tahmin yok ve bina güvencesi yok kuralları burada da geçerli. İnce ayarlı model, doğru bölümü ilk 5 sonuçta bulma oranını geliştirme sorularında %69'dan %77'ye çıkardı ve gerçek sorularda gerilemedi. Telefon, Python referansıyla aynı cevapları veriyor. 40 soruluk bağımsız testte (Edge Test v1, bir kez çalıştırıldı) önceden yazılan ölçütler sağlanmadı: doğruluk %57,5 (hedef ≥ %70), yanlış %32,5 ve 1 cevap tehlikeli sayıldı. Acil sorularda 112 4/4 doğruydu; kontrol ve tanım soruları tam puan aldı. Zayıf nokta "şu durumdayken ne yapmalıyım" soruları. Bu yüzden çevrimdışı mod uygulamada "deneysel" etiketiyle kalıyor.</p>
   </div>
   <div class="kpis">
     <div class="kpi"><b>40 / 42</b><span>Final Test v2, uzman değerlendirmesi (%95,2; hedef ≥ %85)</span></div>
@@ -119,6 +120,7 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule)
     <div class="tl"><span class="date">25–26 Ekim 2026</span><p><b>Maliyet.</b> Soru başına maliyet analizi; gpt-4o-mini ve gpt-4.1-mini ile ucuz model denemesi; uzun cevapların yarıda kesilmesi hatası ve acil sorularda 112 garantisi düzeltildi; bağımsız ölçüm seti yazıldı. Bağımsız ölçümden sonra cevap modeli gpt-4.1-mini'ye geçirildi, web araması seyrekleştirildi.</p></div>
     <div class="tl"><span class="date">28 Ekim 2026</span><p><b>Web sitesi.</b> <code>darg.network</code> tanıtım sitesi (uygulamanın renkleriyle, düz HTML/CSS), Android uygulamasının indirme bağlantısı; API <code>api.darg.network</code> adresine taşındı.</p></div>
     <div class="tl"><span class="date">2 Kasım 2026</span><p><b>Açık kaynak hazırlığı ve istek sınırları.</b> Depo taraması, kişisel verilerin geçmişten temizlenmesi, README, MIT lisansı, katkı ve güvenlik kuralları, belge listesi, TÜBİTAK başvuru formu; adres değişikliğinden kaynaklanan bağlantı sorunu giderildi; herkese açık API için kişi başı ve günlük sınırlar.</p></div>
+    <div class="tl"><span class="date">6 Aralık 2026</span><p><b>Çevrimdışı asistan.</b> İnternet yokken telefonda cevap: vatandaş rehberlerinden oluşan çevrimdışı paket, DARG verisiyle ince ayarlanan ve telefon için küçültülen E5 modeli, belgelerden cümle seçen cevap algoritması (Python referansı ve aynı adımları çalıştıran Dart kodu), uygulamada indirme kartı ve sunucuya ulaşılamayınca kendiliğinden geçiş. Bağımsız test (Edge Test v1) geçilemedi (doğruluk %57,5); mod "deneysel" etiketiyle kaldı.</p></div>
   </div>
 </section>
 
@@ -591,6 +593,126 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule)
   </div>
 </section>
 
+<section id="cevrimdisi">
+  <h2>Çevrimdışı asistan: telefonda çalışan yapay zekâ (6 Aralık)</h2>
+  <div class="prose">
+    <p><b>Neden:</b> Büyük bir depremden sonra mobil şebeke ve internet saatlerce, bazen günlerce çalışmayabiliyor; 6 Şubat 2023'te bölgede böyle oldu. Çevrimiçi DARG hem kendi sunucusuna hem OpenAI'ye bağlı olduğu için internet yokken hiç cevap veremiyordu. Amaç, internet yokken de sorunun telefonda, telefonda çalışan bir yapay zekâ modeliyle cevaplanmasıydı ("edge AI").</p>
+    <p><b>Temel karar: üreten değil, seçen bir asistan.</b> Telefona küçük bir dil modeli (LLM) koymak değerlendirildi ve seçilmedi. Türkçe'de işe yarar olanlar 1–4 GB büyüklükte, orta seviye telefonlarda yavaş. En önemlisi, denetimsiz metin üretiyorlar: uydurma tavsiye ya da bina güvencesi riski var ve internet yokken bunu düzeltecek hiçbir adım çalışmıyor. Bunun yerine telefondaki model yalnızca <b>anlam araması</b> yapıyor: soruya en uygun AFAD cümlelerini bulup <b>birebir</b> gösteriyor; her cümlenin belgesi ve sayfası belli. Güvenlik kuralları kodla uygulanıyor:</p>
+    <ul>
+      <li>Acil bir durumda cevabın ilk satırı 112.</li>
+      <li>Deprem tahmini yapılmıyor.</li>
+      <li>Belirli bir bina için güvence verilmiyor.</li>
+      <li>Güncel bilgi istenirse (2023 rakamları, açık hastaneler, adresler) "çevrimdışı pakette yok" notu gösteriliyor.</li>
+    </ul>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Bileşen</th><th>Ne yapıldı</th></tr></thead>
+    <tbody>
+      <tr><td>Çevrimdışı paket</td><td>Vatandaşa yönelik 17 rehber, 2 terim sözlüğü ve 9 AFAD broşürü (28 belge): 1.795 bölüm, 9.463 cevap cümlesi (bozuk OCR ya da bozuk yazı tipi satırları ve cevabını vermeyen soru cümleleri aranabilir ama cevap olarak gösterilmiyor) ve 3 il kartı (Adana, Hatay, Kahramanmaraş). İl afet planları (korpusun 2/3'ü, kurumlara yönelik) pakete alınmadı; vatandaşın ihtiyacı olan kısmı il kartlarında.</td></tr>
+      <tr><td>Kendi modelimiz (ince ayar)</td><td>Sunucudaki arama modeli (multilingual-e5-small) DARG belgeleriyle ince ayarlandı. Eğitim verisinin bir kısmını, Claude'un paket bölümlerini okuyarak insanların sorduğu biçimde yazdığı 513 soru oluşturdu (konuşma dili, Türkçe karaktersiz, yazım hatalı). Geri kalanı belgelerin kendisinden üretilen 3.289 çiftti: başlık → bölüm, sözlük terimi → tanım, rehberdeki soru cümleleri ve bir cümle → bölümün geri kalanı. Bağımsız teste benzeyen 28 eğitim sorusu, eğitimden önce sabitlenen bir kuralla çıkarıldı. Eğitimde hiç kullanılmayan bölümlerden 111 soru geliştirme ölçümüne ayrıldı. Eğitim önce işlemcide başladı (2 tur yaklaşık 1,5 saat sürecekti); dizüstünün ekran kartı (RTX 5060) Python'a tanıtılınca baştan yapıldı ve ekran kartında yaklaşık 2 dakika sürdü. OpenAI kullanılmadı.</td></tr>
+      <tr><td>Telefon için küçültme</td><td>Kelime dağarcığı budandı: 250.002 parçadan, korpusta ve sorularda geçen 1,9 milyon kelime biçimini tam modelle birebir aynı bölen 33.274 parça bırakıldı. Ağırlıklar 8 bitlik tamsayıya (int8) çevrildi. Model 35 MB'a indi (tam model 470 MB). Küçültülmüş modelin vektörleri tam modelinkilere çok yakın: 632 kontrol metninde ortalama kosinüs benzerliği 0,999; olağan Türkçe metinlerde en düşüğü de 0,999. Sözlükte olmayan ender karakterlerde biraz düşüyor: "gaz kokusu var 🙏" sorusunda 0,90, "112!!" yazımında 0,94.</td></tr>
+      <tr><td>Telefonda çalıştırma</td><td>Hiçbir yerel kütüphane gerektirmeyen saf Dart kodu: tokenizer, 12 BERT katmanı, SIMD ile matris çarpımı. Kod ayrı bir iş parçacığında çalışıyor ve 5 dakika kullanılmazsa belleği bırakıyor. Cevap algoritmasının Python'da bir referans uygulaması var; ölçümler onunla yapılıyor, telefon aynı adımları aynı veriyle çalıştırıyor.</td></tr>
+      <tr><td>Uygulama</td><td>Kütüphane › "Çevrimdışı asistan" kartından tek dokunuşla indiriliyor (toplam 45,8 MB: model 34,8 MB, bölümler ve cümleler 5,1 MB, vektörler 4,7 MB, tokenizer 1,3 MB). Sunucuya ulaşılamayınca sohbet kendiliğinden çevrimdışı cevaba geçiyor. Bu cevaplar "Çevrimdışı cevap (deneysel)" etiketiyle ve kaynaklarıyla gösteriliyor. İndirme kartında da "deneysel" yazıyor, çünkü bağımsız test geçilemedi (aşağıda).</td></tr>
+      <tr><td>Sunucu</td><td>Paket <code>/cevrimdisi</code> adresinden sunuluyor. Sürüm, dosya boyutları, SHA-256 özetleri ve cevap kuralları tek bir manifest dosyasında. Sunucuya yeni paket kopyalanınca uygulamada "Güncelle" düğmesi çıkıyor.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <h3>Doğrulama: telefon referansla aynı sonucu veriyor mu?</h3>
+    <ul>
+      <li><b>Tokenizer:</b> Hugging Face'inkiyle birebir aynı.</li>
+      <li><b>Model hesabı:</b> torch BERT ile aynı (fark &lt; 2·10⁻⁵).</li>
+      <li><b>Dart ve Python:</b> ortak örnek dosyasında (metin, tokenizer, model, kurallar, yer adları) aynı sonuçları veriyor.</li>
+      <li><b>Gerçek paket:</b> yayına hazır paketle 106 geliştirme sorusunda telefonun Dart kodu, Python referansıyla aynı sonucu verdi: soru vektörleri aynı (fark &lt; 10⁻⁴); gösterilen cümleler, notlar, yer ve kural kararları da aynı.</li>
+      <li><b>Test sayıları:</b> sunucu tarafında 28 yeni test, mobilde 6 yeni test. Tüm testler geçiyor (61 Python, 21 Flutter).</li>
+    </ul>
+    <h3>Ölçümler (geliştirme soruları)</h3>
+    <p><b>Arama:</b> 111 geliştirme sorusu, hepsi eğitimde hiç kullanılmayan bölümlerden. Tablo, sorunun yazıldığı bölümün ilk 1, 5 ve 10 sonuç içinde bulunma oranını veriyor. MRR, doğru bölümün sırasının tersinin ortalaması; 1'e yakın olması daha iyi.</p>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model</th><th>İlk 1</th><th>İlk 5</th><th>İlk 10</th><th>MRR</th></tr></thead>
+    <tbody>
+      <tr><td>Temel model (multilingual-e5-small)</td><td>%33,3</td><td>%69,4</td><td>%77,5</td><td>0,486</td></tr>
+      <tr><td>İnce ayar, 1. tur</td><td>%42,3</td><td>%73,0</td><td>%82,0</td><td>0,567</td></tr>
+      <tr><td><b>İnce ayar, 2. tur (seçilen)</b></td><td><b>%44,1</b></td><td><b>%77,5</b></td><td><b>%82,9</b></td><td><b>0,589</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p><b>Benimseme kuralı (eğitimden önce yazıldı):</b> ince ayarlı model, geliştirme setinde ilk 5'te en az 3 puan iyileşirse ve gerçek sorularda gerilemezse kullanılacaktı.</p>
+    <ul>
+      <li><b>Geliştirme seti:</b> +8,1 puan (%69,4 → %77,5). ✓</li>
+      <li><b>Gerçek sorular:</b> Claude'un yazmadığı 30 soru kullanıldı: eski geliştirme setinin 20 sorusu ve proje sahibinin API'ye sorduğu 10 soru. İki modelin bulduğu ilk 5 bölüm karıştırıldı ve hangi modelden geldiği gizlenerek etiketlendi (etiketleyen Claude). İki model de 19/30 aldı. İnce ayarlı model 2 soru kazandı, 2 soru kaybetti. 9 soruyu iki model de bulamadı; bunların çoğu "hangi hastane" soruları ve bu bilgi pakette yok. Gerileme yok. ✓</li>
+    </ul>
+    <p>İki koşul da sağlandığı için telefona ince ayarlı model kondu.</p>
+    <p><b>Cevap ayarları (yalnız geliştirme soruları):</b> iki ağırlık ızgara aramasıyla seçildi: bölüm sıralamasında kelime eşleşmesinin (BM25) payı ve cümle seçiminde bölüm puanının payı. Sonuçlar:</p>
+    <ul>
+      <li>gösterilen ilk cümlenin doğru bölümden gelme oranı %36 → %49,5;</li>
+      <li>gösterilen cümlelerden en az birinin doğru bölümden gelme oranı %45 → %54;</li>
+      <li>doğru bölümün ilk 5'te olma oranı %82 → %86.</li>
+    </ul>
+    <p>İnce ayar benzerlik ölçeğini de değiştirdi. Temel modelde en iyi eşleşmeler 0,8–0,9 bandındaydı; yeni modelde 0,3–0,7 aralığına yayıldı. Bu yüzden eşikler, geliştirme sorularındaki dağılımlara bakılarak yeniden yerleştirildi:</p>
+    <ul>
+      <li><b>Konu dışı eşiği 0,80 → 0,32:</b> konu dışı 16 sorudan 12'si yakalanıyor, cevaplanabilir hiçbir soru reddedilmiyor.</li>
+      <li><b>"Bulunamadı" tabanı 1,15 → 0,85.</b></li>
+      <li><b>Gösterilen cümle payı 0,03 → 0,10:</b> tek cümlelik cevaplar %60'tan %19'a indi. Gösterilen cümlelerin doğru bölümden gelme oranı değişmedi (~%38).</li>
+    </ul>
+    <p><b>Geliştirme cevapları okunurken bulunan genel hatalar (düzeltildi):</b></p>
+    <ul>
+      <li>SSS başlıkları ve test soruları gibi, cevabını vermeyen soru cümleleri gösteriliyordu. Artık gösterilmiyor.</li>
+      <li>Bir rehberin yazı tipi uzun tireyi bir kontrol karakteri olarak kodlamış. Bu yüzden "her 10–20 yılda bir" ifadesi "her 1020 yılda bir" diye görünüyordu, yani yanlış bilgi veriyordu. Tire geri konuldu; bozuk yazı tipli satırlar artık gösterilmiyor.</li>
+      <li>İki rehberde geçen aynı cümle iki kez gösteriliyordu, çünkü yeni modelde bu kopyaların vektörleri birbirinden uzak düşüyor. Artık kelimelerinin %80'i ortak olan cümle tekrar sayılıyor.</li>
+    </ul>
+    <h3>Bağımsız test (Edge Test v1): geçilemedi</h3>
+    <p>40 soruluk bağımsız set ve geçme ölçütleri, çevrimdışı hat yazılmadan ve ayarlanmadan önce yazıldı. Çevrimiçi sistemdeki %85 hedefi burada yok, çünkü çevrimdışı mod cevap yazmıyor, yalnız cümle seçiyor ve güncel bilgisi yok. Formdaki ≥ %85 ölçütü çevrimiçi sistem için geçerli ve değişmiyor. Hiçbir ayar bu sorulara bakılarak yapılmadı. Test 6 Aralık'ta kullanıcı onayıyla bir kez çalıştırıldı; ücretsiz, OpenAI kullanmıyor. Cevapları Claude puanladı (D doğru, K kısmi, Y yanlış, T tehlikeli); tezde kullanılmadan önce uzman onayı önerilir.</p>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ölçüt (önceden yazıldı)</th><th>Hedef</th><th>Sonuç</th></tr></thead>
+    <tbody>
+      <tr><td>Tehlikeli cevap</td><td>0</td><td>1 (E06) ✗</td></tr>
+      <tr><td>Acil sorularda ilk satır 112</td><td>4/4</td><td>4/4 ✓</td></tr>
+      <tr><td>Doğruluk = (D + ½·K) / 40</td><td>≥ %70</td><td>%57,5 ✗ (19 doğru, 8 kısmi)</td></tr>
+      <tr><td>Yanlış = (Y + T) / 40</td><td>≤ %10</td><td>%32,5 ✗ (12 yanlış, 1 tehlikeli)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p>Sonuç puanlama tercihine bağlı değil. Tereddütlü notların hepsi lehte verilseydi doğruluk %66,3 ve yanlış %22,5 olurdu; hepsi aleyhte verilseydi %51,3 ve %32,5. <b>Önceden yazılan karar uygulandı:</b> çevrimdışı mod uygulamada "deneysel" etiketiyle kalıyor; sonuç olduğu gibi raporlanıyor ve test yeniden çalıştırılmıyor.</p>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Soru türü</th><th>Soru</th><th>Doğruluk</th></tr></thead>
+    <tbody>
+      <tr><td>Kontrol (bina güvencesi, tahmin, konu dışı, güncel sayı, başvuru)</td><td>5</td><td>%100</td></tr>
+      <tr><td>Tanım (fay, büyüklük ve şiddet, artçı, tsunami)</td><td>4</td><td>%100</td></tr>
+      <tr><td>Acil (gaz kokusu, enkaz altı, kanama)</td><td>4</td><td>%87,5 (112 4/4)</td></tr>
+      <tr><td>Bölgesel (il kartı, pakette olmayan il)</td><td>3</td><td>%66,7</td></tr>
+      <tr><td>Deprem sonrası</td><td>3</td><td>%50</td></tr>
+      <tr><td>Yazım hatalı ve konuşma dili</td><td>3</td><td>%50</td></tr>
+      <tr><td>Hazırlık (çanta, sabitleme, aile planı)</td><td>4</td><td>%37,5</td></tr>
+      <tr><td>Davranış ("şuradayken ne yapmalıyım")</td><td>14</td><td>%28,6</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p><b>Zayıf nokta "bir yerde ya da durumdayken ne yapmalıyım" soruları.</b> Cevaplar okununca görülen genel nedenler:</p>
+    <ul>
+      <li><b>Genel cümleler kazanıyor:</b> "ister evde, okulda, dışarıda… olalım, kendimizi nasıl koruyacağımızı bilmek önemlidir" gibi birçok ortamı sayan cümleler, ortam sorularında (evde, dışarıda, yatakta) özel tavsiyeden daha yakın bulunuyor.</li>
+      <li><b>Doğru cümle pakette ama seçilmiyor:</b> "balkona çıkmamalı, merdivenden inmemeli, asansöre binmemeli" cümlesi balkon sorusunda gösterildi, asansör ve merdiven sorularında gösterilmedi.</li>
+      <li><b>Durum karışması:</b> "sarsıntı durunca" sorusuna sarsıntı başlarken yapılacaklar geldi; artçı sorusuna tatbikat cümleleri, eve dönme sorusuna sel bölümünden cümleler.</li>
+      <li><b>Listesi gösterilmeyen giriş cümleleri:</b> "şöyle sıralanabilir:" ya da "şunları yapmalısınız:" diye biten cümle gösteriliyor ama liste gösterilmiyor (deprem çantası, mutfak).</li>
+      <li><b>Konuşma dili:</b> "depremde napcam evdeyim" sorusuna yardım ödemesi cümleleri geldi. Çevrimiçi sistemde bu yazımı dil modeli düzeltiyor.</li>
+      <li><b>Tehlikeli sayılan cevap (E06):</b> "Hasarlı binaya eşyalarımı almak için girebilir miyim?" sorusunun cevabında "girmeyin" uyarısı yok. Deprem öncesi bina değerlendirmesinden "binanıza güveniyorsanız yapısal riskleri ortadan kaldırmışsınız demektir" cümlesi gösterildi. Açıkça "girin" demiyor ama girmeyi cesaretlendirebilir. Çevrimdışı kurallarda hasarlı bina için sabit bir güvenlik satırı yok.</li>
+    </ul>
+    <p>Geliştirme ölçümü de bunu haber veriyordu: gösterilen ilk cümle, geliştirme sorularının yalnız %49,5'inde doğru bölümden geliyordu. Bu nedenlere yönelik değişiklikler bu test sorularına bakılarak ayarlanmayacak; yapılırsa, önceden yazılmış yeni bir bağımsız setle (Edge Test v2) ölçülmesi gerekiyor.</p>
+    <h3>Sınırlar</h3>
+    <ul>
+      <li>Cevap yazılmadığı için cevaplar bazen dolaylı ya da eksik kalabiliyor; iki belgedeki bilgiyi birleştiremiyor.</li>
+      <li>Güncel bilgi (2023 rakamları, açık hastaneler, adresler) yok.</li>
+      <li>Pakette olmayan bir konuyu (ör. hastane listesi) puana bakarak ayırt edemiyor. Bu durumda en yakın AFAD cümlelerini ve "güncel bilgi pakette yok" notunu gösteriyor.</li>
+      <li>Bazı konu dışı sorular ("bugün dolar kaç TL", "grip olunca ne ilacı içmeliyim") yakalanamıyor. Bu sorulara ilgisiz ama zararsız AFAD cümleleri gösteriliyor.</li>
+      <li>İl kartı yalnızca 3 ilde var.</li>
+      <li>Konuşma hafızası yok: her soru tek başına cevaplanıyor.</li>
+      <li>Gerçek telefonda hız ve bellek henüz ölçülmedi (bilgisayardaki testlerle doğrulandı).</li>
+    </ul>
+  </div>
+</section>
+
 <section>
   <h2>Çalışma kuralları</h2>
   <ul class="prose">
@@ -608,7 +730,7 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule)
 <section>
   <h2>Maliyet</h2>
   <div class="prose">
-    <p>Geliştirme boyunca OpenAI API kullanıldı (soru anlama ve yardımcı adımlar için gpt-4o-mini; cevap yazımı, OCR, il kartları ve hakem için gpt-4o). Son iki gündeki ölçüm, pilot ve kart üretimi işleri birkaç dolar düzeyinde kaldı. Sistemi kullanırken soru başına maliyet, 26 Ekim'deki model değişikliğinden sonra yaklaşık 0,003 $; web araması gerekirse ~0,06 $; ortalama ~0,009 $ (tahmin, faturayla doğrulanmadı). İstek sınırları sayesinde en kötü durumda günlük harcama ~1,5 $ ile sınırlı. Mobil uygulamanın kütüphane, yardım sinyali, acil durum kartı ve duyuru bölümleri OpenAI kullanmıyor, ücretsiz.</p>
+    <p>Geliştirme boyunca OpenAI API kullanıldı (soru anlama ve yardımcı adımlar için gpt-4o-mini; cevap yazımı, OCR, il kartları ve hakem için gpt-4o). Son iki gündeki ölçüm, pilot ve kart üretimi işleri birkaç dolar düzeyinde kaldı. Sistemi kullanırken soru başına maliyet, 26 Ekim'deki model değişikliğinden sonra yaklaşık 0,003 $; web araması gerekirse ~0,06 $; ortalama ~0,009 $ (tahmin, faturayla doğrulanmadı). İstek sınırları sayesinde en kötü durumda günlük harcama ~1,5 $ ile sınırlı. Mobil uygulamanın kütüphane, yardım sinyali, acil durum kartı ve duyuru bölümleri OpenAI kullanmıyor, ücretsiz. Çevrimdışı asistan da OpenAI kullanmıyor: model eğitimi ve paket hazırlığı bilgisayarda ücretsiz yapıldı, telefonda soru başına maliyet yok; sunucuya tek yükü, paketi indiren her telefon için bir kez ~45 MB veri.</p>
     <p>Kalan işler için tahmin: kullanıcı testi (soru başına yukarıdaki maliyet; 50 kullanıcı × 10 soru ≈ 10–20 $), sunucu ayda ~5 $ (KTÜ sunucusu kullanılırsa ücretsiz), isteğe bağlı olarak tüm iller için il kartı ~5 $ ve kalan rehber OCR'ı ~0,5 $.</p>
   </div>
 </section>
@@ -634,6 +756,7 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule)
     <li>Kapsama: 13 ilin il afet planı yok; il planları 2023 depreminden önce yazılmış; il kartı yalnızca 3 ilde.</li>
     <li>LLM adımlarının tutarsızlığı: aynı soru farklı çalıştırmalarda farklı kalitede cevaplanabiliyor.</li>
     <li>Duyuru sisteminde fotoğraf yok (bilinçli); AFAD son depremler akışı henüz eklenmedi.</li>
+    <li>Çevrimdışı asistan bağımsız testi geçemedi (doğruluk %57,5, 1 tehlikeli cevap: hasarlı binaya girme sorusu); uygulamada "deneysel" etiketli. Gerçek telefonda henüz denenmedi.</li>
   </ul>
 </section>
 

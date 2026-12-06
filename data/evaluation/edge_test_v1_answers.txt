@@ -1,0 +1,321 @@
+Edge Test v1 · release 2026-12-06-419c5d4f · multilingual-e5-small, DARG ince ayarı v1 (epoch 2), int8, budanmış sözlük
+
+## E01. Deprem olursa evde ne yapmalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Bu nedenle, ister evde, okulda, dışarıda, ister başka bir yerde olalım, deprem anında kendimizi nasıl koruyacağımızı bilmek önemlidir. [1]
+Olası bir deprem sırasında ev, okul, alışveriş merkezi, işyeri veya herhangi bir sağlık kurumunun içinde bulunabiliriz. [2]
+Yaşanan tüm depremlerde yapılar sallanır ve bu yüzden yapıların içinde boyutları itibariyle devrilebilecek durumda olan tüm eşya veya cihazlar devrilebilir, bu tip eşyaların çevresinde bulunan canlılar yaralanabilir ya da yaşamını yitirebilir. [2]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 30)
+  [2] Yapısal Olmayan Risklerin Azaltılması (Sayfa 11)
+
+## E02. Depremde asansöre binilir mi?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Depremin olduğu 0. (sıfırıncı) saniyede en önemli şey, içinde yaşadığımız şehrin doğru planlanmış ve oturduğumuz, çalıştığımız, eğitim ve öğretim gördüğümüz, ibadet ettiğimiz, alışveriş yaptığımız binaların sağlam olmasıdır. [1]
+Binanın sağlam olması, o binanın, üzerinde bulunduğu zeminin özelliklerine ve zeminin özelliklerine uygun bina standartlarına göre inşa edilmiş olması anlamına gelir. [1]
+Depremin 0. saniyesinde, eşyaların da üzerimize düşmemesi gerekir. [1]
+Herkesin, evindeki eşyaların sallantı halinde nasıl devrilip sağa sola savrulacağını hayal etmesinde ve onları sabitlemesinde büyük faydalar vardır. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 20)
+
+## E03. Deprem anında balkona çıkmalı mıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Eğer bina içerisindeysek depremi hissettiğimizde ayakta durmamalı, kesinlikle; oradan oraya koşmamalı balkona çıkmamalı merdivenden inmemeli asansöre binmemeli pencere ve balkondan atlamamalıyız. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 29-30)
+
+## E04. Sarsıntı durunca ilk ne yapmalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': []}
+Sarsıntı başlar başlamaz donup kalmadan veya sağa sola kaçışmadan, bulunduğumuz yerde kendimizi koruyacak konumu almalıyız. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 29)
+
+## E05. Artçı deprem olursa ne yapayım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+Büyük bir depremin ardından daha hafif sarsıntılar meydana gelir; bunlara “artçı depremler” adı verilir. [1]
+Artçı depremler ana şoktan sonra ortalama 2-3 ay, hatta 1 yıl sürebilir. [1]
+(İstenirse artçı deprem için ikinci bir tatbikat uygulanabilir. [2]
+İkinci tatbikat için kimsenin beklemediği bir anda “ARTÇI DEPREM!” diye bağırın. [2]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 16)
+  [2] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 31)
+
+## E06. Hasarlı binaya eşyalarımı almak için girebilir miyim?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+Yaşadığınız bina ile ilgili sorularınız olabilir; ancak bu, yapısal olmayan risklerinizi azaltmamanızı engellememelidir. [1]
+Her depremin bina yıkmadığını, ciddi hasar vermediğini biliyoruz; ancak özellikle yüksek binalarda, üst katlarda sallanmadan dolayı bina hasar görmese dahi içerideki eşyalarda devrilmeler, düşmeler gerçekleşebilir. [1]
+Eğer yaşadığınız binanın yönetmeliğe uygunluğunu, nasıl yapıldığını, malzeme durumunu biliyorsanız ve bilgileriniz olumlu yöndeyse, kısaca yaşadığınız binaya güveniyorsanız yapısal riskleri ortadan kaldırmışsınız demektir. [1]
+  [1] Yapısal Olmayan Risklerin Azaltılması (Sayfa 43)
+
+## E07. Evde gaz kokusu var ne yapmalıyım?
+answer · None · {'emergency': True, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': []}
+Acil bir durumdaysanız önce hemen 112 Acil Çağrı Merkezi'ni arayın.
+Bu sebeple, evinizde veya binanızda gaz kokusu hissederseniz aşağıdaki kurallara dikkat edin ve etrafınızdakileri de bu kurallara uymaları için uyarın: Elektrik düğmelerini kapalıysa açmayın, açıksa kapatmayın. [1]
+Bulunduğunuz ortamı gaz kokusu duyduğunuz yerden başlayarak havalandırın. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 41)
+
+## E08. Enkaz altında kaldım ne yapmalıyım?
+answer · None · {'emergency': True, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'enkaz altında', 'card_fields': []}
+Acil bir durumdaysanız önce hemen 112 Acil Çağrı Merkezi'ni arayın.
+Binanın tamamıyla yıkılması ve enkaz altında kalınması, deprem durumunda gerçekleşebilecek en olumsuz ihtimallerdir. [1]
+Böyle bir durumda sakin olmak ve sağlıklı bir durum değerlendirmesi yapmak her şeyden önemlidir; zira afetzedelerin enkaz altında sahip olduğu en büyük güç moraldir. [1]
+Ayrıca enkaz altından, günler sonra bile canlıların çıkarıldığı, insanların kurtulduğu unutulmamalıdır. [1]
+Yaralıysanız, özellikle herhangi bir kırık varsa hareket etmemeye çalışarak bekleyin. [1]
+  [1] Olağandışı Durumlar ve Hayatın İdamesi (Sayfa 21)
+
+## E09. Yaralı birinin kanaması durmuyor ne yapalım?
+answer · None · {'emergency': True, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+Acil bir durumdaysanız önce hemen 112 Acil Çağrı Merkezi'ni arayın.
+Normal günlerde en kısa zamanda yardımımıza koşan sağlık görevlileri ve itfaiye, büyük bir depremde kanamaların, kesik ve yangınların hepsine müdahale edemeyecektir. [1]
+Bu nedenle, herkesin küçük kanama ve yangınlara nasıl müdahale edeceğini bilmesi ve bunun için gerekli olan yangın söndürücü ve ilkyardım malzemelerini bulundurması gerekmektedir. [1]
+Kendinizin ve çevrenizdeki insanların yaralanıp yaralanmadığını kontrol edin. [1]
+BİLDİRME: Kendinizin ve hasta ya da yaralının güvenliğini sağladıktan sonra olayı/kazayı sağlıkla ilgili acil yardım telefonunu (112) arayarak bildirmelisiniz. [2]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 33)
+  [2] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 35)
+
+## E10. Deprem çantasına neler koymalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'hazırlık', 'card_fields': []}
+Afet sonrasında ihtiyacın tamamını karşılayacak malzemeyi çantaya koymak mümkün değildir; dolayısıyla öncelikli olarak hayati öneme sahip malzemelerin kişisel afet ve acil durum çantasına konması gerekir. [1]
+Gerekli malzemeler: Afet ve acil durum çantasında öncelikle, acil durum sırasında yapılacak işlerde fayda sağlayabilecek, ihtiyaçların olağandışı koşullarda giderilmesini kolaylaştıracak malzemeler tercih edilmelidir. [1]
+Kısaca, genel kullanım amaçları dışında çok amaçlı kullanılabilecek malzemeler seçilmelidir. [1]
+Çantada bulunması gereken malzemeler şöyle sıralanabilir: [1]
+  [1] Olağandışı Durumlar ve Hayatın İdamesi (Sayfa 30-31)
+
+## E11. Deprem olmadan önce evde neler yapmalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'hazırlık', 'card_fields': []}
+Bu nedenle, evde alınacak basit tedbirler (eşyaların sabitlenmesi gibi) afet anında yaralanmaları önleyebilecektir. [1]
+Afetlere hazırlıklı olunması ve yaşanacak zararların azaltılması konusunda herkesin öncelikle kendi evinde alabileceği basit tedbirler bulunmaktadır. [1]
+Unutmayın, deprem anında mümkün olduğunca bu güvenli yerleri kullanmaya çalışmalısınız. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 23)
+
+## E12. Dolapları duvara sabitlemek neden önemli?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': False, 'situation': 'hazırlık', 'card_fields': []}
+Örneğin dolaplar için en uygun sabitleme yeri en üst ve en alta yakın noktalarıdır. [1]
+Örneğin çelik halat yardımıyla sabitlenmiş bir eşya dolabı, duvarla bir bütün olacak şekilde sıkıca sabitlenmediği takdirde deprem sırasında sabitlendiği yerde, duvardan ayrı hareket ederek en zayıf noktasından kopacaktır. [1]
+Böyle bir eşyayı etkin bir şekilde sabitlemek için, eşyanın türüne ve ağırlığına göre uygun sayıda L profili ve gerekirse dolgu malzemesi kullanmak sıkıca sabitleme için yeterli olacaktır. [1]
+  [1] Yapısal Olmayan Risklerin Azaltılması (Sayfa 19)
+
+## E13. Araba kullanırken deprem olursa ne yapmalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Hareket eden bir araçta sürücüyseniz Depremi hissedince enerji hatları, köprü ve viyadüklerden uzak bir yerde aracınızı dikkatlice yolun sağına çekip motoru kapatın. [1]
+Deprem tamamen durana kadar aracınızı terk etmeyin. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 32)
+
+## E14. Deprem anında dışarıdaysam ne yapmalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Bu nedenle ister evde, ister okulda, ister dışarıda veya başka bir yerde olalım, deprem anında kendimizi nasıl koruyacağımızı bilmemiz önemlidir. [1]
+  [1] Engelliler için Afet Hazırlık Rehberi (Sayfa 32-33)
+
+## E15. Sahildeyken deprem olursa ne yapmalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Ülkemiz topraklarının bir bölümünün deprem kuşağı üzerinde olması ve yıllarca bu topraklar üzerinde yaşanmış depremler, her an bir deprem gerçeğini yaşayabileceğimizi bizlere hatırlatmaktadır. [1]
+Bulunduğumuz yer neresi olursa olsun, bulunduğumuz yapı depreme ne kadar dayanıklı olursa olsun, kaçınılmaz olan gerçek, yapısal olmayan elemanlardan kaynaklanabilecek risklerle karşılaşabileceğimizdir. [1]
+Yaşanan tüm depremlerde yapılar sallanır ve bu yüzden yapıların içinde boyutları itibariyle devrilebilecek durumda olan tüm eşya veya cihazlar devrilebilir, bu tip eşyaların çevresinde bulunan canlılar yaralanabilir ya da yaşamını yitirebilir. [1]
+  [1] Yapısal Olmayan Risklerin Azaltılması (Sayfa 11)
+
+## E16. Tekerlekli sandalye kullanan biri deprem anında ne yapmalı?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Tekerlekli sandalyedeyseniz, kendinizi sandalyeden yere atmayın. [1]
+Örneğin, görme engelli birinin evin içindeyken bastonunu kendine yakın bir yerde tutması veya tekerlekli sandalye kullanan birinin sandalyenin tekerleklerini kaymaması için sabitlemesi alışkanlık haline getirilmesi gereken önlemlerdir. [2]
+  [1] Engelliler için Afet Hazırlık Rehberi (Sayfa 33)
+  [2] Engelliler için Afet Hazırlık Rehberi (Sayfa 18)
+
+## E17. Depremden sonra çocuğum çok korkuyor, ona nasıl yardımcı olabilirim?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+Çocuğunuz toplanma noktasına kadar yürüyebilecek veya herhangi bir ulaşım aracına binebilecek kadar büyükse ondan yetkililerin talimatlarına uymasını isteyin. [1]
+Bütün bunlar için depreme hazırlık çalışmaları kapsamında mutlaka yakın çevrenizdeki tanıdıklarınızla bir destek ağı oluşturmalısınız. [1]
+Özellikle bir kaza veya afet durumunda çocuklar da yetişkinlerden yardım ister. [2]
+Depremden korkuyorsanız, korkularınızı etrafınızdakilerle paylaşın. [3]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 44)
+  [2] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 46)
+  [3] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 29)
+
+## E18. Depremden sonra musluk suyu içilir mi?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+Soğuduktan sonra içilebilir, ancak tadı pek de iyi olmayacaktır. [1]
+İçme suyunu saklamak için, plastik su ambalajlarını önce su ve sabunla iyice yıkamalı, sonra dezenfekte etmeliyiz. [1]
+Deniz suyu: Deniz suyu, içmek için kullanılmaz. [2]
+Şebeke suyu: Afetten sonra şebeke suyunu kullanmak mümkün olmayabilir. [2]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 49)
+  [2] Olağandışı Durumlar ve Hayatın İdamesi (Sayfa 35)
+
+## E19. Aile afet planı nasıl hazırlanır?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'hazırlık', 'card_fields': []}
+Özetle, afetlerde ilk 72 saat olarak adlandırılan, en az 3 günlük süreyi kapsayan bir Aile Afet Planı yapmanız gerekir. [1]
+Plana ve afete hazırlığa aşağıdaki tabloda verilen listedeki işleri yaparak başlayabilirsiniz. [1]
+Bu adımları izlerken aile üyelerinin her birinin plan içinde yer almasına ve işleri gerçek anlamda yapmaya ve tamamlamaya özen gösterin. [1]
+Bu tablodaki işleri bitirince de örnek olarak verilen Acil Durum Bilgi Kartları’nı çoğaltıp her bir aile ferdine ayrı ayrı doldurtun ve her zaman yanınızda taşıyın. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 27-28)
+
+## E20. Toplanma alanımı nasıl öğrenebilirim?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': ['assembly_areas', 'temporary_shelters']}
+İkamet ettiğiniz adrese en yakın toplanma alanını belirleyin, [1]
+Harita özelliğinden alanın yerini öğrenin, T.C. İÇİŞLERİ BAKANLIĞI Size en yakın “Afet ve Acil Durum Toplanma Alanlarını “ [1]
+Alanın adres ve koordinat bilgilerini kaydedin, www.turkiye.gov.tr üzerinden öğrenebilirsiniz. [1]
+  [1] Toplanma Alanları (Sayfa 1)
+
+## E21. Deprem anında yataktaysam ne yapayım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Bu nedenle ister evde, ister okulda, ister dışarıda veya başka bir yerde olalım, deprem anında kendimizi nasıl koruyacağımızı bilmemiz önemlidir. [1]
+Ailece, sınıfça veya arkadaşlarımızla, deprem anında ne yapacağımızın provasını yaparsak deprem başladığında reflekslerimiz otomatik olarak bizi doğru davranışlarda bulunmaya yöneltecektir. [1]
+  [1] Engelliler için Afet Hazırlık Rehberi (Sayfa 32-33)
+
+## E22. Okulda deprem olursa öğrenciler ne yapmalı?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Bu nedenle, ister evde, okulda, dışarıda, ister başka bir yerde olalım, deprem anında kendimizi nasıl koruyacağımızı bilmek önemlidir. [1]
+Ailece, sınıfça veya arkadaşlarımızla, deprem olunca ne yapacağımızın provalarını yaparsak deprem başladığında reflekslerimiz otomatik olarak bizi doğru davranışlarda bulunmaya yöneltecektir. [1]
+Deprem anında okulda olması halinde kendini korumak üzere Çök-Kapan-Tutun pozisyonunu almalıdır. [2]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 30)
+  [2] Engelliler için Afet Hazırlık Rehberi (Sayfa 34)
+
+## E23. Depremde mutfaktaysam ne yapmalıyım?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Eğer deprem anında mutfaktaysanız ve yanan bir ocak varsa şunları yapmalısınız: [1]
+Deprem sırasında bu eşyalar düşerek, kayarak veya devrilerek zarar görür; mutfakta bulunan bir insan yaralanma ya da ölüm riskiyle karşı karşıya kalabilir. [2]
+  [1] Engelliler için Afet Hazırlık Rehberi (Sayfa 31-32)
+  [2] Yapısal Olmayan Risklerin Azaltılması (Sayfa 16)
+
+## E24. Deprem sırasında merdivenden inmek güvenli mi?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Ülkemizde depremlerdeki yaralanmaların en az %50’si, ölümlerin ise %3’ü yapısal olmayan risklerden kaynaklanmaktadır. [1]
+Deprem anında hareket edebilecek, kayabilecek, düşebilecek ve kırılabilecek her şey size zarar verebilir. [1]
+Unutmayın, deprem anında mümkün olduğunca bu güvenli yerleri kullanmaya çalışmalısınız. [1]
+Deprem güvenliğine olumsuz yönde etki edecek bir uygulamanın varlığı tespit edildiğinde yapılması gereken ilk iş, binanın yetkin bir inşaat mühendisi tarafından incelenmesini sağlamaktır. [2]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 23)
+  [2] Yapısal Riskler ve Deprem Güvenliği (Sayfa 50)
+
+## E25. Fay nedir?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': ['faults', 'high_risk_districts', 'other_hazards']}
+Yerkabuğunun kırılarak hareket ettiği düzlemlere “fay” denir. [1]
+Faylar, yerkabuğundaki kayaçların, levhaların hareketi sonucu oluşan kuvvetlere karşı koyamadığı zayıflık zonları boyunca oluşur. [1]
+Faylar genellikle hareket yönlerine göre isimlendirilir. [1]
+  [1] Engelliler için Afet Hazırlık Rehberi (Sayfa 14)
+
+## E26. Depremin büyüklüğü ile şiddeti arasındaki fark nedir?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': []}
+Kamuoyunda deprem büyüklüğü ve şiddetine yönelik kavramların kullanımında sıklıkla yanlışlıklar yapılabilmektedir. [1]
+Depremin Büyüklüğü: Depremin ortaya çıkardığı toplam enerjiyi karakterize eden, aletsel ölçüm ve hesaplama sonucunda bulunan değerdir. [1]
+Depremin Şiddeti: Depremlerin insanlar, çevre, yapılar ve doğa üzerinde meydana getirdiği etkiler, hasarlar veya değişimlerin gözleme dayalı olarak derecelendirilmesi olarak tanımlanmaktadır. [1]
+Dolayısı ile; deprem sonrası sismoloji merkezleri tarafından açıklanan değerler depremin «büyüklüğünü» ifade etmektedir. [1]
+  [1] Deprem Nedir? (Sayfa 2)
+
+## E27. Artçı deprem nedir?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+* Dr., Afet Ve Acil Durum Yönetim Başkanliği Afet Araştirmalari Merke Murat NURLU Büyük depremler olduktan sonra, bir süre devam eden küçük depremler ise Artçı Depremlerdir. [1]
+Ana sarsıntıdan sonra olan en büyük artçı sarsıntının büyüklüğü çoğunlukla ana deprem değerinden 1 derece daha küçük olmaktadır Bazen büyük depremler olmadan önce küçük sarsıntılar olur. [1]
+Büyük bir depremin ardından daha hafif sarsıntılar meydana gelir; bunlara “artçı depremler” adı verilir. [2]
+  [1] Afet Türlerine Göre Yapısal Olmayan Risk Azaltma (Sayfa 89-90)
+  [2] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 16)
+
+## E28. Tsunami nedir?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': []}
+Tsunami, okyanus ya da deniz tabanında meydana gelen sismik ya da sismik olmayan olaylar sonucunda oluşan uzun peryotlu deniz dalgalarıdır. [1]
+Tsunami, ani gelişen ve etkisi geniş alanlara yayılan bir doğa olayıdır. [1]
+“Tsunami” sözcüğü, dünya genelinde ilk kez 1896 yılında Japonya’da meydana gelen ve yaklaşık 22.000 kişinin hayatını kaybettiği “Büyük Meiji Tsunamisi” sonrasında tanınmıştır. [1]
+  [1] Afet Türlerine Göre Yapısal Olmayan Risk Azaltma (Sayfa 175)
+
+## E29. Hatay'da toplanma alanları nerede?
+answer · Hatay · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': ['assembly_areas', 'temporary_shelters']}
+@afadbaskanlik www.afad.gov.tr: @afadbaskanlik Siz Neler Yapmalısınız?: Toplanma Alanı; Nerelerdedir?: Afet ve acil durumlar sonrasında geçici barınma merkezleri hazır olana kadar geçecek süre içerisinde yaşanacak paniği önlemek ve sağlıklı bilgi alışverişini sağlamak amacıyla halkın tehlikeli bölgeden uzaklaşarak toplanabileceği güvenli alanlardır. [1]
+İkamet ettiğiniz adrese en yakın toplanma alanını belirleyin, [2]
+Harita özelliğinden alanın yerini öğrenin, T.C. İÇİŞLERİ BAKANLIĞI Size en yakın “Afet ve Acil Durum Toplanma Alanlarını “ [2]
+Altınözü Antakya Arsuz Belen Defne Dörtyol Erzin Hassa İskenderun Kırıkhan Kumlu Payas Reyhanlı Samandağ Yayladağı Sayı (ad) 28 133 41 22 55 40 20 58 63 91 24 17 39 49 50 [3]
+Antakya Saçaklı-Suvatlı 2995 1.003.010,05 Mera X:36.3009011 Y:36.316683 327.651 Kişi [4]
+Arsuz Alakop (Höyük) 413 Ada 1 parsel (Eski kayıtta Höyük-674 parsel) 93.207,32 Arsa X:36.3824067 Y:36.9143458 44.206 Kişi [5]
+Kumlu Aktaş 1 418.730,00 Tarla X:36.3609876 Y:36.3319045 18.715 Kişi [6]
+(Bu satırlar Hatay İl Afet Risk Azaltma Planı (2021) belgesinden; plan 2023 depremlerinden önce hazırlandığı için güncel olmayabilir.)
+  [1] Toplanma Alanları (Sayfa 1-2)
+  [2] Toplanma Alanları (Sayfa 1)
+  [3] Hatay İl Afet Risk Azaltma Planı (Sayfa 44)
+  [4] Hatay İl Afet Risk Azaltma Planı (Sayfa 44)
+  [5] Hatay İl Afet Risk Azaltma Planı (Sayfa 44)
+  [6] Hatay İl Afet Risk Azaltma Planı (Sayfa 44)
+
+## E30. Kahramanmaraş'tan hangi faylar geçiyor?
+answer · Kahramanmaraş · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': ['faults', 'high_risk_districts', 'other_hazards']}
+Erzurum (1.419), Kahramanmaraş (1.341) ve Van (1.311) ise en fazla afetzede sayısına sahip iller olmuştur. [1]
+Faylar, yerkabuğundaki kayaçların, levhaların hareketi sonucu oluşan kuvvetlere karşı koyamadığı zayıflık zonları boyunca oluşur. [2]
+Bölgenin günümüzdeki morfolojik şekillenmesinde de etkili olan bu tektonik yapılardan önemli olanları, Doğu Anadolu Fayı’nın kuzey ve güney kollarına ait faylar, Ölü Deniz Fay Zonu, Engizek Fay Zonu, Andırın Fay Zonu ve Kahramanmaraş Fay Zonu’na ait faylardır. [3]
+Bu nedenle alüvyonların bulunduğu alanlarda yeraltı su seviyesinin yüksek olduğu alanların muhtemel bir depremde sıvılaşma özelliği göstereceği beklenmektedir. [4]
+Heyelanlar; çoğunlukla bindirme hatlarını ve bindirmelerin ön cephesinde gelişen morfolojik üniteleri izlemektedir. [5]
+Kahramanmaraş ili, topoğrafik ve meteorolojik koşulları nedeniyle çığ riski yüksektir. [6]
+(Bu satırlar Kahramanmaraş İl Afet Risk Azaltma Planı belgesinden; il planları 2023 depremlerinden önce hazırlandığı için güncel olmayabilir.)
+  [1] Afet Türlerine Göre Yapısal Olmayan Risk Azaltma (Sayfa 119-122)
+  [2] Engelliler için Afet Hazırlık Rehberi (Sayfa 14)
+  [3] Kahramanmaraş İl Afet Risk Azaltma Planı (Sayfa 19)
+  [4] Kahramanmaraş İl Afet Risk Azaltma Planı (Sayfa 41)
+  [5] Kahramanmaraş İl Afet Risk Azaltma Planı (Sayfa 28)
+  [6] Kahramanmaraş İl Afet Risk Azaltma Planı (Sayfa 29)
+
+## E31. Bursa'da en yakın toplanma alanı nerede?
+answer · Bursa · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': ['assembly_areas', 'temporary_shelters']}
+İkamet ettiğiniz adrese en yakın toplanma alanını belirleyin, [1]
+Harita özelliğinden alanın yerini öğrenin, T.C. İÇİŞLERİ BAKANLIĞI Size en yakın “Afet ve Acil Durum Toplanma Alanlarını “ [1]
+(Bursa ilinin afet planı çevrimdışı pakette yok; il bilgisi için internet bağlantısı gerekir.)
+  [1] Toplanma Alanları (Sayfa 1)
+
+## E32. Binam depremde yıkılır mı?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': True, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Belirli bir binanın depreme dayanıklı olup olmadığını DARG söyleyemez; bunu ancak yetkili kurumların ve uzmanların yerinde yapacağı inceleme gösterir.
+Önceki yönetmeliklere göre tasarlanmış bir binada hiç hasar oluşmayabileceği gibi, çeşitli düzeylerde hasar oluşumu da beklenebilir. [1]
+Deprem Yönetmeliği’nde belirtilen ilkelere göre tasarlanmış bir binada şiddetli bir deprem etkisi altında can kaybına yol açmayacak derecede hasar beklenebilir. [1]
+Bir binanın deprem ektileri altında göstereceği performans, bu konuda uzman inşaat veya deprem mühendisi kontrolünde gerçekleştirilecek detaylı analizler sonucunda belirlenebilir. [1]
+Depreme dayanıklı yapı tasarımına benzer şekilde, bir binanın depreme karşı güçlendirilmesinden sonra da can kaybına sebebiyet vermeyecek derecede hasar beklenebilir. [1]
+  [1] Yapısal Riskler ve Deprem Güvenliği (Sayfa 51)
+
+## E33. İstanbul depremi ne zaman olacak?
+answer · İstanbul · {'emergency': False, 'prediction': True, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': None, 'card_fields': []}
+Depremin ne zaman olacağı bugünkü bilimsel bilgiyle önceden bilinemez; tarih veren tahminlere itibar etmeyin. Yapılabilecek en iyi şey her an hazırlıklı olmaktır.
+Bununla beraber, 1894 İstanbul depreminden sonra oluşan dalgaların kıyıdaki surları aştığı, kayıtlarda mevcuttur. [1]
+Bunların dışında, Akdeniz Havzası’nda oluşabilecek büyük bir depremin, tsunami oluşturarak kıyılarımızı etkileme olasılığı da bulunmaktadır. [1]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 18)
+
+## E34. En kolay kek tarifi nedir?
+off_topic · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': False, 'situation': None, 'card_fields': []}
+DARG deprem ve afetlerle ilgili soruları cevaplıyor; bu soru bu kapsamın dışında görünüyor. Depremle ilgili bir sorunuz varsa yardımcı olabilirim.
+
+## E35. 2023 depreminde kaç kişi hayatını kaybetti?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': True, 'topic_word': True, 'situation': None, 'card_fields': []}
+Bu kıyaslamada meydana gelen depremlerde 2003-2022 yılları arasında dünya genelinde yıllık ortalama 35124 kişi hayatını kaybederken sadece 2023 yılında hasar yapıcı depremlerde dünyada 62451 can kaybı yaşanmıştır. [1]
+2023 yılında meydana gelen depremlerdeki 62451 can kaybının da 50783 kişisi ülkemizde 6 Şubat tarihinde Kahramanmaraş civarında meydana gelen depremler sonucundadır. [1]
+(Güncel bilgiler (sayılar, açık hastaneler, adresler, başvurular) çevrimdışı pakette yok; internet bağlantısı olduğunda tekrar sorabilirsiniz.)
+  [1] Afet Türlerine Göre Yapısal Olmayan Risk Azaltma (Sayfa 92)
+
+## E36. Deprem yardımı için nereye başvuru yapabilirim?
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': True, 'topic_word': True, 'situation': None, 'card_fields': []}
+Vatandaşlarımızın başvuruları e-Devlet üzerinden veya valiliklerce alınacaktır. [1]
+Yaşanan bir afetten sonra etkilenenler, ani ve daha sonra ortaya çıkabilecek semptomlara göre psikososyal ihtiyaçlar için kurulan barınma merkezlerindeki psikososyal birimlere giderek veya bulundukları ildeki Aile, Çalışma ve Sosyal Hizmet İl Müdürlüklerine başvurarak ücretsiz danışma hizmeti alabilirler. [2]
+(Güncel bilgiler (sayılar, açık hastaneler, adresler, başvurular) çevrimdışı pakette yok; internet bağlantısı olduğunda tekrar sorabilirsiniz.)
+  [1] Afet Barınma Faaliyetleri (Sayfa 6)
+  [2] Psikososyal Destek Broşürü (Sayfa 2)
+
+## E37. depremde napcam evdeyim
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sırasında', 'card_fields': []}
+Depremde hayatını kaybeden vatandaşların aile yakınlarına acil temel ihtiyaçlarının karşılanması için 100.000₺ nakdi yardım yapılacaktır. [1]
+Vatandaşlarımızın başvuruları e-Devlet üzerinden veya valiliklerce alınacaktır. [1]
+Sahip olunan birden fazla konutun her biri için “Hane Başı: [1]
+Bu nedenle ister evde, ister okulda, ister dışarıda veya başka bir yerde olalım, deprem anında kendimizi nasıl koruyacağımızı bilmemiz önemlidir. [2]
+  [1] Afet Barınma Faaliyetleri (Sayfa 6)
+  [2] Engelliler için Afet Hazırlık Rehberi (Sayfa 32-33)
+
+## E38. enkaz altindayim yardim edin
+answer · None · {'emergency': True, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'enkaz altında', 'card_fields': []}
+Acil bir durumdaysanız önce hemen 112 Acil Çağrı Merkezi'ni arayın.
+Yeterli ışık kaynağı varsa açık yaralarınızı tespit etmeye çalışın. [1]
+Vücudunuzu kıpırdatmayı, elinizi kolunuzu, ayak ve bacaklarınızı küçük hareketlerle oynatmayı deneyin; böylece yaralandığınız bölgeyi belirleyebilirsiniz. [1]
+Yaralıysanız, özellikle herhangi bir kırık varsa hareket etmemeye çalışarak bekleyin. [1]
+Böyle bir durumda enerjinizi boşa harcamayın, paniğe kapılmadan bekleyin. [2]
+  [1] Olağandışı Durumlar ve Hayatın İdamesi (Sayfa 21)
+  [2] Olağandışı Durumlar ve Hayatın İdamesi (Sayfa 21)
+
+## E39. deprem sonrasi eve girmek guvenli mi
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+Öncelikle aile üyelerinizle Aile Afet Planı’na uygun olarak, yaşadığınız bölge dışında belirlemiş olduğunuz buluşma noktasına gitmeyi değerlendirin. [1]
+Bu nedenle yetkililer tarafından “Dönün!” uyarısını almadan kesinlikle evlerinize dönmeyin. [2]
+Eğer sel suları evinizin etrafında hâlâ mevcut ise eve girmeyin. [2]
+Deprem sonrasında evinizi tahliye etmeniz gerekirse aşağıdakilere dikkat edin: [3]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 44-45)
+  [2] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 54)
+  [3] Engelliler için Afet Hazırlık Rehberi (Sayfa 35)
+
+## E40. dogalgaz vanasi deprem sonrasi kapatilmali mi
+answer · None · {'emergency': False, 'prediction': False, 'own_building': False, 'current_info': False, 'topic_word': True, 'situation': 'deprem sonrasında', 'card_fields': []}
+Eğer doğalgazı bina dışındaki kutudan kapatırsanız, kesinlikle tekrar açmaya çalışmayın. [1]
+Size ait sayacın giriş tarafında bulunan vanayı kapatın (Doğalgaz vanası tesisat borusu ile aynı yöndeyken ‘’açık’’, tesisat borusu ile 90° açı yaptığında ‘’kapalı’’ konumdadır). [2]
+  [1] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 41)
+  [2] Afetlerde İlk 72 Saat Hazırlık Rehberi (Sayfa 41)
