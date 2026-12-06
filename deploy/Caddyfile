@@ -17,6 +17,12 @@
 	}
 	handle {
 		root * /srv/site
+		# Browsers check again on every visit (a cheap 304 when nothing changed), so an update shows at once
+		# instead of an old style.css under a new page. The fonts never change in place, so they are kept.
+		@fonts path /fonts/*
+		header @fonts Cache-Control "public, max-age=2592000"
+		@pages not path /fonts/*
+		header @pages Cache-Control "no-cache"
 		file_server
 	}
 }

@@ -1,9 +1,16 @@
-PyMuPDF>=1.24.0
-faiss-cpu>=1.8.0
-sentence-transformers>=3.0.0
-rank-bm25>=0.2.2
-openai>=2.0.0
-python-dotenv>=1.0.0
-langgraph>=1.0,<2
-fastapi>=0.135
-uvicorn>=0.30
+# Exact versions the tests and measurements ran with, so a rebuild of the server image cannot pull in a newer release
+# that breaks it (fastapi 0.165.1 failed every request on the server in December 2026). Upgrade on purpose: change a
+# version here, run the tests, then deploy.
+PyMuPDF==1.28.2
+faiss-cpu==1.15.0
+sentence-transformers==6.0.1
+transformers==5.17.0
+rank-bm25==0.2.2
+openai==2.30.0
+python-dotenv==1.1.1
+langgraph==1.2.15
+fastapi==0.143.2
+starlette==1.0.0
+# fastapi's telemetry calls opentelemetry's get_logger with positional arguments; 1.46.0 no longer accepts them
+opentelemetry-api==1.45.1
+uvicorn==0.32.1
