@@ -133,8 +133,24 @@ class UnigramTokenizer {
     return fused;
   }
 
+  List<int> pieceIds(String text) => [for (final word in words(text)) ...segment(word)];
+
   List<int> encode(String text, {int maxTokens = 128}) {
-    final ids = [for (final word in words(text)) ...segment(word)];
+    final ids = pieceIds(text);
     return [bosId, ...ids.take(maxTokens - 2), eosId];
+  }
+
+  /// <s> first </s></s> second </s> (the sentence-pair form of XLM-R models); too long: the longer side is cut from
+  /// its end, one piece at a time.
+  List<int> encodePair(String first, String second, {int maxTokens = 160}) {
+    final a = pieceIds(first), b = pieceIds(second);
+    while (a.length + b.length + 4 > maxTokens) {
+      if (a.length > b.length) {
+        a.removeLast();
+      } else {
+        b.removeLast();
+      }
+    }
+    return [bosId, ...a, eosId, eosId, ...b, eosId];
   }
 }

@@ -1,0 +1,486 @@
+{
+ "bütünleşik afet yönetimi ne demek": {
+  "bütünleşik kaynak yönetimi (İng. integrated resource planning) Afet yönetim sisteminin tüm aşamalarındaki çalışmaları zamanında, hızlı ve etkili olarak yürütebilmek için gereken insan, malzeme ve ekipman ile parasal kaynakların planlanması süreci. büyük endüstriyel kaza (BEK) (İng. major industrial accident) Herhangi bir kuruluşun işletilmesi esnasında, kontrolsüz gelişmelerden kaynaklanan ve kuruluş içinde veya dışında insan ve/veya çevre sağlığı için anında veya daha sonra ciddi tehlikeye yol açabilen bir veya birden fazla tehlikeli maddenin sebep olduğu büyük bir yayılım, yangın veya patlama olayıdır.": 0
+ },
+ "deprem erken uyarı sistemi nasıl çalışır": {
+  "erken uyarı sistemi (İng. early warning system) Belirli bir tehlike veya tehtidin algılanması, değerlendirilmesi, ilgililere ulaştırılarak halka zamanında bilgi verilmesi amacıyla kurulmuş olan sistem.": 1,
+  "Bu sistemler, depremin meydana geldiği noktadan yayılan sismik dalgaları algılayarak insanlara saniyeler öncesinde uyarı yapabilir.": 1,
+  "Depremler: Deprem dalgalarının algılanması için sismik erken uyarı sistemleri kullanılır.": 1,
+  "Tsunamiler: Depremler veya denizaltı heyelanları gibi nedenlerle oluşabilecek tsunamiler için deniz tabanına yerleştirilen sensörler ve uydu teknolojileriyle erken uyarılar sağlanır.": 0
+ },
+ "deprem erken uyarı kaç saniye önceden haber verebilir": {
+  "Bu sistemler, depremin meydana geldiği noktadan yayılan sismik dalgaları algılayarak insanlara saniyeler öncesinde uyarı yapabilir.": 1,
+  "Tsunamiler: Depremler veya denizaltı heyelanları gibi nedenlerle oluşabilecek tsunamiler için deniz tabanına yerleştirilen sensörler ve uydu teknolojileriyle erken uyarılar sağlanır.": 0,
+  "Tropikal Fırtınalar ve Kasırgalar: Uydu görüntüleme ve meteorolojik modeller, fırtına sistemlerinin oluşumunu ve hareketini izleyerek erken uyarılar sağlar.": 0,
+  "Depremler: Deprem dalgalarının algılanması için sismik erken uyarı sistemleri kullanılır.": 0
+ },
+ "Türkiye'de hangi doğal tehlikeler sık görülür?": {
+  "Yukarıda bahsi geçen ve Türkiye topraklarında sıklıkla karşılaşılan afetlerin arasında, depremlerin özel bir durumu vardır.": 0,
+  "Ülkemizde görülen en önemli doğal tehlike kaynağının depremler olması nedeniyle, bu konu üzerinde özel olarak durulmuştur.": 1,
+  "Çığ olayı en sık Bitlis’te gözlenirken, onu Bingöl, Tunceli, Malatya ve Erzincan takip etmektedir.": 0,
+  "Türkiye’de görülen tehlikelerden bir diğeri ise orman yangınlarıdır.": 1,
+  "Elinizdeki bu kitap kapsamında, Türkiye’nin yüz yüze olduğu doğal tehditlerin önde gelenleri tanımlanarak, afet öncesinde, sırasında ve sonrasında alınması gereken önlemler paylaşılmaktadır.": 0,
+  "Akdeniz ve Ege sahillerinden İstanbul’a kadar uzanan kıyı bandı orman yangınları bakımından en riskli bölge olarak karşımıza çıkar.": 0
+ },
+ "Türkiye'de yaşanan en büyük deprem hangisi": {
+  "Türkiye’de kaydedilen en büyük deprem hangisidir?: Aletsel dönemde ülkemizde kaydedilen en büyük deprem 26 Aralık 1939’da yaşanan Erzincan depremidir.": 1
+ },
+ "heyelan en çok hangi illerde oluyor": {
+  "2019-2024 Yılları Arasında Heyelanların En Sık Yaşandığı İller ve Vaka Yüzdeleri İller Heyelan (adet) Heyelan (%) Rize 16.1 Kastamonu 11.4 Giresun 8.4 Ordu 7.3 Samsun 7.1 * Tüm ülkede 2764 olay kayıtlara geçmiştir.": 1,
+  "Son 5 yılda meydana gelen heyelanların %38.5’i Doğu Karadeniz illerinde gerçekleşmiş olup Rize ili 447 adet heyelan olayı ile ilk sırada yer almaktadır (Tablo 5.1).": 1,
+  "Dünya ülkelerinden farklı olarak, son 50 yıldır meydana gelen doğa kaynaklı afet dağılımına bakıldığında ülkemizde heyelanların ilk sırada yer aldığı görülmektedir.": 0,
+  "Ülke genelinde heyelanlar tüm afetler içerisinde %47 oranla ilk sırada, depremler %32 oranla ikinci sırada kaya düşme olayları %14 oranla üçüncü sırada yer almaktadır.": 0
+ },
+ "depreme karşı en önemli önlem nedir": {
+  "Evimiz için aile fertleriyle, çalıştığımız yerde işyeri çalışanlarıyla, okulda öğrenci ve öğretmenlerle birlikte bir araya gelerek bir deprem anında bulunduğumuz ortamda nasıl hareket edeceğimizi, kaçış yollarının nasıl olacağını ve yapıdan uzaklaştıktan sonra nerede toplanacağımızı belirlemeli acil durum planlarını hazırlamalıyız.": 0,
+  "Güçlendirme, binaların deprem güvenliğini artırmak için yapılan mühendislik uygulamalarıdır.": 0,
+  "Bu anlamda, 1999 Gölcük ve Düzce depremlerinde yaşanılanların ülkemizde afete yönelik yaklaşımlarda bir dönüm noktası olduğunu söyleyebiliriz.": 0,
+  "Bunlardan birincisi, gerçekleşmiş bir depremden kaynaklanan bir hasardan dolayı güvenliğin artırılmasına ihtiyaç duyulmasıdır.": 0,
+  "Afetlerden korunmanın en etkili yolu ise toplum olarak hazırlıklı ve donanımlı olmaktan geçmektedir.": 1,
+  "Türkiye deprem başta olmak üzere, heyelan, sel, erozyon, kuraklık, kaya ve çığ düşmesi gibi doğal afetler ile karşı karşıyadır.": 0,
+  "Bu önlemlerde ulusal bazda yönetmeliklerin çıkartılması, malzemelerin depreme dayanıklı hale getirilmesi için standartların ortaya konması, özellikle de denetim mekanizmasının iyi kurulması gerekmektedir.": 0,
+  "Afetler oluşmadan önce önlem alma faaliyetlerini içeren “risk azaltma” ve “hazırlıklı olma” çalışmaları afet yönetimi uygulamalarının en önemli bileşeni haline gelmiştir.": 1,
+  "Bunun içinde ulusal yoksa uluslararası standartlara uygun tasarımların ele alınarak gerekli önlemlerin deprem öncesinden ivedilikle ele alınması gereklidir.": 0,
+  "Bundan sonra yaşanacak depremlerde can ve mal kayıplarımızı en aza indirgeyebilmek için, yeni yapıların ilgili kural ve yönetmeliklere uygun inşa edilmesi, deprem güvenliği yeterli olmayan yapılarımızın yıkılıp yeniden yapılması ya da güçlendirilmesi büyük önem taşımaktadır.": 1
+ },
+ "kitaplık devrilmesin diye ne yapmalıyım": {
+  "Kendi evinizdeki yapısal olmayan tehlikeleri azaltmanız ve binanızın yapısal olarak depreme dayanıklılığından emin olmanız, uygulayabileceğiniz en önemli zarar azaltma önlemlerindendir.": 0,
+  "Bu kitap en kötü koşullara karşı halkın kendini hazırlaması ve ne yapabileceğini öğrenmesi için hazırlanmıştır.": 0,
+  "Açık alanda: Açık alanlarda öncelikle binaların, kulelerin, su depolarının ve trafoların uzağında durmalısınız.": 0,
+  "Yıkılmış elektrik hatlarından uzak durun.": 0,
+  "Hasar görmüş binalardan uzak durun.": 0,
+  "Elbette bu kitapta bahsi geçen olumsuz koşullar her depremden sonra ortaya çıkmaz.": 0,
+  "Kırık cam, döküntü, çivi gibi tehlikelerden korunmak için bot veya sağlam ayakkabı ve eldiven giyin.": 0,
+  "Üzerinize düşebilecek cisimlerden uzak durun.": 0,
+  "Kişiye özel havlu ya da kâğıt havlu kullanımı yararlı olacaktır.": 0,
+  "Ayrıca rafların sıkı sıkıya dolu olması bir deprem sırasında kitapların raflardan düşmesine engel olabilir.": 0,
+  "Ayakta durmak, hatta sandalyenizde oturmak zor.": 0
+ },
+ "eşya sabitleme malzemelerini nereden bulabilirim": {
+  "Böyle bir eşyayı etkin bir şekilde sabitlemek için, eşyanın türüne ve ağırlığına göre uygun sayıda L profili ve gerekirse dolgu malzemesi kullanmak sıkıca sabitleme için yeterli olacaktır.": 0,
+  "Örneğin dolaplar için en uygun sabitleme yeri en üst ve en alta yakın noktalarıdır.": 0,
+  "Hangi eşyanın neresinden, hangi sabitleme malzemesiyle ve nereye sabitleneceğini bilmek en önemli teknik adımları oluşturur.": 0,
+  "A Sabitleme malzemesinin doğru seçimi ve etkin sabitleme: Eşyalar özelliklerine ve sabitlenecekleri yerlere göre farklı malzemelerle sabitlenir.": 0,
+  "Ancak yeterli olabilecek önlemlerle donatıldıklarında, 75 kg’a kadar ağırlığa sahip eşyaların sabitlenmesi için uygun olabilirler.": 0,
+  "Amaç, seçilecek sabitleme elemanı yardımıyla eşyayı sabitlendiği yere sıkıca sabitlemektir.": 0,
+  "Sabitlenecek eşyanın sabitlenme yerinin seçimi: Sabitlenecek eşyanın hangi yönde ve ne şekilde hareket etme veya devrilme ihtimali olduğu bilinerek, en önemli olan yerinden sabitleme yapılmalıdır.": 0
+ },
+ "deprem sigortası yaptırmak için hangi bilgiler gerekiyor": {
+  "Bunun yanı sıra kendi evimiz depremden etkilenmese bile, ödediğimiz sigorta primleri evi hasar gören afetzedelere yapılacak tazminat ödemelerinde kullanıldığından sosyal dayanışmanın gereğini en güzel şekilde yerine getirmiş olacağız.": 0,
+  "Zorunlu Deprem Sigortası yaptırmakla: Devletin bütçe imkânlarıyla ilişkili olmaksızın ve maddi kayıpları derhal telafi eden somut bir güvenceye sahip olacağız.": 0
+ },
+ "deprem nasıl hissedilir, P dalgası nedir": {
+  "P dalgaları en hızlı yayılan, bu yüzden de deprem kayıt aletlerinde (sismograf) en önce görülen dalgalardır; titreşim hareketleri yayılma doğrultularıyla aynıdır.": 1,
+  "Deprem sırasında açığa çıkan enerji, ses veya su dalgalarına benzeyen ve sismik dalgalar adı verilen dalgalarla yayılır.": 0,
+  "Birincil (P) dalgalar sıkıştırma/genişleme dalgalarıdır ve kaya taneciklerinin bir sarmal yay gibi öne arkaya titreşmelerine yol açar.": 1
+ },
+ "sarsıntıda altına girdiğim masa kayarsa ne yapmalıyım": {
+  "Öncelikle sabitlemediyseniz şu noktalardan uzak durun: Pencereler; Kapılar; Cam bölmeler; Kütüphane; Lambalar; Tablolar; Asılı çiçekler ve saksılar; Raflar; Dolaplar; Kimyasallar; Yanan ocak ve fırınlar; Yüksek mobilyalar; Gevşek yapı elemanları (baca, asma tavan, kalorifer, vb.)": 0,
+  "Eğer deprem anında mutfaktaysanız ve yanan bir ocak varsa şunları yapmalısınız: Sarsıntı hissedilir hissedilmez, yanan ocağı kapatın. Daha sonra Çök-Kapan-Tutun hareketini yapın.": 0
+ },
+ "tatbikattan sonra ne yapmalıyız": {
+  "Şimdi tatbikatı yöneten bir aile ferdinin okuyacağı yandaki metin eşliğinde hareketli bir Çök-Kapan-Tutun uygulaması yapmalısınız.": 0,
+  "Tatbikatlar hem deprem anında yapılması gerekenleri, hem de depremden sonra tahliyeyi kapsamalı ve engelli kişilerin en sık bulunduğu yerlerin tümünde (ev, okul, işyeri) uygulanmalıdır.": 0,
+  "Tatbikatların farklı zaman dilimlerinde, örneğin hem gündüz hem de gece uygulanması faydalı olacaktır.": 0,
+  "Ailece, sınıfça veya arkadaşlarımızla, deprem olunca ne yapacağımızın provalarını yaparsak deprem başladığında reflekslerimiz otomatik olarak bizi doğru davranışlarda bulunmaya yöneltecektir.": 0,
+  "Bu tatbikatı yöneten bir aile ferdi Çök-Kapan-Tutun tatbikatı için yan sayfadakileri okurken, diğerleri de yapılması gerekenleri uygulamalıdır.": 0,
+  "Çıkış planı yapılırken, engelli kişinin deprem sırasında yalnız olması ve destek ağındaki kişilerle birlikte olması ihtimalleri göz önüne alınarak hareket edilmelidir.": 0
+ },
+ "dumanlı ortamda nasıl korunurum": {
+  "Yanıklara hiçbir şey sürmeyip, yanığı soğutmak için 10-15 dakika su altında tutmalıyız.": 0,
+  "Duman ya da yanık kokusu başka bir odadan geliyorsa, kapıyı elimizin tersiyle kontrol etmeliyiz; sıcaksa açmamalıyız.": 1,
+  "Dumandan boğulmamak için, yardım gelene kadar eğilerek veya çömelerek ilerlemeli, mümkünse ağzımızı ve burnumuzu ıslak mendil veya bez parçasıyla örterek nefes almalıyız.": 1,
+  "Giysimiz tutuşursa durup, yere yatıp yuvarlanmalıyız.": 0,
+  "Telaşa kapılmadan tahliye kurallarına uymalı, yangın yerini boşaltmalıyız.": 0,
+  "Önce kendi güvenliğimiz önemlidir; yangın yerinden hemen uzaklaşmalıyız.": 0,
+  "Eğer binadan çıkışımız olanaksızsa yatak altlarına veya dolaplara saklanmamalı, kendimizi pencereden dışarıdakilere göstermeliyiz.": 0,
+  "Alev ya da duman görür, yanık kokusu alırsak hemen “Yangın var!” diye bağırarak etraftakileri uyarmalıyız.": 0
+ },
+ "ilk yardım nedir": {
+  "Afetzedeler için psikolojik ilkyardım aşağıdaki şekilde özetlenebilir: Destek verin : Konuşun.": 0,
+  "Sempati gösterin : Afetzedelerin duygularının normal olduğunu belirtin.": 0,
+  "Dinleyin : Afetzedenin söylediklerini dinleyin.": 0,
+  "Güven verin : Afetzedelerin şahsi bilgilerini başkalarına aktarmayın.": 0
+ },
+ "yerinde sığınak nedir": {
+  "Bina içinde bulunmak riskliyse, yerinde sığınak uygulamasına başvurmamak gerekir.": 0,
+  "Yerinde sığınak adımları aşağıdaki gibidir: Hızlı bir şekilde kapalı mekâna girin.": 0,
+  "Yerinde sığınak uygulaması, dışarıdaki tehlikeli durumdan bina içinde korunmayı amaçlar ve temel olarak binanın içini izole etmeye yönelik önlemleri kapsar.": 1,
+  "yerinde sığınak (İng. shelter in place)": 0
+ },
+ "yerinde sığınak için nasıl bir oda seçilmeli": {
+  "Odanın kapı, pencere, ısıtma ve soğutma gibi hava girişlerini koli bandı ve plastik örtülerle kapatın.": 0,
+  "Yerinde sığınak adımları aşağıdaki gibidir: Hızlı bir şekilde kapalı mekâna girin.": 0,
+  "Yerinde sığınak uygulaması gerektiğinde hemen önceden belirlediğiniz sığınak odasına gidin.": 0,
+  "Önceden belirlediğiniz, evin dış etkilere en uzak (ev planına göre orta kısma yakın) odasına girip kapısını kapatın.": 1,
+  "Afet ve Acil Durum çantanızı alıp sığınak odanıza gidin.": 0,
+  "Yerinde sığınak uygulaması, dışarıdaki tehlikeli durumdan bina içinde korunmayı amaçlar ve temel olarak binanın içini izole etmeye yönelik önlemleri kapsar.": 0
+ },
+ "tahliye sırasında nelere dikkat edilmeli": {
+  "Bir tahliye planı hazırlarken öncelikle şu konulara dikkat edilmelidir: Tahliye kararı verecek mercinin belirlenmesi Tahliye ekibinin belirlenmesi İkaz ve uyarı sisteminin kurulması Tahliye yollarının belirlenmesi ve işaretlenmesi Toplanma yerinin belirlenmesi Şekil 6. Tahliye dikkatle planlanması gereken bir konudur.": 0,
+  "Tahliye kararı alınmadan önce durum çok iyi değerlendirilmelidir.": 0,
+  "Bununla beraber, gidilecek yerin tahliye edilecek yerden daha emniyetli olmasına, ayrıca gidiş yolunda bir tehlike bulunmamasına dikkat edilmelidir.": 1,
+  "Tahliye kararı verilmeden önce, bulunulan yerin tehlike taşıdığından emin olmak gerekir.": 0,
+  "Şekil 7. Tahliye anında paniğe kapılmamaya dikkat edilmelidir.": 1
+ },
+ "hasarlı binada arama yaparken nelere dikkat edilmeli": {
+  "Ağır hasarlı binaların artçı bir depremle yıkılma ihtimali olduğundan ve buradaki çalışmalar farklı profesyonel ekipman ve bilgi gerektirdiğinden bu tür binalarda çalışma yapılmamalıdır.": 1,
+  "Ayrıca, arama önce gözle yapılmalı, ağır hasarlı yapılar ve enkaz çevresinde arama yapılması ve ağır kurtarma gerektiren işler profesyonel arama ve kurtarma ekiplerine bırakılmalıdır.": 1,
+  "Temellerinin yapı ve zemin özellikleri dikkate alınarak yapılması durumunda, yumuşak zemine oturan binaların hasar görme olasılıkları düşüktür.": 0,
+  "Bunun için bina hasar değerlendirmesi yapılarak arama ve kurtarmada öncelikler belirlenir.": 0,
+  "Sadece hafif hasarlı olarak tespit edilen binalarda içeri girip çıkmak güvenlidir ve içeride ilkyardım yapılabilir.": 1,
+  "Sandalye/koltuk/yatak ve masaların altına da bakarak tüm odaları hem gözle kontrol edin, hem de çeşitli seslere kulak kabartarak etrafı dinleyin.": 1,
+  "Bu bakımdan, zaman kaybını önlemek ve ayrıca arama yapılan yere başka takımların tekrar girmemesi için işaret koyulmalıdır.": 1,
+  "Eğer bina güvenliyse içeri girin.": 1
+ },
+ "afetten sonra görülen psikolojik tepkiler nelerdir": {
+  "Afet ve acil durumlar sonrası yaşanan kayıplar dolayısıyla kişilerin bu tür duygular hissetmesi beklenen bir durumdur.": 0,
+  "Bu tepkiler akut dönemde temel ihtiyaçların karşılanmasının akabinde uygulanacak psikolojik ilk yardım, psikoeğitim gibi destek hizmetleri ile büyük oranda giderilir ve kişi normal yaşantısına döner.": 0,
+  "Üzüntü, acı, yas, güçsüzlük, bitkinlik, uykusuzluk, kabus görme, çaresizlik, suçluluk, utanma, sinirlilik, öfke, şüphe, suçlama, kaygı, korku vb. tepkiler yaşanan afet sonrası verilen normal tepkilerdir.": 1
+ },
+ "heyelan nedir": {
+  "Aşırı yağışlar, kayan malzemenin iç yapısı, depremler, volkanik patlama gibi olaylar heyelanın oluşumunda aktif rol oynasa da insanların yer yüzeyinde yaptığı değişiklikler, aşırı yapılaşma ve bitki örtüsünün tahribi gibi etmenler de heyelanın oluşmasına zemin hazırlayan faktörler arasında yer alır.": 0,
+  "Yaratmakta olduğu olumsuz etkilerden dolayı doğal tehlikeler arasında önemli bir yer tutan heyelanlar, etkin oldukları bölgedeki yerleşim yerlerinde can ve mal kayıplarına neden olmakla birlikte; konutları, karayollarını, demiryollarını, bahçe ve ekili alanları da etkileyerek önemli ekonomik kayıplara da yol açmaktadır.": 0
+ },
+ "kaya düşmesi nedir": {
+  "Kaya Düşmesi Gözlenen Sahalarda Gözlenen Tipik Bir Jeomorfolojik Yapı Kaya düşmelerinin tetiklenmesinde en önemli rolü oynayan yapı kaynak zondaki kaya kütlelerindeki süreksizliklerdir.": 0,
+  "Kaya düşmeleri yerleşim yerleri ve ulaşım güzergâhlarında can ve mal kayıplarına neden olan doğal tehlikelerden bir tanesidir.": 0,
+  "Süreksizlik düzlemleri boyunca çeşitli atmosferik ve dinamik etkilerin sonucu olarak süreksizlik düzlemleri boyunca kopan bloklar sonucunda kaya düşmeleri gerçekleşmektedir (Şekil 8.7.).": 1,
+  "Kaya düşmelerinin gerçek zamanlı izlenmesi ve erken uyarı sistemleri ile olayın oluşumundan önce halkın bilgilendirmesi kaya düşmelerinde can ve mal kaybını azaltan bir yöntemdir.": 0,
+  "Kaya düşmesi sırasında yukarıda belirtilen etkenler sonucu tetiklenen kaya blokları, dik yamaçlardan aşağı doğru serbest düşerek, sıçrayarak veya yuvarlanarak/kayarak hareket ederler (Ritchie, 1963) (Şekil 8.1.).": 1,
+  "Atmosferik ve sismik etkenlerin yanı sıra kaya düşmelerinde, ağaç köklerinin süreksizlik düzlemleri içerisinde büyümesi ve yamaçta asılı konumda olan blokları yamaç dışına itmesi ve kaya kütlelerinde süreksizlik yüzeyleri boyunca etkin olan ayrışma gibi faktörler de kaya düşmelerini tetiklemektedir.": 0,
+  "Kaya düşmesi sırasında yukarıda belirtilen etkenler sonucu tetiklenen kaya blokları, dik yamaçlardan aşağı doğru serbest düşerek, sıçrayarak veya yuvarlanarak/kayarak hareket ederler (Ritchie, 1963) (Şekil 8.1.). * Prof. Dr., Nevşehir Hacı Bektaş Veli Üniversitesi, Mühendislik Mimarlık Fakültesi, Jeoloji Mühendisliği Bölümü, Nevşehir, TÜRKİYE ** Prof. Dr.,Nevşehir Hacı Bektaş Veli Üniversitesi, Mühendislik Mimarlık Fakültesi, Jeoloji Mühendisliği Bölümü, Nevşehir, TÜRKİYE *** Dr.,Nevşehir Hacı Bektaş Veli Üniversitesi, Mühendislik Mimarlık Fakültesi, Jeoloji Mühendisliği Bölümü, Nevşehir, TÜRKİYE Mutluhan AKIN - İsmail DINÇER - Ahmet ORHAN Şekil 8.1.": 1
+ },
+ "zorunlu deprem sigortası ne zaman başladı": {
+  "1999 Kocaeli Depremi’nden sonra 27 Aralık 1999 tarihinde çıkarılan 587 Sayılı Zorunlu Deprem Sigortası’na Dair Kanun Hükmünde Kararname ile Doğal Afet Sigortaları Kurumu kurulmuştur.": 1
+ },
+ "itfaiyenin numarası kaç": {
+  "Mümkünse 24 saat kesintisiz hizmet veren 187 numaralı DOĞALGAZ ARIZA hattını arayın.": 0,
+  "Alanın adres ve koordinat bilgilerini kaydedin, www.turkiye.gov.tr üzerinden öğrenebilirsiniz.": 0,
+  "187 Doğalgaz Arıza’yı aradığınızda veya ilgililerine ulaştığınızda biliyorsanız tesisat numaranızı, bilmiyorsanız adresinizi doğru ve açık şekilde verin.": 0,
+  "İkamet ettiğiniz adrese en yakın toplanma alanını belirleyin,": 0,
+  "Açtırmak için mutlaka 187’yi arayıp uzman talep edin.": 0,
+  "Harita özelliğinden alanın yerini öğrenin, T.C. İÇİŞLERİ BAKANLIĞI Size en yakın “Afet ve Acil Durum Toplanma Alanlarını “": 0
+ },
+ "engelliler yangın söndürme cihazı kullanmayı öğrenmeli mi": {
+  "Başarılı olamazsanız ve yangın söndüremeyeceğiniz kadar büyükse etraftaki insanları uyarın, binayı tahliye edin ve itfaiyeye haber verin.": 0,
+  "Eğer yangın küçükse ve çalışır durumda bir yangın söndürücünüz varsa P.A.S.S. kısaltmasına uygun bir şekilde yangını söndürmeye çalışın.": 0,
+  "Yangın söndürme cihazını kullanmayı biliyorsanız yangını söndürmeye çalışın.": 0,
+  "3. Sık: Yangın söndürücüyü belli bir mesafede durarak ve rüzgârı arkanıza alarak ateşin kaynağına sıkın.": 0,
+  "1. Pimi çek: Yangın söndürme cihazının üzerinde bulunan metal pimi zorlayarak çekin.": 0,
+  "2. Ateşe yönelt: Yangın söndürücünün hortumunu ateşin kaynağına doğru yöneltin.": 0
+ },
+ "olağandışı durumlara hangi olaylar neden olur": {
+  "Olağandışı durum olağan veya öngörülebilecek olaylar nedeniyle ortaya çıkar.": 1,
+  "Diğer bir deyişle, toplumsal düzende olumsuz etki yaratabileceği tahmin edilen olaylar, hazırlık yapılmadığı takdirde günlük yaşamda olağandışı sonuçlar yaratır.": 1
+ },
+ "afetten sonra insanların temel ihtiyaçları nelerdir": {
+  "Bu tepkiler akut dönemde temel ihtiyaçların karşılanmasının akabinde uygulanacak psikolojik ilk yardım, psikoeğitim gibi destek hizmetleri ile büyük oranda giderilir ve kişi normal yaşantısına döner.": 0,
+  "İhtiyaçlar: Afet sonrasında çok temel bazı ihtiyaçlar ortaya çıkacaktır.": 0,
+  "Afet sonrasında hayatta kalan ve yaralanmamış kişiler dahi bazı özel önlemlere ihtiyaç duyar.": 0,
+  "Bu kitap, insanların afetlerden sonra oluşan olağandışı koşullarda hayatını temel ihtiyaçları giderebilecek şekilde devam ettirebilmesi için gerekli bilgileri içermektedir.": 0
+ },
+ "yalnız yaşayan komşularımı kontrol etmeli miyim": {
+  "Bu ve benzeri adımların sonucunda aile üyeleri, apartman ve mahalle komşularınızla bir “Yerel Afet Gönüllüleri (YAG)” ekibi oluşturun (Şekil 8).": 0,
+  "Apartman ve mahallenizdeki komşularınızla birlikte, muhtarınızla sürekli iletişime girerek şunları uygulayın: Afetlerde nasıl beraber çalışabileceğinizi konuşun.": 0,
+  "Evde olmayacağınız durumlarda çocuklarınızı kimin kontrol edeceğini belirleyin.": 0,
+  "Yaşlı ve engellileri kimin kontrol edeceği gibi konuları karara bağlayın.": 1,
+  "Bunlar komşular, apartman/site sakinleri, mahalle esnafı, iş arkadaşları, müdahale ekiplerinin aileleri, izciler olabilir.": 0
+ },
+ "deprem sonrası yollar ve köprüler neden kontrol edilir": {
+  "Yolların bozulmasının, köprü ve tünellerin yıkılmasının yanı sıra, yapıların çökmesiyle ortaya çıkan enkazın yolları tıkaması da büyük bir sorun yaratır.": 1,
+  "Bu nedenle, rüzgar hızına göre tüm köprü ve viyadüklerdeki trafik akışı kontrol edilip yönetilmeli ve tabela, ağaç gibi rüzgardan etkilenebilecek cisimlerin konumuna dikkat edilmelidir.": 0,
+  "İkincil tehlikeler: Depremden sonra ikincil risklerin oluşup oluşmadığının kontrol edilmesi gerekmektedir.": 0
+ },
+ "afetten sonra ihtiyaç listesi nasıl yapılmalı": {
+  "Bütün bunlar için depreme hazırlık çalışmaları kapsamında mutlaka yakın çevrenizdeki tanıdıklarınızla bir destek ağı oluşturmalısınız.": 0,
+  "Bu kişilerin kimler olabileceği aşağıda belirtilmiştir: Aile/akraba/arkadaş; Komşular; Muhtarlık/resmi görevliler; Yerel afet gönüllüleri; Yaşadığımız, okuduğumuz veya çalıştığımız yerdeki görevliler Engelli kişi için depreme hazırlık çalışmaları kapsamında mutlaka kendi yakın çevresindeki tanıdıklarıyla böyle bir ağ oluşturulmalıdır": 0,
+  "Destek ağı, engelli bir kişinin bir deprem anında ve sonrasında yardım alabileceği kişilerden oluşur.": 0,
+  "Engelli bireyin ve ailesinin destek grubundaki kişilerle birlikte bir acil durum planı yapması gereklidir.": 0
+ },
+ "yapısal olmayan elemanlar depremde nasıl davranır": {
+  "Oturuyorsanız yerinizde kalın ve mümkünse kafanızı koruyun.": 0,
+  "Gece yatarken protez gibi özel cihazlarınızı yakınınızda ve kolay ulaşabileceğiniz bir yerde bulundurun.": 0,
+  "Uygulanması gereken davranışlar şöyle özetlenebilir: Tekerlekli sandalyedeyseniz, kendinizi sandalyeden yere atmayın. Tekerlek frenini devreye sokun, tutunun.": 0,
+  "Ayaktaysanız oturun veya düşmeyi engellemek için vücudunuza destek verin ve başınızı koruyun.": 0
+ },
+ "evimizdeki eşyaları sabitlemeye nereden başlamalıyız": {
+  "Varsa sağlam bir sıranın ya da masanın altında veya yanında, yoksa pencereden, cam bölmelerden, kırılabilir, devrilebilir ve düşebilir eşyalardan uzak bir duvarın dibinde Çök-Kapan-Tutun hareketini yapın.": 0,
+  "Özellikle sırtınız pencerelere dönük bir şekilde KAPANıp başınızı ve ensenizi düşen cisimlerden koruyun.": 0,
+  "Sarsıntı sona erene kadar, sallanan nesneyle beraber hareket edebilmek için nesneye TUTUNun.": 0,
+  "Eğer bina içerisindeyseniz depremi hissettiğinizde ayakta durmayın ve şunları kesinlikle yapmayın: Oradan oraya koşmayın. Balkona çıkmayın. Merdiven ve asansörleri kullanmayın. Pencere ve balkondan atlamayın.": 0,
+  "Tekniğine uygun bir sabitleme yapabilmek için, bu işleme başlamadan önce şunlara dikkat edilmelidir: Sabitlenecek eşyaların ağırlığının yaklaşık olarak bilinmesi; Sabitlenecek eşyaların cinsine ve ağırlığına göre bağlantı elemanlarının seçimi; Sabitlenecek eşyaların sabitleme yerinin belirlenmesi; Sabitlemede kullanılacak dübel ve vidaların seçimi; Mobilya dolap kapakları ve çekmecelerinden kaynaklanan risklerin azaltılmasında kullanılacak sabitleme elemanlarının seçimi; Diğer sabitleme elemanlarının seçimi": 1,
+  "ÇÖKüp sağlam bir nesnenin altına girin veya yanına geçin.": 0
+ },
+ "dolap kapakları kendiliğinden açılmasın diye ne yapılır": {
+  "Sonra tehlikeli eşyaların riskini nasıl azaltacağımızı Belirlemeliyiz.": 0,
+  "Dolap, kitaplık, büfe gibi devrilebilecek veya kayabilecek eşyaları duvara ve/veya döşemeye sabitlemek için Şekil 7’dekine benzer adımları izleyip uyarılara dikkat edin.": 0,
+  "En son belirlediğimiz eşyaları Sabitlemeli veya Yerlerini Değiştirmeliyiz.": 0,
+  "Tüm eşyalarınızı sallantıya karşı hemen sabitleyin…": 0,
+  "Bu nedenle, evde alınacak basit tedbirler (eşyaların sabitlenmesi gibi) afet anında yaralanmaları önleyebilecektir.": 0,
+  "Deprem anında kapakların açılmasını önleyebilmek için şunlar dikkate alınmalıdır: Mutfak dolap tasarımı; Dolap kapak konumu (tek açılır mı, yoksa çift açılır mı); Dolap kapak kulpları (kapak kulbuna uygun yöntem seçilir); Kapak arkasındaki mevcut yükün ağırlığı Bahsetmiş olduğumuz bu faktörler göz önünde bulundurularak, uygun elemanlar yardımıyla tehlikeyi en aza veya sıfıra indirmek mümkündür": 1,
+  "Dolap kapaklarının deprem sırasında açılmasını önlemek için mekanik özellikte, elle yapılabilecek bir müdahaleyle çalışan kapak kilit sistemleri kullanılmalıdır.": 1,
+  "Bu yüzden mutfak dolap kapaklarının deprem sırasında açılmasını önlemek gerekir.": 0,
+  "Evimizde ailemizle birlikte, kayarak ya da düşerek bize zarar verecek eşyaları Tespit Etmeliyiz.": 0,
+  "Dolap Kapakları ve Çekmecelerin Bağlanması: Mutfak dolap kapaklarının ve çekmecelerinin deprem sırasında açılması, en önemli konulardan biridir; çünkü mutfak dolaplarının içinde kırılıp dökülebilecek ve tehlike oluşturabilecek birçok eşya bulunmaktadır.": 0
+ },
+ "kömür sobası depreme karşı nasıl güvenli hale getirilir": {
+  "Kışın bulunduğumuz ortamları ısıtmak için kullandığımız kömürlü veya odunlu sobalar, elektrikle çalışan ısıtıcılar, deprem sırasında kayarak, devrilerek veya düşerek çevresindeki insanları yaralayabilir.": 0
+ },
+ "tüpler depremde tehlikeli mi": {
+  "Bu tip tüpler hastanelerde deprem sonrası en çok gerekecek elemanlardandır.": 0,
+  "Bunu yaparken gerekirse metal zincir yerine dokuma kayış kullanılabilir.": 0,
+  "Bu tip tüplerin depolanması veya dolularıyla değişimi sırasında da aynı yollar denenebilir.": 0
+ },
+ "mutfak tüpü nasıl sabitlenir": {
+  "Beyaz eşyaların mutfak dolapları içinde bulunması halinde, konumuna bakılarak gerekirse çok basit yöntemlerle deprem sırasında karşılaşılabilecekleri riskler azaltılabilir.": 0,
+  "Yine mutfak dolabı sistemi içinde yer alan çamaşır makinesi, bulaşık makinesi ve fırın gibi beyaz eşyaların kaymalarını önlemek için de, duruma göre basit tedbirler alınması yeterli olabilir.": 0,
+  "Arkasında ağır yük taşıması gereken dolap kapakları için ayrı, hafif yük taşıması gerekenler için ayrı, çift açılırlı mutfak dolap kapaklarından birinin sabitlenmesi için ayrı materyaller kullanılabilir.": 0,
+  "Örneğin mutfak dolabının içinde bulunan bir buzdolabının sabitlenmesi için, dokuma kayış kullanmaya gerek yoktur.": 0,
+  "Ayrıca, üst üste konan porselen tabakların her birinin arasına aynı kaydırmaz malzemeden yerleştirilebilir.": 0,
+  "Mutfak dolaplarının içindeki rafların üzerinde bulunan eşyaların kaymasını önlemek için kaydırmaz örtüler kullanılabilir.": 0
+ },
+ "orta hasarlı binada oturulabilir mi": {
+  "Önceki yönetmeliklere göre tasarlanmış bir binada hiç hasar oluşmayabileceği gibi, çeşitli düzeylerde hasar oluşumu da beklenebilir.": 0,
+  "Depreme dayanıklı yapı tasarımına benzer şekilde, bir binanın depreme karşı güçlendirilmesinden sonra da can kaybına sebebiyet vermeyecek derecede hasar beklenebilir.": 0,
+  "Deprem Yönetmeliği’nde belirtilen ilkelere göre tasarlanmış bir binada şiddetli bir deprem etkisi altında can kaybına yol açmayacak derecede hasar beklenebilir.": 0,
+  "Temellerinin yapı ve zemin özellikleri dikkate alınarak yapılması durumunda, yumuşak zemine oturan binaların hasar görme olasılıkları düşüktür.": 0
+ },
+ "siyah alarm ne demek": {
+  "siyah alarm (İng. black alarm signal) 3 dakika kesik kesik siren sesi ile duyurulan ve radyoaktif serpinti/ kimyasal saldırısı tehlikesi olduğunu belirten tehlike işareti.": 1
+ },
+ "deprem olunca büyüklüğü ve yeri nasıl hesaplanıyor": {
+  "Depremin Şiddeti: Depremlerin insanlar, çevre, yapılar ve doğa üzerinde meydana getirdiği etkiler, hasarlar veya değişimlerin gözleme dayalı olarak derecelendirilmesi olarak tanımlanmaktadır.": 0,
+  "Dolayısı ile; deprem sonrası sismoloji merkezleri tarafından açıklanan değerler depremin «büyüklüğünü» ifade etmektedir.": 0,
+  "Depremin Büyüklüğü: Depremin ortaya çıkardığı toplam enerjiyi karakterize eden, aletsel ölçüm ve hesaplama sonucunda bulunan değerdir.": 1
+ },
+ "türkiye'de kaç deprem istasyonu var": {
+  "Derin Kuyu Deprem Gözlem Ağı (DKDGA) T.C. İÇİŞLERİ BAKANLIĞI GONAF Projesi kapsamında Marmara Denizi çevresinde 7 istasyonun kurulumu ile başlayan DKDGA’nın istasyon sayısı, 2019 Ocak itibariyle 14’e yükselmiştir.": 0,
+  "Bu sayede, Ülkemiz sınırları içerisinde meydana gelen 1 büyüklüğünün altındaki depremler kaydedilebilir hale gelmiştir.": 0,
+  "Hız Ölçer İstasyonlar AFAD-Türkiye Deprem Veri Merkezi (TDVM): 1989 yılında Türkiye genelinde 12 istasyonu bulunan Telemetrik Deprem Gözlem Ağı, Ulusal Sismik Ağın Geliştirilmesi (USAG) Projesi ile dünya standartlarında, veri kalitesi yüksek, gerçek zamanlı veri üreten Türkiye Deprem İzleme Ağı’na dönüştürülmüştür.": 0,
+  "Bunun anlamı, Türkiye’deki he ist AF Tü na Bu sın m alt ka ge her 4 deprem gözlem istasyonundan 3’ünü AFAD işletmekte ve Türkiye’nin sismik nabzını dinlemektedir.": 0,
+  "GONAF Projesi kapsamında Marmara Denizi çevresinde 7 istasyonun kurulumu ile başlayan DKDGA’nın istasyon sayısı, 2019 Ocak itibariyle 14’e yükselmiştir.": 0
+ },
+ "levhalar yılda ne kadar hareket ediyor": {
+  "Yerkabuğunun hareketli parçaları olan levhaların hareket etmesi, önemli fiziksel olayları meydana getirir.": 0,
+  "Bu levhalar, üzerlerinde duran kıtalarla birlikte astenosfer üzerinde yüzmekte olup, insanların hissedemeyeceği bir hızla hareket eder.": 0
+ },
+ "betonarme bina nedir": {
+  "b,B betonarme (İng. reinforced concrete) Beton ve betonu güçlendirmek için beton içerisine konulan çelik çubuk, profil ve/veya liflerden oluşan karma yapı malzemesiyle elde edilen taşıyıcı sistem.": 1,
+  "betonarme yapı (İng. concrete structure) Temeller, kolonlar, kirişler, perdeler ve döşemeler gibi taşıyıcı sistem elemanlarından oluşan yapı türü.": 1,
+  "betonarme (İng. reinforced concrete) Beton ve betonu güçlendirmek için beton içerisine konulan çelik çubuk, profil ve/veya liflerden oluşan kompozit yapı malzemesi.": 1
+ },
+ "temel türleri nelerdir": {
+  "Şekil 18. Tekil temel ve sürekli temel örnekleri Kazıklı temeller ise radye temel sisteminin de yeterli olmadığı durumlarda radye temel altına, yapı yüklerinin daha derinlerde bulunan sağlam zemine aktarılması için oluşturulan temel türüdür.": 1,
+  "Bu kapsamda aşağıdaki temel sorular üzerinde düşünülmelidir (URL 8).": 0,
+  "Bu bileşenler genellikle mimarlar, makine mühendisleri, elektrik mühendisleri ve iç mimarlar tarafından belirlenir.": 0,
+  "Radye temeller, zeminin daha elverişsiz ve/veya yüklerin çok büyük olduğu durumlarda binanın tümünün altına yapılan bir temel türüdür.": 1
+ },
+ "kiriş ne işe yarar": {
+  "Bu bağ, boyuna donatılara kaynaklanan U ve Z çubuklarıyla sağlanabilir veya kolon yüzeyine eklenecek ankraj bulonlarıyla yeni boyuna donatılar kolonlara bağlanabilir.": 0,
+  "Manto yapılırken yeni yerleştirilen manto donatısıyla mevcut boyuna donatı arasında bir bağ sağlanmalıdır.": 0,
+  "Bu nedenle kirişlerin güçlendirilmesi söz konusu olduğunda, kolonların da güçlendirilmesi gerektiği göz önünde bulundurulmalıdır.": 0,
+  "Şekil 64. Çelik proÀ ller ile kiriü güçlendirmesi Lifli polimer sargı: Lifli polimerle sarılarak güçlendirilen kirişlerde tüm kiriş çevresinin sarılmasıyla istenen dayanım artırımı ve sünek davranış yeteneği sağlanabilir.": 0,
+  "Şekil 67. LiÁ i polimer sargı ile çelik plakaların birlikte kullanılması Mantolama: Kirişler mantolama yöntemiyle de güçlendirilebilir.": 0,
+  "Kirişlerin Güçlendirilmesi: Betonarme kirişler, taşıma gücünün ve/veya süneklik kapasitesinin artırılması amacıyla, dıştan etriye, çelik plakalar veya çelik profiller eklenmesi, lifli polimerle sarılması ve tam veya kısmi mantolama yoluyla güçlendirilebilir.": 0,
+  "Bu uygulamada ilave boyuna donatılar ve etriyeler konularak kiriş betonarme bir mantoyla sarılır (Şekil 68).": 0
+ },
+ "yığma binada taşıyıcı duvar kaldırılabilir mi": {
+  "Ayrıca belirli bir zaman aralığında taşıyıcı duvarlar gözden geçirilmeli, gerekli olduğu takdirde malzemeler yenilenmelidir.": 0,
+  "Depreme dayanıklı olarak üretilmiş yığma binalarda gerekli bakım ve koruma işlemleri şöyle sıralanabilir: Yapının geometrisinde değişiklik yapmamak: Özellikle yığma binalarda taşıyıcı duvarların boyutları üzerinde değişiklik yapılması tehlikeli sonuçlara neden olabilir.": 1,
+  "İki katlı bir yığma yapıda en az duvar kalınlığı ise 20 cm olmalıdır.": 0,
+  "Düüey ve yatay hatıl uygulaması Bir diğer husus, taşıyıcı duvarların çatı ve temellere iyi bağlanmasıdır.": 0,
+  "Bu amaçla taşıyıcı duvarlarda uygulanan hatıllardan çıkarılacak donatı filizleri ve bağlantı çubukları kullanılabilir.": 0
+ },
+ "2007 deprem yönetmeliği ne getirdi": {
+  "Bu haliyle yönetmelik, özellikle 1999 depremlerinden sonra uygulanmaya başlayan deprem güvenlik tespiti ve güçlendirme çalışmalarının belirli kurallara bağlanarak kontrol edilmesini sağlaması açısından çok önemlidir.": 1,
+  "Afet Bölgelerinde Yapılacak Yapılar Hakkında Yönetmelik: “Afet Bölgelerinde Yapılacak Yapılar Hakkında Yönetmelik” (2007) (Türkiye Deprem Yönetmeliği), farklı deprem derecelerinde sıradan ve afet sonrası kullanılması gereken yapılarda meydana gelmesi beklenen zararı tanımlamıştır.": 1,
+  "Bu yönetmelikle birlikte, mevcut binaların deprem güvenliğinin incelenmesi ve güçlendirilmesi konusunda standartlar getirilmiştir.": 1,
+  "Bina güvenliğinin ve binaların depreme karşı performansının belirlenmesi, 2007 yılı Mart ayında yürürlüğe giren “Deprem Bölgelerinde Yapılacak Binalar Hakkında Yönetmelik” çerçevesinde yapılır.": 1,
+  "Söz konusu bölüm, yönetmeliğin diğer bölümlerinde yapılan değişiklikleri de içine alacak yeni bir yönetmelik olarak 2007 yılı Mart ayında uygulamaya girmiştir.": 0,
+  "Hafif çelik, ahşap, yüksek ve yalıtımlı binaların tasarımı için kuralların eklenmesi, özel uzmanlık gerektiren konularda “Tasarım Gözetimi ve Kontrolü” sisteminin getirilmesi, yüksek binalarda “ Yapı Sağlığı İzleme Sistemi”nin zorunlu hale getirilmesi, yapısal olmayan bina elemanlarına yönelik daha kapsamlı bir yaklaşımın benimsenmesi yönetmeliğin getirdiği önemli yenilikler olmuştur.": 0,
+  "2007 Deprem Yönetmeliği’nden farklı olarak Hafif Çelik Binalar, Ahşap Binalarla ilgili bölümlerin 2018 Türkiye Bina Deprem Yönetmeliği’nde yer alması ile ülkemizde üretim amaçlı yatırımlar artacak, istihdama ciddi katkıları olacak ve geri dönüşümlü malzemeler kullanıldığı için,: çevrenin korunmasına ve ülke ekonomisine ciddi katkılar sağlanacaktır.": 0
+ },
+ "bina performans düzeyleri nelerdir": {
+  "Binanın deprem performansı, gerçekleşen deprem etkisi altında oluşması beklenen hasarla ilişkilidir.": 0,
+  "Bir binanın hedeflenen performans düzeyine erişmesi için şu işlemlere başvurulur: Deprem etkisinde, önemli hasara neden olacak kusurların giderilmesi; Deprem güvenliğini artırmaya yönelik yeni elemanlar eklenmesi; Yapının ağırlığının azaltılması; Yapı elemanları arasındaki kuvvet aktarımında sürekliliğin sağlanması": 0
+ },
+ "bir bina ne zaman güçlendirilmeli": {
+  "Afetzedelerin binalarını 1 sene içerisinde güçlendirmeleri gerekmektedir.": 0,
+  "Bu tür binalar güçlendirilmeleri halinde kullanılabilmekte, ancak 1 sene içerisinde güçlendirme yapılmaması halinde ise ağır hasarlı kabul edilerek yıkılmaktadır.": 0,
+  "Binada sadece bazı elemanlar deprem etkisine karşı dayanıksız olup, diğerleri yönetmelik koşullarına uygunsa ve bina yeterli yanal dayanım ve şekil değiştirme kapasitesine sahipse eleman bazında güçlendirme yeterli olabilir.": 0,
+  "Bu işlemin yapılabilmesi için, güçlendirme maliyetinin binanın yıkım ve yeniden yapım maliyetine oranı kabul edilebilir düzeyde olmalıdır.": 1,
+  "Öte yandan, binanın taşıyıcı sisteminde çok sayıda kusurlu eleman varsa, bina yeterli yanal dayanıma sahip değilse ve/veya yumuşak kat, zayıf kat, kısa kolon gibi önemli sistem zayıflıkları mevcutsa, daha bütünsel bir sistem iyileştirilmesi yapılarak bina depreme karşı güçlendirilmelidir.": 1
+ },
+ "güçlendirme hangi durumlarda yapılır": {
+  "Bazı durumlarda ise yeni taşıyıcı elemanlar eklenerek sistem güçlendirilir.": 0,
+  "Güçlendirme kolon, kiriş, perde, ve bu elemanlar arasındaki birleşim bölgeleri gibi binanın mevcut taşıyıcı sistem elemanlarına uygulanır.": 0,
+  "Bu durumda sadece, yeterince dayanıklı olmadığı saptanan elemanlar güçlendirilecektir.": 0,
+  "Güçlendirme yöntemleri eleman güçlendirmesi ve sistem güçlendirmesi olmak üzere ikiye ayrılır.": 0,
+  "Binada sadece bazı elemanlar deprem etkisine karşı dayanıksız olup, diğerleri yönetmelik koşullarına uygunsa ve bina yeterli yanal dayanım ve şekil değiştirme kapasitesine sahipse eleman bazında güçlendirme yeterli olabilir.": 0
+ },
+ "lifli polimer sargı nedir": {
+  "Tüm kiriş çevresinin sarılması yerine şeritler halinde lifli polimer uygulamasında bu şeritlerin aralıkları ve bindirme boyları yönetmelikte verilen değerlere uygun olmalıdır.": 0,
+  "Şekil 64. Çelik proÀ ller ile kiriü güçlendirmesi Lifli polimer sargı: Lifli polimerle sarılarak güçlendirilen kirişlerde tüm kiriş çevresinin sarılmasıyla istenen dayanım artırımı ve sünek davranış yeteneği sağlanabilir.": 1
+ },
+ "ocakta yemek varken sarsıntı başladı": {
+  "Yemek pişirme ve ocak: Bazı gıdalar tüketilmeden önce pişirilmelidir.": 0,
+  "Arkadan gelen S Dalgası nedeniyle sallanmaya ve gürültü duymaya başlarız.": 0,
+  "Ocağın olmadığı durumlarda çeşitli malzemeler ateş yakmak için kullanılabilir.": 0,
+  "Hızlı, şiddetli bir şekilde art arda gelen sarsıntılar birkaç saniye veya birkaç dakika sürebilir.": 0,
+  "Afet ve acil durum çantasında bulunan bir portatif ocak güvenli bir şekilde ateş yakmayı ve ateşten faydalanmayı kolaylaştıracaktır.": 0,
+  "Sarsıntı başlar başlamaz donup kalmadan veya sağa sola kaçışmadan, bulunduğumuz yerde kendimizi koruyacak konumu almalıyız.": 1
+ },
+ "parktayken deprem olursa nereye gitmeliyim": {
+  "“Tehlike geçti!” denilene kadar kıyılara yaklaşmayın.": 0,
+  "Bu nedenle merak ederek tsunami tehlikesi olan kıyılara gitmeyin.": 0,
+  "Tsunaminin ilk dalgası geldikten sonra tehlikenin geçtiğini sanmayın; bazen ikinci dalga ilkinden daha büyük ve yıkıcı olabilir.": 0,
+  "Eğer bina güvenli değilse, hava şartlarının ve yolların müsaade ettiği ölçüde daha güvenli bir bölgeye gidin.": 0,
+  "17 Ağustos Depremi'nde deprem dalgaları şehrimize güneydoğu ve güneyden, 12 Kasım Düzce Depremi'nde ise doğu yönünden gelmiştir.": 0,
+  "Kapınıza da ne zaman, hangi yoldan ve nereye gittiğinize dair bir not asın.": 0,
+  "Bölge dışından belirlenmiş olan bağlantı kişilerine, gideceğiniz yer ve yol hakkında bilgi verin.": 0,
+  "Depremden sonra olası bir tsunami uyarısı için radyo dinleyin ve uyarı yapıldığında deniz kıyısından yüksek yerlere doğru uzaklaşın.": 0,
+  "Ülkemiz topraklarının bir bölümünün deprem kuşağı üzerinde olması ve yıllarca bu topraklar üzerinde yaşanmış depremler, her an bir deprem gerçeğini yaşayabileceğimizi bizlere hatırlatmaktadır.": 0,
+  "Öncelikle aile üyelerinizle Aile Afet Planı’na uygun olarak, yaşadığınız bölge dışında belirlemiş olduğunuz buluşma noktasına gitmeyi değerlendirin.": 0,
+  "Olası bir deprem sırasında ev, okul, alışveriş merkezi, işyeri veya herhangi bir sağlık kurumunun içinde bulunabiliriz.": 0,
+  "Bu nedenle, denizde ve deniz kıyısındayken bir deprem hissedildiğinde ve/veya deniz çekilmesi gözlendiğinde tsunami tehlikesini hatırlamalıyız.": 0,
+  "Bulunduğumuz yer neresi olursa olsun, bulunduğumuz yapı depreme ne kadar dayanıklı olursa olsun, kaçınılmaz olan gerçek, yapısal olmayan elemanlardan kaynaklanabilecek risklerle karşılaşabileceğimizdir.": 0,
+  "Tsunamiden korunmak için şunları yapın: Tehlikeyi hissettiğinizde hemen ve hızla yüksek yerlere doğru gidip deniz kıyısından uzaklaşın.": 0
+ },
+ "otomobil kullanırken yer sallanmaya başladı ne yapayım": {
+  "Özellikle sırtınız pencerelere dönük bir şekilde KAPANıp başınızı ve ensenizi düşen cisimlerden koruyun.": 0,
+  "Eğer bina içerisindeyseniz depremi hissettiğinizde ayakta durmayın ve şunları kesinlikle yapmayın: Oradan oraya koşmayın. Balkona çıkmayın. Merdiven ve asansörleri kullanmayın. Pencere ve balkondan atlamayın.": 0,
+  "Varsa sağlam bir sıranın ya da masanın altında veya yanında, yoksa pencereden, cam bölmelerden, kırılabilir, devrilebilir ve düşebilir eşyalardan uzak bir duvarın dibinde Çök-Kapan-Tutun hareketini yapın.": 0,
+  "Sarsıntı sona erene kadar, sallanan nesneyle beraber hareket edebilmek için nesneye TUTUNun.": 0,
+  "ÇÖKüp sağlam bir nesnenin altına girin veya yanına geçin.": 0
+ },
+ "deprem anında ayakta durmak tehlikeli mi": {
+  "Bu nedenle, evde alınacak basit tedbirler (eşyaların sabitlenmesi gibi) afet anında yaralanmaları önleyebilecektir.": 0,
+  "Unutmayın, deprem anında mümkün olduğunca bu güvenli yerleri kullanmaya çalışmalısınız.": 0,
+  "Deprem anında hareket edebilecek, kayabilecek, düşebilecek ve kırılabilecek her şey size zarar verebilir.": 0,
+  "Ülkemizde depremlerdeki yaralanmaların en az %50’si, ölümlerin ise %3’ü yapısal olmayan risklerden kaynaklanmaktadır.": 0
+ },
+ "enkaz altında kibrit yakılır mı": {
+  "Ayrıca enkaz altından, günler sonra bile canlıların çıkarıldığı, insanların kurtulduğu unutulmamalıdır.": 0,
+  "Depremden sonraki ilk dakikalarda vücudunuzdaki ağrı ve yara sızılarını hissetmemeniz doğaldır.": 0,
+  "Binanın tamamıyla yıkılması ve enkaz altında kalınması, deprem durumunda gerçekleşebilecek en olumsuz ihtimallerdir.": 0,
+  "Vücudunuzu kıpırdatmayı, elinizi kolunuzu, ayak ve bacaklarınızı küçük hareketlerle oynatmayı deneyin; böylece yaralandığınız bölgeyi belirleyebilirsiniz.": 0,
+  "Şekil 14. Tamamıyla çöken yapıların altında afetzedeler mahsur kalabilir.": 0,
+  "Şayet depreme çıplak ayakla yakalandıysanız ve çevrede ayağa giyilebilecek bir şey yoksa, giysileri çarık gibi sıkıca sararak en yakındaki ayakkabı veya terliğe kadar ayaklarınızı cam kırıklarından koruyabilirsiniz.": 0,
+  "Bunun için bir eşyayı siper edebilir veya yüzünüzü çanta, yastık ya da giysiyle örtebilirsiniz.": 0
+ },
+ "deprem sonrası elektrik düğmelerine dokunmalı mıyım": {
+  "Elektronik cihazların sabitlenmesinde dokuma kayışlar veya plastik klipsli şeritler kullanılır.": 0,
+  "Bu nedenle, maddi kayıpları veya iş kayıplarını en aza indirmek, deprem sonrası elektronik cihazlara bağlı iş sürekliliğini sağlamak için, bu tür cihazların uygun yöntemlerle bulundukları yüzeylere sabitlenmesi gerekir.": 0,
+  "Deprem sırasında en büyük maddi kayıplar, elektronik ve elektrikli cihazların hasara uğramasından kaynaklanır.": 0
+ },
+ "evde yangın başladı söndürebilir miyim": {
+  "Bu durumda yangınların, henüz başlangıç aşamasındayken söndürülmesi, bunun için herkesin depremden önce yangın söndürme tüpü kullanmayı öğrenmesi ve evinde yangın söndürme cihazı bulundurması büyük önem taşır.": 1,
+  "Şekil 9. Çok maksatlı ABC tozlu yangın söndürme cihazından en az bir tane her evde ve araçta bulundurulmalıdır.": 0,
+  "Eğer yangın küçükse ve çalışır durumda bir yangın söndürücünüz varsa P.A.S.S. kısaltmasına uygun bir şekilde yangını söndürmeye çalışın.": 1,
+  "1. Pimi çek: Yangın söndürme cihazının üzerinde bulunan metal pimi zorlayarak çekin.": 0,
+  "3. Sık: Yangın söndürücüyü belli bir mesafede durarak ve rüzgârı arkanıza alarak ateşin kaynağına sıkın.": 0,
+  "2. Ateşe yönelt: Yangın söndürücünün hortumunu ateşin kaynağına doğru yöneltin.": 0
+ },
+ "yanık olan yere ne yapılmalı": {
+  "Önce akım kesilmeli ya da yaralı, tahta gibi yalıtkan bir malzeme ile elektrik kaynağından uzaklaştırılmalıdır.": 0,
+  "Paniğe kapılıp merdiven ve balkonlara koşturmak birçok küçük depremde dahi gereksiz yere ölümlere neden olmaktadır.": 0,
+  "Yangından korunabilmeli ve ufak yangınları söndürebilmeliyiz.": 0,
+  "Sarsıntı başlar başlamaz, donup kalmadan veya sağa sola kaçışmadan, bulunduğumuz yerde ve kendimizi koruyacak en uygun şekilde davranmamız gerekmektedir.": 0,
+  "Araç içinde ve çevresinde, patlama riski yaratmamak için sigara içilmemelidir.": 0,
+  "Kendisi de afetzede olması muhtemel itfaiyenin kapanan yollar ve tıkanan trafik gibi imkânsızlıkların içinde birçok yangına yetişmesi beklenmemelidir.": 0,
+  "Bu nedenle, her ev ve işyerinde küçük yangınlara ve yaralanmalara müdahale edebilecek ilkyardım, yangın ve afete hazırlık eğitimleri almış kişilerin ve acil durum ihtiyaç malzemelerinin bulunması gerekir.": 0,
+  "Bu nedenle, herkesin küçük kanama ve yangınlara nasıl müdahale edeceğini bilmesi ve bunun için gerekli olan yangın söndürücü ve ilkyardım malzemelerini bulundurması gerekmektedir.": 0,
+  "Eğer yangın başlamadıysa ve gaz kokusu alıyor ya da patlama veya gaz kaçırma sesi duyuyorsanız bir pencere açın, daire içinde veya daire kapısı dışında bulunan doğalgaz tesisat valfini mümkünse kapatın ve binayı hemen terk edin.": 0,
+  "Güvenliğiniz için gaz kaçağı ve yanıcı madde sızıntısı olmadığından emin olana dek kibrit ateşlemeyin, ışıkları kapalıysa açmayın, açıksa söndürmeyin.": 0
+ },
+ "yaralı birini taşımalı mıyım": {
+  "Eğer kişi taşıyabiliyorsa tahliye sırasında Afet ve Acil Durum Çantası’nı da yanına almalıdır.": 0,
+  "Örneğin tekerlekli sandalyedeki birinin, sandalyesi bırakılarak taşınmak suretiyle tahliye edilmesi gerekebilir.": 0,
+  "Solunum güçlüğü çeken bazı kişilerin göreceli olarak kolay bir taşıma yöntemi sayılan itfaiyeci yöntemiyle taşınmaması, dikkat edilmesi gereken konulardan biridir.": 0
+ },
+ "112'yi arayınca hangi bilgileri vermeliyim": {
+  "Kendinize ve yakınlarınıza afetlerde yardımcı olabilmeniz için mutlaka ilkyardım eğitimi almalısınız.": 0,
+  "Patlama ya da yangın tehlikesi varsa, hasta ya da yaralıyı dikkatlice olay yerinden uzaklaştırmak gerekir.": 0,
+  "BİLDİRME: Kendinizin ve hasta ya da yaralının güvenliğini sağladıktan sonra olayı/kazayı sağlıkla ilgili acil yardım telefonunu (112) arayarak bildirmelisiniz.": 0,
+  "Ancak bu mümkün değilse hasta/yaralıyı asla yerinden kımıldatmayın.": 0,
+  "İlkyardım temel uygulamaları üç kavramdan oluşur (K-B-K): KORUMA: Olay yerinde güvenliğin sağlanması BİLDiRME: Acil yardım ekiplerinin harekete geçirilmesi KURTARMA: Hasta/yaralıya ilkyardım işlemlerinin yapılması KORUMA: Kaza ya da olay yerinde yangın, gaz kaçağı, hızla giden araçlar gibi tehlike oluşturabilecek etkenler varsa, öncelikle kendinizin ve hasta ya da yaralının can güvenliğini sağlamalısınız.": 0
+ },
+ "hasarlı evime ne zaman girebilirim": {
+  "Ağır hasarlı bina sahiplerine 7269 S kapsamı ve şartlarında yeni konut mümkün olacaktır.": 0,
+  "Ağır hasarlı tespit edilen binalar can ve m liği açısından hemen boşaltılacaktır.": 0,
+  "7269 Sayılı Afet Kanunu kapsamında konut sahibi olmak: istemeyen ya da olamayan ağır hasarlı bina sahiplerinin durumu: ne olmaktadır?: Binası ağır hasarlı olduğu halde kanun gereğince hak sahibi olamayan ya da olmayı talep etmeyen afetzedeler için Afet Kanunu kapsamında ev yapılmamaktadır.": 0,
+  "Binasının hasar tespiti hiç yan, binasının hasar durumunun hatalı düşünen ya da başka sebeplerle hasar t itiraz eden vatandaşlarımızın 30 gü içerisinde itiraz telepleri alınacaktır.": 0,
+  "Ancak her durumda ağır hasarlı binalar kanun gereği yıkılmaktadır.": 0,
+  "Ağır hasarlı tespit edil hemen boşaltılarak, hasar tespit sürecini anması sonrasında hemen yıkılacaktır.": 0
+ },
+ "yıkılan bir binada canlı olup olmadığını nasıl anlarım": {
+  "Deprem Yönetmeliği’nde belirtilen ilkelere göre tasarlanmış bir binada şiddetli bir deprem etkisi altında can kaybına yol açmayacak derecede hasar beklenebilir.": 0,
+  "Afet sırasında bina çökmeyebilir, fakat bina içinde veya bulunduğunuz mekândaki yapısal olmayan malzemeler size zarar vermiş olabilir.": 0,
+  "Önceki yönetmeliklere göre tasarlanmış bir binada hiç hasar oluşmayabileceği gibi, çeşitli düzeylerde hasar oluşumu da beklenebilir.": 0,
+  "Depreme dayanıklı yapı tasarımına benzer şekilde, bir binanın depreme karşı güçlendirilmesinden sonra da can kaybına sebebiyet vermeyecek derecede hasar beklenebilir.": 0,
+  "Binamızın depreme dayanıklı olarak tasarlandığı söyleniyor.": 0,
+  "Bina terk edilirken aydınlatmaya ihtiyaç duyulabilir.": 0,
+  "Bir binanın deprem ektileri altında göstereceği performans, bu konuda uzman inşaat veya deprem mühendisi kontrolünde gerçekleştirilecek detaylı analizler sonucunda belirlenebilir.": 0
+ },
+ "afetten sonra suçluluk duygusu normal mi": {
+  "Afet ve acil durumlar sonrası yaşanan kayıplar dolayısıyla kişilerin bu tür duygular hissetmesi beklenen bir durumdur.": 1,
+  "Üzüntü, acı, yas, güçsüzlük, bitkinlik, uykusuzluk, kabus görme, çaresizlik, suçluluk, utanma, sinirlilik, öfke, şüphe, suçlama, kaygı, korku vb. tepkiler yaşanan afet sonrası verilen normal tepkilerdir.": 1
+ },
+ "deniz birden geri çekilirse ne anlama gelir": {
+  "deniz yükselmesi (İng. sea level surge) Deniz seviyesinin geçici veya sürekli olarak D yükselmesi.": 0,
+  "mesine İlişkin Yönetmelik”e göre deniz kazası, “Gemide olan bir olaydan kaynaklanan ve/veya bir gemi ile ilişkili olarak; ölüm veya ölüm tehlikesi bulunan, tam/kısmi uzuv kaybı ile sonuçlanan yaralanmalar; insan kaybı; geminin batması veya terk edilmesi yahut kayıp sayılması; gemide maddi hasar meydana gelmesi; geminin çatışmaya uğraması, geminin karaya oturması; gemi veya gemilerden kaynaklı çevresel zarar oluşması gibi sonuçların bir veya birden fazlasını meydana getiren olay” dır.": 0
+ },
+ "aile bireyleri farklı yerlerdeyken deprem olursa nasıl buluşuruz": {
+  "Planlama çalışmalarında ayrıca, engelli kişinin deprem sonrası aile bireyleriyle buluşacağı yerler de alternatifleriyle birlikte belirlenmelidir.": 1,
+  "Deprem sırasında buralardan başka bir yerde bulunulması halinde aile üyelerinin nerede ve nasıl buluşacağı da, planda belirlenmesi gereken konular arasındadır.": 1
+ },
+ "koridor deprem için güvenli mi": {
+  "Hiçbir yapı türünün depreme karşı güvenliği diğer yapı türlerininkinden üstün değildir.": 0,
+  "Gerekli kurallara uyulması durumunda her bir yapı türü depreme dayanıklıdır.": 0,
+  "Yapıların kat sayılarının deprem güvenliğiyle ilgisi yoktur; kurallara uyulmadan inşa edilmiş yapıların kat sayıları ne olursa olsun hasar görme olasılıkları yüksektir.": 0,
+  "Unutmayın, deprem anında mümkün olduğunca bu güvenli yerleri kullanmaya çalışmalısınız.": 0
+ },
+ "deprem sonrası binada hasar yoksa içeride kalabilir miyim": {
+  "Depreme dayanıklı yapı tasarımına benzer şekilde, bir binanın depreme karşı güçlendirilmesinden sonra da can kaybına sebebiyet vermeyecek derecede hasar beklenebilir.": 0,
+  "Deprem Yönetmeliği’nde belirtilen ilkelere göre tasarlanmış bir binada şiddetli bir deprem etkisi altında can kaybına yol açmayacak derecede hasar beklenebilir.": 0,
+  "Önceki yönetmeliklere göre tasarlanmış bir binada hiç hasar oluşmayabileceği gibi, çeşitli düzeylerde hasar oluşumu da beklenebilir.": 0
+ },
+ "sel suyu evime girerse ne yapmalıyım": {
+  "Evinize sel sırasında yılan ve benzeri zararlı hayvanların girmiş olabileceğini düşünerek bu konuda inceleme yapmanız faydalı olacaktır.": 1,
+  "Koşullara uygun kişisel hijyen önlemlerinizi (örneğin plastik çizme, plastik ve/veya lateks eldiven, vb.) almadan sel suyu ile temas etmiş hiçbir malzemeye dokunmayın.": 1,
+  "Elektriğe kapılma riski nedeniyle eşyalarınızı kurtarmak adına da olsa suyla kaplı alanlara girmeyin.": 1,
+  "Mümkünse şişe suyu kullanın.": 0,
+  "Sel suyuna temas etmiş giysi ve eşyalarınızı çok iyi şekilde yıkayıp temizleyin; kişisel hijyeninize dikkat edin.": 1,
+  "Binaya girmeniz gereken durumlarda, çevresel kontrollerinizi yapın ve kişisel güvenlik önlemlerinizi alın.": 0
+ },
+ "depremden sonra kabus görüyorum bu normal mi": {
+  "Ancak nasıl ki afetler sonrası bazı fiziksel yapılar çok ağır hasar görüyorsa, bazı afet yaşayanlarda da daha ağır psikolojik etkiler görülebilir.": 0,
+  "Afet ve acil durumlar sonrası yaşanan kayıplar dolayısıyla kişilerin bu tür duygular hissetmesi beklenen bir durumdur.": 1,
+  "Üzüntü, acı, yas, güçsüzlük, bitkinlik, uykusuzluk, kabus görme, çaresizlik, suçluluk, utanma, sinirlilik, öfke, şüphe, suçlama, kaygı, korku vb. tepkiler yaşanan afet sonrası verilen normal tepkilerdir.": 1,
+  "Yaşanan afetten bir ay kadar bir süre geçmesine rağmen bu tepkiler hala devam ediyorsa kişi başka destek hizmetleri için farklı ekiplere ve birimlere yönlendirilir.": 1
+ },
+ "sel nedir": {
+  "s,S sel (İng. waterflood) Suların bulunduğu yerde yükselerek veya başka bir yerden gelerek, genellikle kuru olan yüzeyleri kaplaması olayı.": 1,
+  "sel (İng. flood) Taşkına neden olan su kütlesinin yatağından taşarak çevredeki ge- Ss niş düzlük ve çukur alanları belli bir süre için tamemen veya kısmen kaplaması olayına denir.": 1
+ },
+ "su baskını ne demek": {
+  "Su baskını, bir bölgenin meteorolojik, topoğrafik, arazi kullanım özellikleri ve insan girişimlerine bağlı olarak gelişen bir olaydır.": 0
+ },
+ "acil durum gıdası olarak hangi yiyecekler uygun": {
+  "Acil durumda kullanılacak gıdanın sahip olması gereken özellikler şöyledir: Kolay hazırlanabilme Enerji verme ve kana çabuk karışma Yüksek kalori Vitamin ve karbonhidrat içerme Su kaybını önleme Dayanıklı olma (uzun ömürlü) Şekil 22. Acil durumlar için önceden gıda depolanmalıdır.": 1
+ },
+ "deprem sarsıntısı ne kadar sürer": {
+  "Artçı depremler ana şoktan sonra ortalama 2-3 ay, hatta 1 yıl sürebilir.": 0,
+  "Sarsıntının boyutu depremin büyüklüğüne ve süresine göre değişebilir.": 0,
+  "Deprem bir yer sarsıntısı olarak hissedilir.": 0,
+  "Deprem, çok kısa bir süre devam eden, yerden gelen uğultu ve gürültü eşliğinde yükselen bir sarsıntıyla kendini belli eder.": 1
+ },
+ "bölgesel tahliye ne zaman yapılır": {
+  "Bölgesel tahliye yapılırken acil müdahale birimleri, kolluk kuvvetleri ve askeri birliklerin, düzeni sağlamak üzere bölgede olması beklenmelidir.": 0,
+  "Bireyler kendi kendilerine bölgeyi tahliye eder.": 0
+ },
+ "soba depremde devrilirse ne olur": {
+  "Bu durumda deprem hangi yönden ve ne kadar yakından gelirse gelsin eşyalar devrilmeyecektir.": 0
+ }
+}

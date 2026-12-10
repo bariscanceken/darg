@@ -22,7 +22,7 @@ from typing import Any
 
 import numpy as np
 
-from .encoder import MAGIC, VERSION, Encoder
+from .encoder import MAGIC, SCORE_VERSION, VERSION, Encoder
 from .offline_answer import PACK_DIR, SPEC, Places, Rules
 from .text import compose_turkish, fold, lexical_tokens
 from .tokenizer import SPACE, UnigramTokenizer
@@ -47,11 +47,22 @@ RULE_QUESTIONS = [
     "antakyadaayim hangi hastaneler acik", "samandagda fay var mi", "Bursa'da toplanma alanları nerede",
     "bodrum katta mıyım", "Bodrum'da tsunami riski", "Maraş'ta geçmişte hangi depremler oldu", "ağrım var",
     "Ağrı'da deprem riski", "Kahramanmaraşta çadır kent nerede", "Gölbaşı'nda deprem riski",
+    # release v2 rules: spoken forms, damaged buildings, "what should I do", drills, other hazards
+    "depremde napcam", "Nerde buluşalım, napmaliyim?", "hasarlı binaya girebilir miyim", "eve geri dönebilir miyim",
+    "balkona çıkmalı mıyım", "tatbikat nasıl yapılır", "sel gelirse ne yapmalıyım", "evde yangın çıktı",
+    "kimyasal sızıntı olursa", "sarsıntı durunca ne yapmalıyım",
+    "Hatay'da deprem oldu mu hiç", "Antakya'da eve girmek tehlikeli mi", "Bursa'da daha önce büyük deprem oldu mu",
 ]
 
 
-def tiny_model(seed: int = 7) -> tuple[bytes, list[list[int]], list[list[float]]]:
-    """A random model in the phone's file format and the numpy reference's vectors for three sequences."""
+PAIR_CASES = [("deprem olursa", "Bina içi: Merdiven ve asansörleri kullanmayın.", 160),
+              ("deprem sırasında evde ne yapmalıyım", "Çök kapan tutun hareketini yapın ve başınızı koruyun.", 12),
+              ("ışık", "Yanık", 6)]
+
+
+def tiny_model(seed: int = 7, score: bool = False) -> tuple[bytes, list[list[int]], list[Any]]:
+    """A random model in the phone's file format and the numpy reference's vectors for three sequences; with score,
+    a version 2 file (LayerNorm epsilon 1e-5, score head) and the reference's scores (the reranker's form)."""
     rng = np.random.default_rng(seed)
     vocab, hidden, layers, heads, intermediate, positions = 40, 8, 2, 2, 16, 16
 
@@ -63,8 +74,11 @@ def tiny_model(seed: int = 7) -> tuple[bytes, list[list[int]], list[list[float]]
     def floats(count: int, low: float = -0.5, high: float = 0.5) -> bytes:
         return rng.uniform(low, high, size=count).astype("<f4").tobytes()
 
-    parts = [MAGIC, struct.pack("<7I", VERSION, vocab, hidden, layers, heads, intermediate, positions),
-             matrix(vocab, hidden), floats(positions * hidden, -0.1, 0.1), floats(hidden, -0.1, 0.1),
+    parts = [MAGIC, struct.pack("<7I", SCORE_VERSION if score else VERSION, vocab, hidden, layers, heads,
+                                intermediate, positions)]
+    if score:
+        parts.append(struct.pack("<fI", 1e-5, 1))
+    parts += [matrix(vocab, hidden), floats(positions * hidden, -0.1, 0.1), floats(hidden, -0.1, 0.1),
              floats(hidden, 0.8, 1.2), floats(hidden, -0.1, 0.1)]
     for _ in range(layers):
         for _ in range(4):  # query, key, value, attention output
@@ -73,13 +87,18 @@ def tiny_model(seed: int = 7) -> tuple[bytes, list[list[int]], list[list[float]]
         parts += [matrix(intermediate, hidden), floats(intermediate, -0.1, 0.1)]
         parts += [matrix(hidden, intermediate), floats(hidden, -0.1, 0.1)]
         parts += [floats(hidden, 0.8, 1.2), floats(hidden, -0.1, 0.1)]
+    if score:
+        parts += [matrix(hidden, hidden), floats(hidden, -0.1, 0.1), floats(hidden), floats(1)]
     data = b"".join(parts)
     sequences = [[0, 5, 17, 2], [0, 39, 1, 1, 8, 30, 2], [0, 2]]
     path = OUTPUT_FILE.with_suffix(".tmp")
     path.write_bytes(data)
     try:
         encoder = Encoder(path)
-        vectors = [[round(float(v), 7) for v in encoder.encode_ids(ids)] for ids in sequences]
+        if score:
+            vectors: list[Any] = [round(encoder.score_ids(ids), 7) for ids in sequences]
+        else:
+            vectors = [[round(float(v), 7) for v in encoder.encode_ids(ids)] for ids in sequences]
     finally:
         path.unlink()
     return data, sequences, vectors
@@ -127,19 +146,26 @@ def rule_cases() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     pack = json.loads((PACK_DIR / "pack.json").read_text(encoding="utf-8"))
     rules = Rules.compile(SPEC["rules"])
     places = Places.from_pack(pack["gazetteer"], rules)
-    cases = [{"question": q, "flags": rules.flags(q), "province": places.detect(q)} for q in RULE_QUESTIONS]
+    cases = [{"question": q, "flags": rules.flags(q), "province": places.detect(q), "normalized": rules.normalize(q)}
+             for q in RULE_QUESTIONS]
     return pack["gazetteer"], cases
 
 
 def build() -> dict[str, Any]:
     model, sequences, vectors = tiny_model()
+    reranker, _, scores = tiny_model(seed=11, score=True)
     tokenizer, tokenizer_cases = small_tokenizer()
+    small = UnigramTokenizer.from_dict(tokenizer)
+    pairs = [{"first": a, "second": b, "maxTokens": m, "ids": small.encode_pair(a, b, m)}
+             for a, b, m in PAIR_CASES]
     gazetteer, rules = rule_cases()
     return {
         "text": [{"text": t, "composed": compose_turkish(t), "folded": fold(t), "lexical": lexical_tokens(t)}
                  for t in TEXTS],
         "tokenizer": tokenizer, "tokenizerCases": tokenizer_cases,
         "encoder": {"model": base64.b64encode(model).decode(), "sequences": sequences, "vectors": vectors},
+        "reranker": {"model": base64.b64encode(reranker).decode(), "sequences": sequences, "scores": scores},
+        "pairs": pairs,
         "spec": SPEC, "gazetteer": gazetteer, "rules": rules,
         "space": SPACE,
     }

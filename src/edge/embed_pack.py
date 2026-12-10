@@ -1,11 +1,13 @@
 """Pre-compute the offline pack's passage and sentence vectors (the phone only embeds the question).
 
-    python -m src.edge.embed_pack --model models/e5_darg_v1/epoch_2     # data/edge/pack_v1/vectors.bin
+    python -m src.edge.embed_pack --model models/e5_darg_v1/epoch_2     # data/edge/pack_v2/vectors.bin (+ cards.bin)
 
 Passages are embedded as "passage: <header line>\\n<body>" (as in training and evaluation), sentences as
 "passage: <header line>\\n<sentence>", so a short sentence keeps the context of its section ("Deprem sırasında ›
 Evdeyseniz"). Only shown sentences are embedded; hidden ones get a zero row so rows stay aligned with the pack.
 
+The ready answer cards' ways of asking are embedded as questions ("query: ...") into cards.bin, the same format
+with the card questions as "passages" and no sentences.
 File (little endian): b"DEVQ", u32 version, u32 dimension, u32 passages, u32 sentences, then for passages and for
 sentences: int8 rows + one float32 scale per row (vector ~= int8 x scale; vectors are unit length before rounding).
 """
@@ -23,8 +25,8 @@ import numpy as np
 
 from .export_model import quantize_rows
 
-PACK_FILE = Path("data/edge/pack_v1/pack.json")
-OUTPUT_FILE = Path("data/edge/pack_v1/vectors.bin")
+PACK_FILE = Path("data/edge/pack_v2/pack.json")
+OUTPUT_FILE = Path("data/edge/pack_v2/vectors.bin")
 MAGIC = b"DEVQ"
 VERSION = 1
 MAX_TOKENS = 512
@@ -97,6 +99,14 @@ def main() -> None:
     write_vectors(args.output, passages, sentences)
     print(f"{len(passages)} passages, {len(shown)} of {len(sentences)} sentences -> {args.output} "
           f"({args.output.stat().st_size / 1e6:.1f} MB, {time.time() - started:.0f} s)")
+    asked = [question for card in pack.get("answerCards", []) for question in card["questions"]]
+    cards_file = args.output.with_name("cards.bin")
+    if asked:
+        write_vectors(cards_file, embed(args.model, [f"query: {q}" for q in asked]),
+                      np.zeros((0, passages.shape[1]), dtype=np.float32))
+        print(f"{len(asked)} ways of asking {len(pack['answerCards'])} answer cards -> {cards_file}")
+    elif cards_file.exists():
+        cards_file.unlink()
 
 
 if __name__ == "__main__":

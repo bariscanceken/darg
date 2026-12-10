@@ -1,6 +1,7 @@
 """Development measurements of the offline assistant (never on the independent set edge_test_v1).
 
     python -m src.edge.evaluate_edge tune       # choose the answer constants on dev -> data/edge/eval/tuning.json
+    python -m src.edge.evaluate_edge gold       # answers scored against the dev key of answering sentences
     python -m src.edge.evaluate_edge answers    # dev answers to read -> data/edge/eval/dev_answers.txt
     python -m src.edge.evaluate_edge parity     # the release's answers for mobile/test/edge_test.dart
                                                 # -> data/edge/eval/parity_answers.json
@@ -8,6 +9,11 @@
 Development questions:
 - written dev: questions written for passages of sections never used in training (data/edge/train_v1/dev.jsonl),
   each with its gold passage; measured automatically (is the shown sentence from the gold passage?);
+- the dev key (data/training/edge_dev_gold_v1.json, 106 of them; data/training/edge_dev_behavior_v1.json, "what
+  should I do" questions): for each question the pack sentences that answer it, marked by Claude; an answer counts as
+  hitting when it shows one of them (or another guide's copy of one: 80% of the words shared). Other sentences can
+  answer too, so sentences that models showed in answers missing the key were pooled and labelled blind (which model
+  showed them was hidden): data/training/edge_dev_pool_labels_v1.json, {question: {sentence: 1 answers | 0}};
 - the project's earlier development sets (74 questions + 13 control questions of the faithfulness evaluation) and the
   project owner's own questions to the API (data/logs/qa_log.jsonl): read, not scored automatically.
 Everything runs the phone's pipeline (int8 model, pruned tokenizer, int8 vectors) through the Python reference.
@@ -24,9 +30,12 @@ from typing import Any
 
 import numpy as np
 
-from .offline_answer import SPEC, OfflineAssistant, format_answer
+from .offline_answer import MODEL_DIR, PACK_DIR, SPEC, OfflineAssistant, format_answer
+from .text import lexical_tokens
 
 DEV_FILE = Path("data/edge/train_v1/dev.jsonl")
+GOLD_FILES = (Path("data/training/edge_dev_gold_v1.json"), Path("data/training/edge_dev_behavior_v1.json"))
+POOL_LABELS = Path("data/training/edge_dev_pool_labels_v1.json")
 EARLIER_DEV_FILE = Path("data/evaluation/faithfulness_v2_results_cli_v5_nogate_4o.jsonl")
 QA_LOG = Path("data/logs/qa_log.jsonl")
 OUTPUT_DIR = Path("data/edge/eval")
@@ -68,6 +77,8 @@ class Bench:
             return self.vectors[question]
 
         assistant.embed = cached  # type: ignore[method-assign]
+        self.pool_labels: dict[str, dict[str, int]] = (
+            json.loads(POOL_LABELS.read_text(encoding="utf-8")) if POOL_LABELS.exists() else {})
 
     def configure(self, **values: Any) -> None:
         self.assistant.config = {**self.assistant.config, **values}
@@ -80,10 +91,10 @@ class Bench:
             gold = self.row[item["chunk_id"]]
             vector = a.embed(item["question"])
             flags = a.rules.flags(item["question"])
-            scores = a.rank_passages(item["question"], a.passage_vectors @ vector, flags["situation"])
+            scores = a.rank_passages(item["question"], a.passage_vectors @ vector, flags["situation"], flags)
             top5 = sorted(range(len(scores)), key=lambda i: (-scores[i], i))[:5]
             passage_hit5 += gold in top5
-            chosen, _ = a.select_sentences(vector, scores)
+            chosen, _ = a.select_sentences(vector, scores, flags)
             if not chosen:
                 no_answer += 1
                 continue
@@ -93,6 +104,46 @@ class Bench:
         n = len(questions)
         return {"first_sentence_gold": first / n, "any_sentence_gold": anywhere / n, "no_answer": no_answer / n,
                 "passage_hit@5": passage_hit5 / n, "n": n}
+
+    def gold(self, rows: list[dict[str, Any]], details: list[dict[str, Any]] | None = None) -> dict[str, float]:
+        """Answers against the dev key: shows an answering sentence (any / first), share of shown AFAD sentences
+        that answer, no answer, cards used."""
+        hit_any = hit_first = no_answer = shown_total = gold_shown = cards = 0
+        for row in rows:
+            answer = self.assistant.answer(row["query"])
+            shown = [s["text"] for s in answer["sentences"] if "sentence" in s]
+            pooled = self.pool_labels.get(row["query"], {})
+            marks = [is_gold(text, row["gold"]) or pooled.get(text) == 1 for text in shown]
+            cards += answer.get("card") is not None
+            if details is not None:
+                details.append({"query": row["query"], "card": answer.get("card"), "marks": marks})
+            if not shown:
+                no_answer += 1
+                continue
+            hit_any += any(marks)
+            hit_first += marks[0]
+            shown_total += len(marks)
+            gold_shown += sum(marks)
+        n = len(rows)
+        return {"hit_any": round(hit_any / n, 4), "hit_first": round(hit_first / n, 4),
+                "precision": round(gold_shown / max(shown_total, 1), 4), "no_answer": round(no_answer / n, 4),
+                "cards": round(cards / n, 4), "n": n}
+
+
+def is_gold(text: str, gold: list[str]) -> bool:
+    if text in gold:
+        return True
+    words = set(lexical_tokens(text))
+    for answer in gold:
+        other = set(lexical_tokens(answer))
+        union = len(words | other)
+        if union and len(words & other) >= 0.8 * union:
+            return True
+    return False
+
+
+def gold_rows() -> dict[str, list[dict[str, Any]]]:
+    return {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in GOLD_FILES if path.exists()}
 
 
 def tune(bench: Bench) -> dict[str, Any]:
@@ -115,8 +166,8 @@ def score_distribution(bench: Bench, questions: list[dict[str, Any]]) -> list[di
         vector = a.embed(item["question"])
         flags = a.rules.flags(item["question"])
         cosines = a.passage_vectors @ vector
-        scores = a.rank_passages(item["question"], cosines, flags["situation"])
-        _, best = a.select_sentences(vector, scores)
+        scores = a.rank_passages(item["question"], cosines, flags["situation"], flags)
+        _, best = a.select_sentences(vector, scores, flags)
         rows.append({**item, "best_score": round(best, 4), "best_cosine": round(float(cosines.max()), 4),
                      "topic_word": flags["topic_word"]})
     return rows
@@ -143,10 +194,10 @@ def write_parity(release_dir: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("command", choices=["tune", "answers", "parity"])
-    parser.add_argument("--pack-dir", type=Path, default=Path("data/edge/pack_v1"))
-    parser.add_argument("--model-dir", type=Path, default=Path("data/edge/model_v1"))
-    parser.add_argument("--release-dir", type=Path, default=Path("data/edge/release_v1"))
+    parser.add_argument("command", choices=["tune", "answers", "parity", "gold"])
+    parser.add_argument("--pack-dir", type=Path, default=PACK_DIR)
+    parser.add_argument("--model-dir", type=Path, default=MODEL_DIR)
+    parser.add_argument("--release-dir", type=Path, default=Path("data/edge/release_v2"))
     args = parser.parse_args()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     if args.command == "parity":
@@ -154,6 +205,10 @@ def main() -> None:
         return
     assistant = OfflineAssistant.load(args.pack_dir, args.model_dir, copy.deepcopy(SPEC))
     bench = Bench(assistant)
+    if args.command == "gold":
+        for name, rows in gold_rows().items():
+            print(name, bench.gold(rows))
+        return
     if args.command == "tune":
         report = tune(bench)
         bench.configure(**SPEC["config"])

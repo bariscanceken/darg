@@ -27,7 +27,14 @@ class DocumentViewerScreen extends StatelessWidget {
     }
     if (!navigator.mounted) return;
     if (doc == null) {
-      messenger.showSnackBar(const SnackBar(content: Text('Belge açılamadı. İnternet bağlantınızı kontrol edin.')));
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Belge açılamadı: telefona indirilmemiş ve sunucuya ulaşılamıyor. '
+            "Kütüphane'den indirilen belgeler internetsiz de açılır.",
+          ),
+        ),
+      );
       return;
     }
     navigator.push(

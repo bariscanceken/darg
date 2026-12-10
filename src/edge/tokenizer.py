@@ -122,6 +122,20 @@ class UnigramTokenizer:
                 fused.append(piece)
         return fused
 
+    def piece_ids(self, text: str) -> list[int]:
+        return [piece for word in self.words(text) for piece in self.segment(word)]
+
     def encode(self, text: str, max_tokens: int = 128) -> list[int]:
-        ids = [piece for word in self.words(text) for piece in self.segment(word)]
+        ids = self.piece_ids(text)
         return [self.bos_id, *ids[:max_tokens - 2], self.eos_id]
+
+    def encode_pair(self, first: str, second: str, max_tokens: int = 160) -> list[int]:
+        """<s> first </s></s> second </s> (the sentence-pair form of XLM-R models); too long: the longer side is cut
+        from its end, one piece at a time."""
+        a, b = self.piece_ids(first), self.piece_ids(second)
+        while len(a) + len(b) + 4 > max_tokens:
+            if len(a) > len(b):
+                a.pop()
+            else:
+                b.pop()
+        return [self.bos_id, *a, self.eos_id, self.eos_id, *b, self.eos_id]

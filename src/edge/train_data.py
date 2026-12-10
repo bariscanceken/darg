@@ -9,7 +9,8 @@ No language-model API is used. Two kinds of pairs:
    pack's passages, in the way people ask (colloquial, without Turkish letters, typos), each tied to the passage that
    answers it. Questions that are close to a question of the independent test set (edge_test_v1.jsonl) are removed
    by a rule fixed before training: same F5 terms for half of the words (Jaccard >= 0.5) or base-model cosine >= 0.92.
-   They are split into train and dev by section, so near-identical neighbours never sit on both sides.
+   They are split into train and dev by section, so near-identical neighbours never sit on both sides. Questions close
+   to a later independent set (edge_test_v2.jsonl) are removed by the same rule after the split.
 2. Pairs taken from the documents themselves (train only, never from a dev section):
    - section heading -> its passage (header line removed, so the answer is not a copy of the query);
    - glossary term -> its entry ("deprem fırtınası nedir");
@@ -26,12 +27,15 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .text import lexical_tokens, nfc
+from .text import CONTROL_RE, lexical_tokens, nfc
 
 PACK_FILE = Path("data/edge/pack_v1/pack.json")
 QUESTIONS_FILE = Path("data/training/edge_questions_v1.jsonl")
 TEST_FILE = Path("data/evaluation/edge_test_v1.jsonl")
-OUTPUT_DIR = Path("data/edge/train_v1")
+# Independent sets written later: their close questions are removed after the train/dev split, so the split (and the
+# dev set the earlier measurements used) stays the same.
+LATER_TEST_FILES = (Path("data/evaluation/edge_test_v2.jsonl"),)
+OUTPUT_DIR = Path("data/edge/train_v2")
 DEV_SHARE = 0.2
 SEED = 2026
 JACCARD_LIMIT = 0.5
@@ -120,7 +124,9 @@ def document_pairs(pack: dict[str, Any], skip_sections: set[str], rng: random.Ra
         if heading and heading_uses.get(heading, 0) < 3:
             heading_uses[heading] = heading_uses.get(heading, 0) + 1
             pairs.append({"query": heading, "positive": body, "chunk_id": passage["chunkId"], "kind": "heading"})
-        sentences = [s for s in by_passage.get(number, []) if s["shown"]]
+        # The guides' own questions are not shown as answers (text.UNANSWERED_QUESTION_RE) but stay training queries.
+        sentences = [s for s in by_passage.get(number, []) if s["shown"] or (
+            s["text"].rstrip().endswith("?") and not CONTROL_RE.search(s["text"]))]
         if document["type"] == "sozluk":
             for sentence in sentences:
                 match = GLOSSARY_ENTRY.match(sentence["text"])
@@ -164,19 +170,26 @@ def build(pack: dict[str, Any]) -> None:
         record = {"query": row["question"], "positive": passage["text"], "chunk_id": row["chunk_id"], "kind": "written"}
         (dev if section_key(passage) in dev_sections else train).append(record)
     pairs = document_pairs(pack, dev_sections, rng)
+    later = [json.loads(line)["question"] for path in LATER_TEST_FILES if path.exists()
+             for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    removed_later = {q for q, _, _ in close_to_test([r["query"] for r in train + dev], later)} if later else set()
+    train = [r for r in train if r["query"] not in removed_later]
+    dev = [r for r in dev if r["query"] not in removed_later]
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "train.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in train + pairs),
                                             encoding="utf-8")
     (OUTPUT_DIR / "dev.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in dev),
                                           encoding="utf-8")
-    (OUTPUT_DIR / "removed_close_to_test.json").write_text(
-        json.dumps([{"question": q, "test": t, "reason": r} for q, t, r in removed], ensure_ascii=False, indent=1),
-        encoding="utf-8")
+    (OUTPUT_DIR / "removed_close_to_test.json").write_text(  # the later sets' questions are not written out
+        json.dumps([{"question": q, "test": t, "reason": r} for q, t, r in removed]
+                   + [{"question": q, "test": "edge_test_v2"} for q in sorted(removed_later)], ensure_ascii=False,
+                   indent=1), encoding="utf-8")
     kinds: dict[str, int] = {}
     for pair in pairs:
         kinds[pair["kind"]] = kinds.get(pair["kind"], 0) + 1
     print(f"written: {len(train)} train / {len(dev)} dev ({len(dev_sections)} dev sections); "
-          f"removed as close to the test set: {len(removed)}; document pairs: {kinds}")
+          f"removed as close to the test set: {len(removed)} (v1) + {len(removed_later)} (later sets); "
+          f"document pairs: {kinds}")
 
 
 def main() -> None:

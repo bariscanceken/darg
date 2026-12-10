@@ -4,10 +4,13 @@ This is the reference for mobile/lib/edge/encoder.dart (same file, same arithmet
 offline answer algorithm is measured with it, so the numbers in the report are the phone's numbers.
 
 Model file (little endian): b"DE5Q", u32 version, u32 vocab, hidden, layers, heads, intermediate, positions;
-then tensors in this order, each matrix as int8 rows + one float32 scale per row (value = int8 x scale), each
-vector as float32: word embeddings, position embeddings (float32 matrix), token-type row, embedding LayerNorm
-(gamma, beta); per layer: query, key, value, attention output (matrix + bias), LayerNorm, intermediate (matrix +
-bias), output (matrix + bias), LayerNorm.
+version 2 adds f32 LayerNorm epsilon and u32 head (0: mean-pooled vector, 1: a score from the first token); then
+tensors in this order, each matrix as int8 rows + one float32 scale per row (value = int8 x scale), each vector as
+float32: word embeddings, position embeddings (float32 matrix), token-type row, embedding LayerNorm (gamma, beta);
+per layer: query, key, value, attention output (matrix + bias), LayerNorm, intermediate (matrix + bias), output
+(matrix + bias), LayerNorm; with a score head: dense (matrix + bias), output weights (vector) and bias (1 float).
+Version 1 is the E5 query encoder (epsilon 1e-12, vector); version 2 also holds the reranker (src.edge.export_reranker:
+a cross-encoder scoring "<s> question </s></s> section: sentence </s>").
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ import numpy as np
 
 MAGIC = b"DE5Q"
 VERSION = 1
+SCORE_VERSION = 2
 LAYER_NORM_EPS = 1e-12
 
 
@@ -37,10 +41,10 @@ def gelu(x: np.ndarray) -> np.ndarray:
     return 0.5 * x * (1.0 + erf(x / np.sqrt(2.0)))
 
 
-def layer_norm(x: np.ndarray, gamma: np.ndarray, beta: np.ndarray) -> np.ndarray:
+def layer_norm(x: np.ndarray, gamma: np.ndarray, beta: np.ndarray, eps: float = LAYER_NORM_EPS) -> np.ndarray:
     mean = x.mean(-1, keepdims=True)
     variance = ((x - mean) ** 2).mean(-1, keepdims=True)
-    return (x - mean) / np.sqrt(variance + LAYER_NORM_EPS) * gamma + beta
+    return (x - mean) / np.sqrt(variance + eps) * gamma + beta
 
 
 @dataclass
@@ -69,9 +73,14 @@ class Encoder:
         self.offset = 4
         version, self.vocab, self.hidden, self.layers_count, self.heads, self.intermediate, self.positions = \
             struct.unpack_from("<7I", data, self.offset)
-        if version != VERSION:
-            raise ValueError(f"model file version {version}, expected {VERSION}")
+        if version not in (VERSION, SCORE_VERSION):
+            raise ValueError(f"model file version {version}, expected {VERSION} or {SCORE_VERSION}")
         self.offset += 28
+        self.eps, self.head = LAYER_NORM_EPS, 0
+        if version == SCORE_VERSION:
+            eps, self.head = struct.unpack_from("<fI", data, self.offset)
+            self.eps = float(eps)
+            self.offset += 8
         self.data = data
         h, i = self.hidden, self.intermediate
         self.word = self._matrix(self.vocab, h)
@@ -89,6 +98,9 @@ class Encoder:
             down, downb = self._matrix(h, i), self._floats(h)
             ln2 = (self._floats(h), self._floats(h))
             self.layers.append(Layer(q, qb, k, kb, v, vb, o, ob, ln1, up, upb, down, downb, ln2))
+        if self.head:
+            self.dense, self.dense_bias = self._matrix(h, h), self._floats(h)
+            self.out, self.out_bias = self._floats(h), float(self._floats(1)[0])
         if self.offset != len(data):
             raise ValueError("model file has trailing bytes")
         del self.data
@@ -106,9 +118,18 @@ class Encoder:
 
     def encode_ids(self, ids: list[int]) -> np.ndarray:
         """Mean-pooled, L2-normalised vector of one token sequence (no padding)."""
+        pooled = self.hidden_states(ids).mean(0)
+        return (pooled / np.linalg.norm(pooled)).astype(np.float32)
+
+    def score_ids(self, ids: list[int]) -> float:
+        """The score head on the first token (the reranker's relevance logit for a sentence pair)."""
+        first = self.hidden_states(ids)[0]
+        return float(np.tanh(first @ self.dense.T + self.dense_bias) @ self.out + self.out_bias)
+
+    def hidden_states(self, ids: list[int]) -> np.ndarray:
         n = len(ids)
         x = self.word[ids] + self.position[:n] + self.token_type
-        x = layer_norm(x, *self.embedding_ln)
+        x = layer_norm(x, *self.embedding_ln, self.eps)
         head = self.hidden // self.heads
         for layer in self.layers:
             q = (x @ layer.q.T + layer.q_bias).reshape(n, self.heads, head).transpose(1, 0, 2)
@@ -118,8 +139,7 @@ class Encoder:
             scores = np.exp(scores - scores.max(-1, keepdims=True))
             attention = scores / scores.sum(-1, keepdims=True)
             context = (attention @ v).transpose(1, 0, 2).reshape(n, self.hidden)
-            x = layer_norm(x + context @ layer.o.T + layer.o_bias, *layer.ln1)
+            x = layer_norm(x + context @ layer.o.T + layer.o_bias, *layer.ln1, self.eps)
             up = gelu(x @ layer.up.T + layer.up_bias)
-            x = layer_norm(x + up @ layer.down.T + layer.down_bias, *layer.ln2)
-        pooled = x.mean(0)
-        return (pooled / np.linalg.norm(pooled)).astype(np.float32)
+            x = layer_norm(x + up @ layer.down.T + layer.down_bias, *layer.ln2, self.eps)
+        return x

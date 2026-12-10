@@ -3,7 +3,7 @@
     python -m src.edge.export_model --model models/e5_darg_v1/epoch_2       # the fine-tuned model, if adopted
     python -m src.edge.export_model --model intfloat/multilingual-e5-small  # the base model
 
-Writes data/edge/model_v1/: e5.bin (model, format in src.edge.encoder), tokenizer.json (src.edge.tokenizer),
+Writes data/edge/model_v4/ (or --output-dir): e5.bin (model, format in src.edge.encoder), tokenizer.json (src.edge.tokenizer),
 parity.json (texts with the exact token ids and vectors the phone must produce) and export_report.json.
 
 The float32 model is 470 MB; 384 MB of it is the word table of a 250,000-piece, 100-language vocabulary. The phone
@@ -38,9 +38,9 @@ CHUNKS_FILE = Path("data/processed/chunks/afad_earthquake_chunks_v5.jsonl")
 QUERY_VOCAB_FILE = Path("data/query_normalization/query_vocab_v1.json")
 GAZETTEER_FILE = Path("data/geo/turkiye_il_ilce.json")
 QUESTIONS_FILE = Path("data/training/edge_questions_v1.jsonl")
-DEV_FILE = Path("data/edge/train_v1/dev.jsonl")
-TRAIN_FILE = Path("data/edge/train_v1/train.jsonl")
-OUTPUT_DIR = Path("data/edge/model_v1")
+DEV_FILE = Path("data/edge/train_v2/dev.jsonl")
+TRAIN_FILE = Path("data/edge/train_v2/train.jsonl")
+OUTPUT_DIR = Path("data/edge/model_v4")
 MAX_POSITIONS = 128
 QUERY_MAX_TOKENS = 128
 SEED = 2026

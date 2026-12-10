@@ -12,6 +12,8 @@ class SourceRef {
     this.title,
     this.documentId,
     this.firstPage,
+    this.section,
+    this.sectionTitle,
   });
 
   final int number;
@@ -21,6 +23,8 @@ class SourceRef {
   final String? title;
   final String? documentId; // library document (opens in the app's document viewer)
   final int? firstPage;
+  final String? section; // offline answers: the text of the cited section, from the pack on the phone
+  final String? sectionTitle;
 
   /// "Kaynak 3" -> 3
   static int numberOf(String label) => int.tryParse(label.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
@@ -47,6 +51,8 @@ class SourceRef {
     title: json['title'] as String?,
     documentId: json['documentId'] as String?,
     firstPage: json['firstPage'] as int?,
+    section: json['section'] as String?,
+    sectionTitle: json['sectionTitle'] as String?,
   );
 
   Map<String, dynamic> toJson() => {
@@ -57,6 +63,8 @@ class SourceRef {
     'title': title,
     'documentId': documentId,
     'firstPage': firstPage,
+    if (section != null) 'section': section,
+    if (sectionTitle != null) 'sectionTitle': sectionTitle,
   };
 
   /// Short human label: document title, web host or province card.

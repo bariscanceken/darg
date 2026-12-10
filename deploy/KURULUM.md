@@ -158,8 +158,8 @@ telefonda cevaplar. Paket git'te yok. **Windows'taki geliştirme bilgisayarında
 dosyalarının başında; sonuncusu `python -m src.edge.release --model-name "..."`) ve kopyalanır:
 
 ```
-ssh root@SUNUCU_IP "mkdir -p /root/darg/data/edge"
-scp -r data/edge/release_v1 root@SUNUCU_IP:/root/darg/data/edge/
+ssh root@SUNUCU_IP "rm -rf /root/darg/data/edge/release && mkdir -p /root/darg/data/edge"
+scp -r data/edge/release_v2 root@SUNUCU_IP:/root/darg/data/edge/release
 ```
 
 Sonra sunucuda `./deploy/guncelle.sh` (klasör ilk kez bağlanıyorsa kapsayıcı yeniden oluşturulur) → dene:

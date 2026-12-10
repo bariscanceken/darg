@@ -41,6 +41,24 @@ class _OfflinePackCardState extends State<OfflinePackCard> {
     _snack('Çevrimdışı asistan telefondan silindi.');
   }
 
+  bool _testing = false;
+
+  /// Times the offline answer on this phone (loading, then three questions) and shows it.
+  Future<void> _speedTest() async {
+    setState(() => _testing = true);
+    _snack('Hız ölçülüyor, birkaç saniye sürebilir…');
+    final result = await _store.speedTest();
+    if (!mounted) return;
+    setState(() => _testing = false);
+    String seconds(double value) => value.toStringAsFixed(1).replaceAll('.', ',');
+    _snack(
+      result == null
+          ? 'Hız ölçülemedi.'
+          : 'Yükleme ${seconds(result.load)} sn · cevap ortalama ${seconds(result.average)} sn '
+                '(en uzun ${seconds(result.longest)} sn) · bellek ${result.memoryMb} MB',
+    );
+  }
+
   void _snack(String text) {
     if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
@@ -117,6 +135,7 @@ class _OfflinePackCardState extends State<OfflinePackCard> {
                           style: TextStyle(color: update ? c.text : c.afad, fontWeight: FontWeight.w500),
                         ),
                       ),
+                      TextButton(onPressed: _testing ? null : _speedTest, child: const Text('Hız testi')),
                       if (update)
                         TextButton(onPressed: _install, child: const Text('Güncelle'))
                       else

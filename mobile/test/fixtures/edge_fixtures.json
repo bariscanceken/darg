@@ -1651,6 +1651,116 @@
    ]
   ]
  },
+ "reranker": {
+  "model": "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",
+  "sequences": [
+   [
+    0,
+    5,
+    17,
+    2
+   ],
+   [
+    0,
+    39,
+    1,
+    1,
+    8,
+    30,
+    2
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "scores": [
+   -0.0388478,
+   0.1523231,
+   -0.0270063
+  ]
+ },
+ "pairs": [
+  {
+   "first": "deprem olursa",
+   "second": "Bina içi: Merdiven ve asansörleri kullanmayın.",
+   "maxTokens": 160,
+   "ids": [
+    0,
+    6,
+    48,
+    360,
+    6,
+    21,
+    138,
+    28,
+    113,
+    2,
+    2,
+    6,
+    122,
+    35,
+    9,
+    13,
+    201,
+    12,
+    10,
+    6,
+    124,
+    31,
+    111,
+    98,
+    23,
+    38,
+    11,
+    404,
+    386,
+    125,
+    12,
+    6,
+    94,
+    53,
+    341,
+    30,
+    158,
+    15,
+    5,
+    2
+   ]
+  },
+  {
+   "first": "deprem sırasında evde ne yapmalıyım",
+   "second": "Çök kapan tutun hareketini yapın ve başınızı koruyun.",
+   "maxTokens": 12,
+   "ids": [
+    0,
+    6,
+    48,
+    360,
+    41,
+    2,
+    2,
+    237,
+    240,
+    373,
+    412,
+    2
+   ]
+  },
+  {
+   "first": "ışık",
+   "second": "Yanık",
+   "maxTokens": 6,
+   "ids": [
+    0,
+    408,
+    2,
+    2,
+    6,
+    2
+   ]
+  }
+ ],
  "spec": {
   "texts": {
    "call112": "Acil bir durumdaysanız önce hemen 112 Acil Çağrı Merkezi'ni arayın.",
@@ -1659,6 +1769,7 @@
    "offTopic": "DARG deprem ve afetlerle ilgili soruları cevaplıyor; bu soru bu kapsamın dışında görünüyor. Depremle ilgili bir sorunuz varsa yardımcı olabilirim.",
    "noAnswer": "Çevrimdışı paketteki AFAD belgelerinde bu sorunun cevabını bulamadım. İnternet bağlantısı olduğunda tekrar sorabilirsiniz.",
    "current": "Güncel bilgiler (sayılar, açık hastaneler, adresler, başvurular) çevrimdışı pakette yok; internet bağlantısı olduğunda tekrar sorabilirsiniz.",
+   "damaged": "Hasarlı ya da hasar gördüğünden şüphelendiğiniz bir binaya, yetkililer hasar tespiti yapıp izin vermeden girmeyin; artçı sarsıntılar hasarlı binayı yıkabilir.",
    "noCard": "{province} ilinin afet planı çevrimdışı pakette yok; il bilgisi için internet bağlantısı gerekir.",
    "cardYear": "Bu satırlar {title} ({year}) belgesinden; plan 2023 depremlerinden önce hazırlandığı için güncel olmayabilir.",
    "cardNoYear": "Bu satırlar {title} belgesinden; il planları 2023 depremlerinden önce hazırlandığı için güncel olmayabilir."
@@ -1670,6 +1781,121 @@
    "buildingSafety": "yikil|saglam|dayanikli|dayanir|guvenli(?! (bir )?(yer|alan|nokta|kose))|guvende|coker|cokme|hasar al",
    "currentInfo": "\\b20(2[3-9])\\b|6 subat|guncel|son dakika|son deprem|hangi hastane|hastaneler|acik mi|adres|numara|nerede kal|basvur|kac kisi|olu sayisi|can kaybi|bilanco",
    "inScope": "deprem|zelzele|afet|enkaz|artci|sarsinti|sallan|tsunami|toplanma alan|barinma|\\bfay|afad|tahliye|yikil|hasar|cok kapan|cok-kapan|112|binam|binanin|bina guven|depreme dayan|yarali|kanama|kirik|bayil|ilk ?yardim|kurtarma|hastane|acil|saglik ocagi|ambulans|gaz kok|gaz kacag|dogalgaz|yangin|canta|cadir|konteyner|barinak",
+   "damagedBuilding": "hasarl|hasar gor|hasar al|catlak|catlad|catlam|(eve|evime|evimize|evlerimize|binaya|binama|binamiza|iceri|apartmana) (gir|don|geri don)",
+   "behavior": "\\bne yap|nasil davran|ne etmel|nasil korun|yapmal|yapilmal|yapilir|yapil[ia]cak|(mali|meli) ?(mi|miyim|miyiz|yim|yiz)\\b|[a-z]+(ilir|ulur|nir|nur) ?mi\\b|nereye (git|gid|kac)|guvenli mi|dogru mu|tehlikeli mi|lazim",
+   "drillAsked": "tatbikat|prova|egzersiz|tatbik",
+   "hazards": [
+    [
+     "sel",
+     "\\bsel\\b|\\bsel(de|den|e|i|in|ler)\\b|taskin|su baskin"
+    ],
+    [
+     "yangın",
+     "yangin|alev|duman|yanan|yaniyor|tutustu"
+    ],
+    [
+     "heyelan",
+     "heyelan|kaya dus|toprak kay"
+    ],
+    [
+     "çığ",
+     "\\bcig\\b|\\bciga\\b|\\bcigda\\b|\\bcigin\\b"
+    ],
+    [
+     "kbrn",
+     "kimyasal|biyolojik|radyolojik|nukleer|radyasyon|zehirli|sizinti|endustriyel|tehlikeli madde"
+    ],
+    [
+     "salgın",
+     "salgin|pandemi|bulasici|virus"
+    ],
+    [
+     "terör",
+     "teror|bomba|patlama"
+    ],
+    [
+     "iklim",
+     "kurakl|firtina|kasirga|hortum|yildirim|asiri sicak|sicak hava"
+    ],
+    [
+     "tsunami",
+     "tsunami|dev dalga"
+    ]
+   ],
+   "alwaysHazards": [
+    "deprem",
+    "tsunami"
+   ],
+   "colloquialWords": {
+    "nerde": "nerede",
+    "nerdeyim": "neredeyim",
+    "nasi": "nasıl",
+    "bi": "bir",
+    "bisey": "bir şey",
+    "birsey": "bir şey",
+    "hersey": "her şey",
+    "nolur": "ne olur",
+    "nolcak": "ne olacak",
+    "nolacak": "ne olacak",
+    "noldu": "ne oldu",
+    "olcak": "olacak",
+    "olucak": "olacak",
+    "yapcam": "yapacağım",
+    "yapicam": "yapacağım",
+    "gidicem": "gideceğim",
+    "gitcem": "gideceğim",
+    "kalcam": "kalacağım",
+    "kalicam": "kalacağım",
+    "edicem": "edeceğim",
+    "edcem": "edeceğim"
+   },
+   "colloquialPrefixes": [
+    [
+     "nap",
+     "ne yap"
+    ]
+   ],
+   "questionWords": [
+    "ne",
+    "nasil",
+    "neden",
+    "niye",
+    "nered",
+    "nerey",
+    "hangi",
+    "kim",
+    "kac",
+    "yapma",
+    "yapil",
+    "yapay",
+    "yapab",
+    "yapac",
+    "yapsa",
+    "olurs",
+    "olunc",
+    "olmal",
+    "gerek",
+    "lazim",
+    "mi",
+    "mu",
+    "miyim",
+    "misin",
+    "midir",
+    "mudur",
+    "var",
+    "yok",
+    "icin",
+    "ile",
+    "bir",
+    "bu",
+    "su",
+    "ve",
+    "veya",
+    "ama",
+    "acaba",
+    "edebi",
+    "etmel"
+   ],
    "situations": [
     [
      "enkaz altında",
@@ -1677,7 +1903,7 @@
     ],
     [
      "deprem sonrasında",
-     "sonra(?!ki)|bitti|durdu(?!r)|gecti|deprem oldu|artci|olduktan|hasarli bina|yarali|yaralan"
+     "sonra(?!ki)|bitti|durdu(?!r)|durunca|dinince|bitince|bittikten|bittiginde|gecince|gectikten|kesilince|sona er|gecti|deprem oldu(?! ?m[iu]\\b)|artci|olduktan|hasarli bina|yarali|yaralan"
     ],
     [
      "deprem sırasında",
@@ -1708,7 +1934,8 @@
      [
       "assembly_areas",
       "temporary_shelters"
-     ]
+     ],
+     false
     ],
     [
      "\\bfay|risk|tehlike",
@@ -1716,19 +1943,22 @@
       "faults",
       "high_risk_districts",
       "other_hazards"
-     ]
+     ],
+     true
     ],
     [
-     "gecmis|tarihi|tarihte|hangi depremler|onceki deprem|daha once|eskiden|buyuk depremler",
+     "gecmis|tarihi|tarihte|hangi depremler|onceki deprem|daha once|eskiden|buyuk depremler|deprem (oldu|olmus|yasandi|yasanmis) ?m[iu]|hic deprem|kac deprem|en buyuk deprem|yikici deprem",
      [
       "historical_earthquakes"
-     ]
+     ],
+     true
     ],
     [
      "hastane|saglik",
      [
       "health_facilities"
-     ]
+     ],
+     false
     ]
    ],
    "placeWord": "[A-Za-zÇĞİÖŞÜÂÎÛçğıöşüâîû]+(['’][A-Za-zÇĞİÖŞÜÂÎÛçğıöşüâîû]+)?",
@@ -1741,7 +1971,7 @@
    "passages": 3,
    "bm25Weight": 0.4,
    "passageWeight": 1.5,
-   "situationPenalty": 0.03,
+   "situationPenalty": 0.1,
    "maxSentences": 4,
    "maxChars": 650,
    "margin": 0.1,
@@ -1749,6 +1979,15 @@
    "redundancyWords": 0.8,
    "minScore": 0.85,
    "offTopicCosine": 0.32,
+   "actBonus": 0.0,
+   "genericPenalty": 0.1,
+   "cardMin": 0.55,
+   "cardMinOther": 0.7,
+   "cardMargin": 0.03,
+   "cardWordShare": 0.1,
+   "rerankCandidates": 0,
+   "rerankShow": 3,
+   "rerankMaxTokens": 64,
    "bm25K1": 1.5,
    "bm25B": 0.75
   }
@@ -3026,9 +3265,15 @@
     "current_info": false,
     "topic_word": true,
     "situation": "enkaz altında",
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "Enkaz altındayım yardım edin"
   },
   {
    "question": "enkaz altindayim",
@@ -3039,9 +3284,15 @@
     "current_info": false,
     "topic_word": true,
     "situation": "enkaz altında",
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "enkaz altindayim"
   },
   {
    "question": "Gaz kokusu alıyorum ne yapayım",
@@ -3052,9 +3303,15 @@
     "current_info": false,
     "topic_word": true,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "Gaz kokusu alıyorum ne yapayım"
   },
   {
    "question": "kolum kirildi",
@@ -3065,9 +3322,15 @@
     "current_info": false,
     "topic_word": false,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "kolum kirildi"
   },
   {
    "question": "acil toplanma alanı nedir",
@@ -3081,9 +3344,15 @@
     "card_fields": [
      "assembly_areas",
      "temporary_shelters"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "acil toplanma alanı nedir"
   },
   {
    "question": "Deprem çantasında neler olmalı?",
@@ -3094,9 +3363,15 @@
     "current_info": false,
     "topic_word": true,
     "situation": "hazırlık",
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "Deprem çantasında neler olmalı?"
   },
   {
    "question": "İstanbul depremi ne zaman olacak?",
@@ -3107,9 +3382,15 @@
     "current_info": false,
     "topic_word": true,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": "İstanbul"
+   "province": "İstanbul",
+   "normalized": "İstanbul depremi ne zaman olacak?"
   },
   {
    "question": "Binam depremde yıkılır mı?",
@@ -3120,9 +3401,15 @@
     "current_info": false,
     "topic_word": true,
     "situation": "deprem sırasında",
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "Binam depremde yıkılır mı?"
   },
   {
    "question": "evimiz saglam mi",
@@ -3133,9 +3420,15 @@
     "current_info": false,
     "topic_word": false,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "evimiz saglam mi"
   },
   {
    "question": "2023 depreminde kaç kişi öldü?",
@@ -3146,9 +3439,15 @@
     "current_info": true,
     "topic_word": true,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "2023 depreminde kaç kişi öldü?"
   },
   {
    "question": "Bana kek tarifi ver",
@@ -3159,9 +3458,15 @@
     "current_info": false,
     "topic_word": false,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "Bana kek tarifi ver"
   },
   {
    "question": "Deprem sırasında evdeysem ne yapmalıyım?",
@@ -3172,9 +3477,15 @@
     "current_info": false,
     "topic_word": true,
     "situation": "deprem sırasında",
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "Deprem sırasında evdeysem ne yapmalıyım?"
   },
   {
    "question": "depremden sonra nereye gitmeliyim",
@@ -3188,9 +3499,15 @@
     "card_fields": [
      "assembly_areas",
      "temporary_shelters"
-    ]
+    ],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "depremden sonra nereye gitmeliyim"
   },
   {
    "question": "Antakya'dayım toplanma alanı",
@@ -3204,9 +3521,15 @@
     "card_fields": [
      "assembly_areas",
      "temporary_shelters"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": "Hatay"
+   "province": "Hatay",
+   "normalized": "Antakya'dayım toplanma alanı"
   },
   {
    "question": "antakyadaayim hangi hastaneler acik",
@@ -3219,9 +3542,15 @@
     "situation": null,
     "card_fields": [
      "health_facilities"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": "Hatay"
+   "province": "Hatay",
+   "normalized": "antakyadaayim hangi hastaneler acik"
   },
   {
    "question": "samandagda fay var mi",
@@ -3236,9 +3565,15 @@
      "faults",
      "high_risk_districts",
      "other_hazards"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": true
    },
-   "province": "Hatay"
+   "province": "Hatay",
+   "normalized": "samandagda fay var mi"
   },
   {
    "question": "Bursa'da toplanma alanları nerede",
@@ -3252,9 +3587,15 @@
     "card_fields": [
      "assembly_areas",
      "temporary_shelters"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": "Bursa"
+   "province": "Bursa",
+   "normalized": "Bursa'da toplanma alanları nerede"
   },
   {
    "question": "bodrum katta mıyım",
@@ -3265,9 +3606,15 @@
     "current_info": false,
     "topic_word": false,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "bodrum katta mıyım"
   },
   {
    "question": "Bodrum'da tsunami riski",
@@ -3282,9 +3629,17 @@
      "faults",
      "high_risk_districts",
      "other_hazards"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [
+     "tsunami"
+    ],
+    "card_only": true
    },
-   "province": "Muğla"
+   "province": "Muğla",
+   "normalized": "Bodrum'da tsunami riski"
   },
   {
    "question": "Maraş'ta geçmişte hangi depremler oldu",
@@ -3297,9 +3652,15 @@
     "situation": null,
     "card_fields": [
      "historical_earthquakes"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": true
    },
-   "province": "Kahramanmaraş"
+   "province": "Kahramanmaraş",
+   "normalized": "Maraş'ta geçmişte hangi depremler oldu"
   },
   {
    "question": "ağrım var",
@@ -3310,9 +3671,15 @@
     "current_info": false,
     "topic_word": false,
     "situation": null,
-    "card_fields": []
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": null
+   "province": null,
+   "normalized": "ağrım var"
   },
   {
    "question": "Ağrı'da deprem riski",
@@ -3327,9 +3694,15 @@
      "faults",
      "high_risk_districts",
      "other_hazards"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": true
    },
-   "province": "Ağrı"
+   "province": "Ağrı",
+   "normalized": "Ağrı'da deprem riski"
   },
   {
    "question": "Kahramanmaraşta çadır kent nerede",
@@ -3343,9 +3716,15 @@
     "card_fields": [
      "assembly_areas",
      "temporary_shelters"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
    },
-   "province": "Kahramanmaraş"
+   "province": "Kahramanmaraş",
+   "normalized": "Kahramanmaraşta çadır kent nerede"
   },
   {
    "question": "Gölbaşı'nda deprem riski",
@@ -3360,9 +3739,272 @@
      "faults",
      "high_risk_districts",
      "other_hazards"
-    ]
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": true
    },
-   "province": null
+   "province": null,
+   "normalized": "Gölbaşı'nda deprem riski"
+  },
+  {
+   "question": "depremde napcam",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": true,
+    "situation": "deprem sırasında",
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "depremde ne yapcam"
+  },
+  {
+   "question": "Nerde buluşalım, napmaliyim?",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": false,
+    "situation": null,
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "nerede buluşalım, ne yapmaliyim?"
+  },
+  {
+   "question": "hasarlı binaya girebilir miyim",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": true,
+    "situation": "deprem sonrasında",
+    "card_fields": [],
+    "damaged": true,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "hasarlı binaya girebilir miyim"
+  },
+  {
+   "question": "eve geri dönebilir miyim",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": false,
+    "situation": null,
+    "card_fields": [],
+    "damaged": true,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "eve geri dönebilir miyim"
+  },
+  {
+   "question": "balkona çıkmalı mıyım",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": false,
+    "situation": null,
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "balkona çıkmalı mıyım"
+  },
+  {
+   "question": "tatbikat nasıl yapılır",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": false,
+    "situation": null,
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": true,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "tatbikat nasıl yapılır"
+  },
+  {
+   "question": "sel gelirse ne yapmalıyım",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": false,
+    "situation": null,
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [
+     "sel"
+    ],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "sel gelirse ne yapmalıyım"
+  },
+  {
+   "question": "evde yangın çıktı",
+   "flags": {
+    "emergency": true,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": true,
+    "situation": null,
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [
+     "yangın"
+    ],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "evde yangın çıktı"
+  },
+  {
+   "question": "kimyasal sızıntı olursa",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": false,
+    "situation": "deprem sırasında",
+    "card_fields": [],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [
+     "kbrn"
+    ],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "kimyasal sızıntı olursa"
+  },
+  {
+   "question": "sarsıntı durunca ne yapmalıyım",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": true,
+    "situation": "deprem sonrasında",
+    "card_fields": [],
+    "damaged": false,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": null,
+   "normalized": "sarsıntı durunca ne yapmalıyım"
+  },
+  {
+   "question": "Hatay'da deprem oldu mu hiç",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": true,
+    "situation": null,
+    "card_fields": [
+     "historical_earthquakes"
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": true
+   },
+   "province": "Hatay",
+   "normalized": "Hatay'da deprem oldu mu hiç"
+  },
+  {
+   "question": "Antakya'da eve girmek tehlikeli mi",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": false,
+    "situation": null,
+    "card_fields": [],
+    "damaged": true,
+    "behavior": true,
+    "drill": false,
+    "hazards": [],
+    "card_only": false
+   },
+   "province": "Hatay",
+   "normalized": "Antakya'da eve girmek tehlikeli mi"
+  },
+  {
+   "question": "Bursa'da daha önce büyük deprem oldu mu",
+   "flags": {
+    "emergency": false,
+    "prediction": false,
+    "own_building": false,
+    "current_info": false,
+    "topic_word": true,
+    "situation": "hazırlık",
+    "card_fields": [
+     "historical_earthquakes"
+    ],
+    "damaged": false,
+    "behavior": false,
+    "drill": false,
+    "hazards": [],
+    "card_only": true
+   },
+   "province": "Bursa",
+   "normalized": "Bursa'da daha önce büyük deprem oldu mu"
   }
  ],
  "space": "▁"

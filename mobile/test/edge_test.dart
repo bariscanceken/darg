@@ -2,7 +2,7 @@
 ///
 /// The fixture file (`python -m src.edge.fixtures`) holds what Python computes for text helpers, a small tokenizer
 /// cut from E5's vocabulary (equal to Hugging Face's), a tiny model in the phone's file format and the answer rules.
-/// When the offline pack has been built on this machine (data/edge/release_v1 and
+/// When the offline pack has been built on this machine (data/edge/release_v2 and
 /// `python -m src.edge.evaluate_edge parity`), the whole pipeline is also compared on the development questions.
 library;
 
@@ -59,6 +59,27 @@ void main() {
     }
   });
 
+  test('reranker (score head, file version 2) equals the numpy reference', () {
+    final data = fixture['reranker'] as Map<String, dynamic>;
+    final reranker = E5Encoder.fromBytes(base64Decode(data['model'] as String));
+    final sequences = (data['sequences'] as List).cast<List>();
+    final scores = (data['scores'] as List).cast<num>();
+    for (var i = 0; i < sequences.length; i++) {
+      expect(reranker.scoreIds(sequences[i].cast<int>()), closeTo(scores[i], 1e-5), reason: 'sequence $i');
+    }
+  });
+
+  test('sentence pairs are tokenised like Python', () {
+    final tokenizer = UnigramTokenizer.fromJson(fixture['tokenizer'] as Map<String, dynamic>);
+    for (final item in _items(fixture['pairs'])) {
+      expect(
+        tokenizer.encodePair(item['first'] as String, item['second'] as String, maxTokens: item['maxTokens'] as int),
+        (item['ids'] as List).cast<int>(),
+        reason: '${item['first']} | ${item['second']}',
+      );
+    }
+  });
+
   test('rules and places equal Python', () {
     final spec = fixture['spec'] as Map<String, dynamic>;
     final rules = OfflineRules.fromJson(spec['rules'] as Map<String, dynamic>);
@@ -67,6 +88,7 @@ void main() {
       final question = item['question'] as String;
       expect(rules.flags(question), item['flags'], reason: question);
       expect(places.detect(question), item['province'], reason: question);
+      expect(rules.normalize(question), item['normalized'], reason: question);
     }
   });
 
@@ -95,6 +117,8 @@ void main() {
           'documentId': 'doc1',
           'firstPage': 3,
           'passage': 0,
+          'section': 'Deprem anında masanın altına girin.',
+          'sectionTitle': 'Deprem Anında',
         },
         {
           'number': 2,
@@ -110,7 +134,9 @@ void main() {
     });
     expect(message.offline, isTrue);
     expect(message.sources.map((s) => s.kind), [SourceKind.afad, SourceKind.card]);
+    expect(message.sources.map((s) => s.sectionTitle), ['Deprem Anında', null]);
     expect(ChatMessage.fromJson(message.toJson()).notes, message.notes); // survives saving the conversation
+    expect(ChatMessage.fromJson(message.toJson()).sources.first.section, message.sources.first.section);
     await tester.pumpWidget(
       MaterialApp(
         theme: buildTheme(Brightness.light),
@@ -126,7 +152,30 @@ void main() {
     expect(find.textContaining('genel bilgi'), findsNothing);
   });
 
-  final release = Directory('../data/edge/release_v1');
+  test("an AFAD source gets its section's text from the pack, cleaned for reading", () {
+    final passages = [
+      {
+        'header': 'Afetlerde İlk 72 Saat › Deprem Anında › Bina İçinde',
+        'text':
+            'Afetlerde İlk 72 Saat › Deprem Anında › Bina İçinde\nSağlam bir masanın altına gi- rin.\x18 '
+            'Kuzey- Kuzeydoğu yönünde.',
+      },
+    ];
+    final result = withSections(passages, {
+      'sources': [
+        {'number': 1, 'kind': 'afad', 'passage': 0},
+        {'number': 2, 'kind': 'card'},
+        {'number': 3, 'kind': 'afad', 'passage': 9}, // not in the pack: left alone
+      ],
+    });
+    final sources = (result['sources'] as List).cast<Map<String, Object?>>();
+    expect(sources[0]['section'], 'Sağlam bir masanın altına girin.  Kuzey- Kuzeydoğu yönünde.');
+    expect(sources[0]['sectionTitle'], 'Deprem Anında › Bina İçinde');
+    expect(sources[1].containsKey('section'), isFalse);
+    expect(sources[2].containsKey('section'), isFalse);
+  });
+
+  final release = Directory('../data/edge/release_v2');
   final parity = File('../data/edge/eval/parity_answers.json');
   final built = File('${release.path}/manifest.json').existsSync() && parity.existsSync();
   test(

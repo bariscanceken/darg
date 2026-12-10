@@ -61,6 +61,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DocumentViewerScreen), findsOneWidget);
   });
+
+  testWidgets("an offline answer's source shows its section without internet", (tester) async {
+    final source = SourceRef(
+      number: 2,
+      kind: SourceKind.afad,
+      source: 'ilk72saat.pdf',
+      page: 'Sayfa 3',
+      title: 'Afetlerde İlk 72 Saat',
+      documentId: 'doc1',
+      firstPage: 3,
+      section: 'Sağlam bir masanın altına girin.',
+      sectionTitle: 'Deprem Anında',
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) =>
+                TextButton(onPressed: () => showSourceSheet(context, source), child: const Text('kaynak')),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('kaynak'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Belgeyi aç'), findsOneWidget); // still offered, second
+    await tester.tap(find.text('Bölümü oku'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SectionScreen), findsOneWidget);
+    expect(find.text('Deprem Anında'), findsOneWidget);
+    expect(find.text('Sağlam bir masanın altına girin.'), findsOneWidget);
+  });
 }
 
 /// Answers like a real server: later than the sheet's closing animation.

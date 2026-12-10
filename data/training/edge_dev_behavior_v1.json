@@ -1,0 +1,297 @@
+[
+ {
+  "query": "depremde merdivenden koşarak inmek doğru mu",
+  "gold": [
+   "Eğer bina içerisindeyseniz depremi hissettiğinizde ayakta durmayın ve şunları kesinlikle yapmayın: Oradan oraya koşmayın. Balkona çıkmayın. Merdiven ve asansörleri kullanmayın. Pencere ve balkondan atlamayın.",
+   "Merdiven ve asansörleri kullanmayın.",
+   "Eğer bina içerisindeysek depremi hissettiğimizde ayakta durmamalı, kesinlikle; oradan oraya koşmamalı balkona çıkmamalı merdivenden inmemeli asansöre binmemeli pencere ve balkondan atlamamalıyız.",
+   "Paniğe kapılıp merdiven ve balkonlara koşturmak, küçük depremlerde dahi gereksiz yere ölümlere neden olmaktadır."
+  ]
+ },
+ {
+  "query": "ocakta yemek varken sarsıntı başladı",
+  "gold": [
+   "Eğer deprem anında mutfaktaysanız ve yanan bir ocak varsa şunları yapmalısınız: Sarsıntı hissedilir hissedilmez, yanan ocağı kapatın. Daha sonra Çök-Kapan-Tutun hareketini yapın.",
+   "Sarsıntı hissedilir hissedilmez ocaklardaki ateşleri kapatmalıyız."
+  ]
+ },
+ {
+  "query": "parktayken deprem olursa nereye gitmeliyim",
+  "gold": [
+   "Dışarıdaysanız Bina, duvar, ağaç, direk, tabela ve elektrik telleri gibi devrilebilecek veya düşebilecek cisimlerden uzak durun.",
+   "Açık alanda: Açık alanlarda öncelikle binaların, kulelerin, su depolarının ve trafoların uzağında durmalısınız."
+  ]
+ },
+ {
+  "query": "otomobil kullanırken yer sallanmaya başladı ne yapayım",
+  "gold": [
+   "Hareket eden bir araçta sürücüyseniz Depremi hissedince enerji hatları, köprü ve viyadüklerden uzak bir yerde aracınızı dikkatlice yolun sağına çekip motoru kapatın.",
+   "Deprem tamamen durana kadar aracınızı terk etmeyin."
+  ]
+ },
+ {
+  "query": "çök kapan tutun yaparken başımı nasıl korurum",
+  "gold": [
+   "Özellikle sırtınız pencerelere dönük bir şekilde KAPANıp başınızı ve ensenizi düşen cisimlerden koruyun.",
+   "Nesneyi tutan kollarınızın üzerine yüzünüzü koyarak uçuşan cisimlerden gözlerinizi ve yüzünüzü koruyun."
+  ]
+ },
+ {
+  "query": "deprem anında ayakta durmak tehlikeli mi",
+  "gold": [
+   "Eğer bina içerisindeyseniz depremi hissettiğinizde ayakta durmayın ve şunları kesinlikle yapmayın: Oradan oraya koşmayın. Balkona çıkmayın. Merdiven ve asansörleri kullanmayın. Pencere ve balkondan atlamayın.",
+   "Eğer bina içerisindeysek depremi hissettiğimizde ayakta durmamalı, kesinlikle; oradan oraya koşmamalı balkona çıkmamalı merdivenden inmemeli asansöre binmemeli pencere ve balkondan atlamamalıyız."
+  ]
+ },
+ {
+  "query": "deprem olurken panik atak geçiriyorum",
+  "gold": [
+   "Depremden korkuyorsanız, korkularınızı etrafınızdakilerle paylaşın.",
+   "Depremler korkutucu olabilir ama unutmayın, sarsıntı kısa sürede sona erecektir.",
+   "Ayrıca panik durumunu engellemek için, paniğe kapılmamış gibi davranmaya çalışın.",
+   "Paniğe kapılmak sadece depremin yaratacağı zararı artıracaktır."
+  ]
+ },
+ {
+  "query": "işitme cihazı kullanan biri depremde neye dikkat etmeli",
+  "gold": [
+   "İşitme engelli bir kişi deprem anında kendini korumak üzere hedef küçülterek Çök-Kapan-Tutun hareketini yapmalıdır.",
+   "Diğer kişilerden farklı olarak işitme engelli kişilerin en çok dikkat etmesi gereken konu, bir yandan hedef küçültüp vücutlarını korurken, diğer yandan gözleriyle dışarıdan gelebilecek tehlikelere karşı sürekli alarmda olmaktır.",
+   "İşitme engelli kişinin, afet anında varlığını başkalarına duyurabilmek için kullanmak üzere düdük veya benzer bir aleti üzerinde veya yakın bir yerde bulundurması yararlı olacaktır."
+  ]
+ },
+ {
+  "query": "göçük altında kalınca nefes almak için ne yapmalı",
+  "gold": [
+   "Ağzınızı elinizle veya varsa bir mendille kapatın.",
+   "Rastgele hareket etmeyin ve toz çıkartmayın."
+  ]
+ },
+ {
+  "query": "enkaz altında kibrit yakılır mı",
+  "gold": [
+   "Enkaz altındaysanız Kibrit, çakmak yakmayın."
+  ]
+ },
+ {
+  "query": "sarsıntı bitti şimdi ne yapmalıyım",
+  "gold": [
+   "Sarsıntı durunca, kendinizi ve çevrenizdekileri kontrol edin; paniğe kapılmadan ancak hızlı biçimde, önceki sayfalarda yer alan Aile Afet Planı'nda belirlediğiniz buluşma yerine gidin.",
+   "Sakin olun, paniğe kapılmayın.",
+   "Kendinizin ve çevrenizdeki insanların yaralanıp yaralanmadığını kontrol edin."
+  ]
+ },
+ {
+  "query": "deprem sonrası ayakkabı giymek neden önemli",
+  "gold": [
+   "Sağlam bir ayakkabı ve hava şartlarına uygun bir şekilde giyinin.",
+   "Kırık cam, döküntü, çivi gibi tehlikelerden korunmak için bot veya sağlam ayakkabı ve eldiven giyin."
+  ]
+ },
+ {
+  "query": "deprem sonrası elektrik düğmelerine dokunmalı mıyım",
+  "gold": [
+   "Güvenliğiniz için gaz kaçağı ve yanıcı madde sızıntısı olmadığından emin olana dek kibrit ateşlemeyin, ışıkları kapalıysa açmayın, açıksa söndürmeyin.",
+   "Elektrik sigortalarını, anahtar, şalter ve elektrikli aletleri açıp kapatmayın.",
+   "Bu sebeple, evinizde veya binanızda gaz kokusu hissederseniz aşağıdaki kurallara dikkat edin ve etrafınızdakileri de bu kurallara uymaları için uyarın: Elektrik düğmelerini kapalıysa açmayın, açıksa kapatmayın."
+  ]
+ },
+ {
+  "query": "doğalgaz vanasını kapattıktan sonra kendim açabilir miyim",
+  "gold": [
+   "Eğer doğalgazı bina dışındaki kutudan kapatırsanız, kesinlikle tekrar açmaya çalışmayın.",
+   "Açtırmak için mutlaka 187’yi arayıp uzman talep edin."
+  ]
+ },
+ {
+  "query": "evde yangın başladı söndürebilir miyim",
+  "gold": [
+   "Söndürün ya da terk edin: Eğer yangın küçükse söndürün; kontrolden çıkmışsa orayı hemen boşaltın.",
+   "Yangın söndürme cihazını kullanmayı biliyorsanız yangını söndürmeye çalışın.",
+   "Başarılı olamazsanız ve yangın söndüremeyeceğiniz kadar büyükse etraftaki insanları uyarın, binayı tahliye edin ve itfaiyeye haber verin."
+  ]
+ },
+ {
+  "query": "yanık olan yere ne yapılmalı",
+  "gold": [
+   "Yanıklara hiçbir şey sürmeyip, yanığı soğutmak için 10-15 dakika su altında tutmalıyız."
+  ]
+ },
+ {
+  "query": "yaralı birini taşımalı mıyım",
+  "gold": [
+   "Patlama ya da yangın tehlikesi varsa, hasta ya da yaralıyı dikkatlice olay yerinden uzaklaştırmak gerekir.",
+   "Ancak bu mümkün değilse hasta/yaralıyı asla yerinden kımıldatmayın."
+  ]
+ },
+ {
+  "query": "112'yi arayınca hangi bilgileri vermeliyim",
+  "gold": [
+   "112’yi aradığımızda kısa ve düzgün konuşarak, aşağıdaki bilgileri vermeliyiz: Olayın ya da kazanın olduğu yerin açık adresi (en yakın ekibin size ulaşması için) Kim olduğumuz ve telefon numaramız (olayı doğrulamaları için) Olay yerinde ne olduğu (ekiplerin hazırlıkları için) Yaralı sayısı (olay yerine gelecek olan ambulans sayısı için)",
+   "Olayın ya da kazanın olduğu yerin açık adresi (en yakın ekibin size ulaşması için) Kim olduğumuz ve telefon numaramız (olayı doğrulamaları için) Olay yerinde ne olduğu (ekiplerin hazırlıkları için) Yaralı sayısı (olay yerine gelecek olan ambulans sayısı için) Acil yardım telefonlarını HİÇBİR ZAMAN gereksiz aramayın ki, acil yardıma gerçekten ihtiyacı olanlar aradıklarında bu telefona ulaşabilsinler."
+  ]
+ },
+ {
+  "query": "binadan ayrılırken yanıma neler almalıyım",
+  "gold": [
+   "İlaç, kimlik gibi kişisel eşyalarınızı yanınıza alın.",
+   "Koruyucu giysiler ve sağlam ayakkabılar giyin."
+  ]
+ },
+ {
+  "query": "hasarlı evime ne zaman girebilirim",
+  "gold": [
+   "“Tehlike geçti” değerlendirmesi gelene kadar binaya tekrar hiçbir nedenle girmeyin."
+  ]
+ },
+ {
+  "query": "yıkılan bir binada canlı olup olmadığını nasıl anlarım",
+  "gold": [
+   "Görünürde yaralı yoksa, enkazın belli yerlerinden içeriye doğru seslenerek, içeride kimse olup olmadığını anlamaya çalışın."
+  ]
+ },
+ {
+  "query": "deprem sonrası telefon hatları neden meşgul edilmemeli",
+  "gold": [
+   "Telefonları meşgul etmeyin, sadece acil durumlarda kullanın; sms atmayı tercih edin.",
+   "Bu gibi durumlarda telefon kesinlikle kullanılmamalı, yardım gerekiyorsa en yakın ilgili acil müdahale kuruluşuna gidilip doğrudan yardım istenmelidir."
+  ]
+ },
+ {
+  "query": "afetten sonra suçluluk duygusu normal mi",
+  "gold": [
+   "Ayrıca hayatta kalmış olmak ve yeterince başkalarına yardımcı olamamış olma duygusu suçluluğa yol açabilir.",
+   "Afet yaşamış kişilerde tüm bu belirtilerin görülmesi normal ve doğaldır."
+  ]
+ },
+ {
+  "query": "çocuğum depremden sonra çok ağlıyor nasıl sakinleştiririm",
+  "gold": [
+   "Sakin davranarak, çocuklara neler olduğunu anlatın ve yardım geleceğini söyleyin.",
+   "Bir olayda sizin nasıl davrandığınız onların nasıl davranması gerektiğini gösterecektir.",
+   "Eğer paniğe kapılırsanız onların korkuları daha da artacaktır."
+  ]
+ },
+ {
+  "query": "deniz kenarında oturuyorum tsunami olursa ne yapayım",
+  "gold": [
+   "Tsunamiden korunmak için şunları yapın: Tehlikeyi hissettiğinizde hemen ve hızla yüksek yerlere doğru gidip deniz kıyısından uzaklaşın.",
+   "Depremden sonra olası bir tsunami uyarısı için radyo dinleyin ve uyarı yapıldığında deniz kıyısından yüksek yerlere doğru uzaklaşın."
+  ]
+ },
+ {
+  "query": "deniz birden geri çekilirse ne anlama gelir",
+  "gold": [
+   "Çoğunlukla tsunaminin yaklaştığının ilk işareti büyük bir su duvarı değil, denizin ani olarak geri çekilmesidir.",
+   "Bu nedenle, denizde ve deniz kıyısındayken bir deprem hissedildiğinde ve/veya deniz çekilmesi gözlendiğinde tsunami tehlikesini hatırlamalıyız."
+  ]
+ },
+ {
+  "query": "çamaşır suyuyla su nasıl temizlenir",
+  "gold": [
+   "Klorlama için en kolay işlem, çamaşır suyu kullanmaktır.",
+   "Su temiz ise bir litre suya iki damla, su bulanıksa veya yağmur suyu ise dört damla çamaşır suyu katılması genellikle kullanma suyu için yeterlidir.",
+   "Çamaşır suyu katıldıktan sonra su iyice çalkalanmalı ve 30 dakika beklenmelidir."
+  ]
+ },
+ {
+  "query": "su kaynatmak yeterli mi",
+  "gold": [
+   "Temiz su elde etmek için su iyice kaynatılmalıdır.",
+   "Kaynadıktan sonra da, on dakikadan daha fazla süre ateşte tutulmalıdır.",
+   "Soğuduktan sonra içilebilir, ancak tadı pek de iyi olmayacaktır."
+  ]
+ },
+ {
+  "query": "acil durum gıdası olarak hangi yiyecekler uygun",
+  "gold": [
+   "Gıda: Saklanan gıda ürünlerinin büyük bir bölümü, bozulmayan, açıldıktan sonra ısıtmaya veya buzdolabına koymaya gerek olmayan cinsten olmalıdır.",
+   "Bol sıvı içeren konserve yiyecekler, tuzsuz kraker ve kuruyemişler, tam tahıllı pirinç ve buğday gevrekleri, kurutulmuş meyveler ve kutu meyve suları taze kalmalarına dikkat edilerek depolanmalıdır.",
+   "Az hacim tutan enerji verici gıdalar (bisküvi, gofret, konserve ton balığı, şekerleme, vs.) kolayca stoklanabilir."
+  ]
+ },
+ {
+  "query": "deprem çantasında hangi ilaçlar olmalı",
+  "gold": [
+   "Kullanılan ilaçlar (varsa): Engelli kişinin kullandığı özel ilaçlar varsa bunların en az birer yedeği çantaya konmalıdır.",
+   "Bununla beraber ilaçların son kullanma tarihleri geçmeden değiştirilmesine dikkat edilmelidir."
+  ]
+ },
+ {
+  "query": "aile bireyleri farklı yerlerdeyken deprem olursa nasıl buluşuruz",
+  "gold": [
+   "Bunun için afet sonrası Buluşma Yeri belirlemeliyiz.",
+   "Örneğin bir deprem anında aile bireyleri farklı yerlerde olabilir.",
+   "Afet sonrasında ailemizin yanında değilsek onlarla nasıl haberleşeceğimizi belirlemeliyiz."
+  ]
+ },
+ {
+  "query": "dolabı duvara sabitlerken nelere dikkat etmeliyim",
+  "gold": [
+   "Dolap, kitaplık, büfe gibi devrilebilecek veya kayabilecek eşyaları duvara ve/veya döşemeye sabitlemek için Şekil 7’dekine benzer adımları izleyip uyarılara dikkat edin.",
+   "Delik delme işlemine geçilmeden önce, delinecek duvarın iyi bir şekilde taranması gerekir.",
+   "Aksi takdirde duvarların görünmeyen kısımlarındaki elektrik ve su tesisatları işlem sırasında zarar görebilir, en önemlisi size zarar verebilir."
+  ]
+ },
+ {
+  "query": "evde tehlikeli eşyaları nasıl tespit ederim",
+  "gold": [
+   "Evimizde ailemizle birlikte, kayarak ya da düşerek bize zarar verecek eşyaları Tespit Etmeliyiz.",
+   "Sonra tehlikeli eşyaların riskini nasıl azaltacağımızı Belirlemeliyiz.",
+   "En son belirlediğimiz eşyaları Sabitlemeli veya Yerlerini Değiştirmeliyiz.",
+   "Tehlike avı yapmak ve güvenli yerleri belirlemek için evinizin her odasının fotoğrafını çekin."
+  ]
+ },
+ {
+  "query": "koridor deprem için güvenli mi",
+  "gold": [
+   "Güvenli yerler şunlardır: Sağlam bir nesnenin altı veya yanı Koridor içleri Sabitleme yapılmamışsa veya güvenli hale getirilmemişse riskli yerler şunlardır: Cam ve ayna çevresi Düşebilecek herhangi bir nesnenin altı (asma tavanlar, havalandırma boruları, aydınlatma elemanları) Fırın Buzdolabı Mutfak dolapları Kapı araları Yapısal olmayan riskleri azaltmaya yönelik olarak tabloda listelenen işleri yapmak için evde bir işbölümü belirlemelisiniz."
+  ]
+ },
+ {
+  "query": "toplanma alanına gitmeden önce ne yapmalıyım",
+  "gold": [
+   "Alanı önceden görün ve alana gidiş için alternatif rotalar belirleyin,",
+   "Aile bireyleri ile bu alanı paylaşın, (alan bilgisi adres olarak paylaşılabileceği gibi alanda bulunan tabela üzerindeki karekod okutularak da paylaşılabilir."
+  ]
+ },
+ {
+  "query": "tatbikatı gece de yapmak gerekir mi",
+  "gold": [
+   "Tatbikatların farklı zaman dilimlerinde, örneğin hem gündüz hem de gece uygulanması faydalı olacaktır."
+  ]
+ },
+ {
+  "query": "artçı sarsıntılar kaç ay sürebilir",
+  "gold": [
+   "Artçı depremler ana şoktan sonra ortalama 2-3 ay, hatta 1 yıl sürebilir.",
+   "Artçı depremler ana şoktan sonra ortalama iki-üç ay, hatta bir sene kadar sürebilir."
+  ]
+ },
+ {
+  "query": "deprem sonrası binada hasar yoksa içeride kalabilir miyim",
+  "gold": [
+   "Deprem sonrası binada yapısal bir hasar yoksa içeride kalmak güvenlidir."
+  ]
+ },
+ {
+  "query": "görme engelli komşuma tahliyede nasıl yardım ederim",
+  "gold": [
+   "Bu nedenle, tahliyede bir kişinin sesli komut vermesi görme engellilerin yönlendirilmesi için çok iyi bir araç olacaktır."
+  ]
+ },
+ {
+  "query": "kimyasal madde sızıntısında evde ne yapmalıyım",
+  "gold": [
+   "Yerinde sığınak uygulaması yapmanızı gerektirecek bir tehlike halinde şunları yapın: Dışarıdaysanız hemen içeri girin, ailenizdeki herkesin içeri girmesini sağlayın.",
+   "Yerinde sığınak uygulaması yaparken aşağıdakileri hatırlayın: Evin/binanın kapı ve havalandırma gibi tüm hava girişlerini kapatın veya içeriden tıkayın.",
+   "Odanın kapı, pencere, ısıtma ve soğutma gibi hava girişlerini koli bandı ve plastik örtülerle kapatın."
+  ]
+ },
+ {
+  "query": "sel suyu evime girerse ne yapmalıyım",
+  "gold": [
+   "Eğer sel suları evinizin etrafında hâlâ mevcut ise eve girmeyin."
+  ]
+ }
+]

@@ -238,17 +238,30 @@ void showSourceSheet(BuildContext context, SourceRef source) {
                 style: TextStyle(color: c.muted, fontFeatures: tabularFigures),
               ),
             ],
-            if (source.documentId != null) ...[
+            if (source.section != null) ...[
+              // An offline answer's section is in the pack on the phone: readable without internet, unlike most
+              // documents (only the library's downloaded ones open offline).
               const SizedBox(height: 18),
               FilledButton.icon(
+                onPressed: () {
+                  Navigator.pop(sheetContext);
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => SectionScreen(source: source)));
+                },
+                icon: const Icon(Icons.article_outlined, size: 18),
+                label: const Text('Bölümü oku'),
+              ),
+            ],
+            if (source.documentId != null) ...[
+              SizedBox(height: source.section != null ? 8 : 18),
+              _OpenDocumentButton(
+                filled: source.section == null,
                 // Close the sheet with its own context, open the document with the chat's: the sheet's context is
                 // gone once the catalog lookup returns, and openById would then silently do nothing.
                 onPressed: () {
                   Navigator.pop(sheetContext);
                   DocumentViewerScreen.openById(context, source.documentId!, page: source.firstPage);
                 },
-                icon: const Icon(Icons.menu_book_outlined, size: 18),
-                label: Text(source.firstPage != null ? 'Belgeyi aç (s. ${source.firstPage})' : 'Belgeyi aç'),
+                label: source.firstPage != null ? 'Belgeyi aç (s. ${source.firstPage})' : 'Belgeyi aç',
               ),
             ],
             if (source.kind == SourceKind.web) ...[
@@ -266,6 +279,64 @@ void showSourceSheet(BuildContext context, SourceRef source) {
       ),
     ),
   );
+}
+
+class _OpenDocumentButton extends StatelessWidget {
+  const _OpenDocumentButton({required this.filled, required this.onPressed, required this.label});
+  final bool filled;
+  final VoidCallback onPressed;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    const icon = Icon(Icons.menu_book_outlined, size: 18);
+    return filled
+        ? FilledButton.icon(onPressed: onPressed, icon: icon, label: Text(label))
+        : OutlinedButton.icon(onPressed: onPressed, icon: icon, label: Text(label));
+  }
+}
+
+/// The section an offline answer quoted, as the pack on the phone holds it (no internet needed).
+class SectionScreen extends StatelessWidget {
+  const SectionScreen({super.key, required this.source});
+  final SourceRef source;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Scaffold(
+      appBar: AppBar(title: Text('Kaynak ${source.number}')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+          children: [
+            Text(source.displayName, style: displayStyle(22, color: c.text)),
+            if (source.page != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                source.page!,
+                style: TextStyle(color: c.muted, fontFeatures: tabularFigures),
+              ),
+            ],
+            if (source.sectionTitle != null) ...[
+              const SizedBox(height: 14),
+              Text(
+                source.sectionTitle!,
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: c.text),
+              ),
+            ],
+            const SizedBox(height: 12),
+            SelectableText(source.section ?? '', style: _answerStyle(c)),
+            const SizedBox(height: 20),
+            Text(
+              "Telefondaki çevrimdışı paketten. Belgenin tamamı Kütüphane'de.",
+              style: TextStyle(fontSize: 13, color: c.muted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _Legend extends StatelessWidget {

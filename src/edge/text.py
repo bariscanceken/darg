@@ -66,24 +66,79 @@ HYPHENATION_RE = re.compile(r"(?<=[a-zçğıöşüâîû])[-­]\s+(?=[a-zçğı�
 GLOSSARY_ENTRY_RE = re.compile(r"(?<=[.;:)])\s+(?=[a-zçğıöşüâîû][^\n().]{0,60}\(İng\.)")
 
 
+LIST_UNIT_MAX_CHARS = 600
+
+
+def cut_sentences(line: str) -> list[str]:
+    """One line cut at sentence ends (not after an abbreviation, an initial or a list number)."""
+    line = re.sub(r"\s+", " ", line).strip()
+    if not line:
+        return []
+    sentences = []
+    start = 0
+    for match in SENTENCE_END_RE.finditer(line):
+        before = line[start:match.start()].rstrip("\"'”’)]")
+        last_word = re.findall(r"[\wçğıöşüÇĞİÖŞÜ.]+$", before)
+        word = turkish_lower(last_word[0].rstrip(".")) if last_word else ""
+        if word in ABBREVIATIONS or len(word) == 1 or (word.isdigit() and len(word) <= 2):
+            continue
+        sentences.append(line[start:match.start()].strip())
+        start = match.end()
+    sentences.append(line[start:].strip())
+    return [s for s in sentences if s]
+
+
+def join_items(items: list[str]) -> str:
+    """List items after their intro: sentences as they are ("Balkona çıkmayın. Merdiven…"), words with "; "."""
+    if all(item[-1] in ".!?…" for item in items):
+        return " ".join(items)
+    return "; ".join(item.rstrip(".;,") for item in items)
+
+
+def list_pieces(line: str) -> list[tuple[bool, str]]:
+    """A line as (is_list_unit, text) pieces. A bulleted list whose intro ends with ":" becomes one unit with its items
+    ("…şunları kesinlikle yapmayın: Oradan oraya koşmayın. Balkona çıkmayın. …"); the guides' short items ("Balkona
+    çıkmayın.", "Pencereler") are too short to be sentences, so without this the intro was shown alone or the list
+    lost. An item's first sentence belongs to the list; what follows it is ordinary text (or the next list's intro)."""
+    parts = [re.sub(r"\s+", " ", part).strip() for part in BULLET_RE.split(line)]
+    if len(parts) == 1:
+        return [(False, line)]
+    pieces: list[tuple[bool, str]] = []
+
+    def emit(head: str, items: list[str]) -> None:
+        sentences = cut_sentences(head)
+        if items and sentences and sentences[-1].endswith(":"):
+            intro = sentences.pop()
+            unit = f"{intro} {join_items(items)}"
+            pieces.extend((False, s) for s in sentences)
+            if len(unit) <= LIST_UNIT_MAX_CHARS:
+                pieces.append((True, unit))
+                return
+            sentences = [intro]
+        pieces.extend((False, s) for s in sentences)
+        pieces.extend((False, item) for item in items)
+
+    head, items = parts[0], []
+    for part in parts[1:]:
+        if not part:
+            continue
+        sentences = cut_sentences(part)
+        items.append(sentences[0])
+        if len(sentences) > 1:  # the list ends here; the rest is the next head
+            emit(head, items)
+            head, items = " ".join(sentences[1:]), []
+    emit(head, items)
+    return pieces
+
+
 def split_sentences(body: str) -> list[str]:
-    """Sentences of a chunk body; lines (table rows, list items), bullets and glossary entries end a sentence."""
+    """Sentences of a chunk body; lines (table rows, list items), bullets and glossary entries end a sentence, and a
+    bulleted list after an intro ending with ":" is kept together with it (list_pieces)."""
     sentences: list[str] = []
     body = GLOSSARY_ENTRY_RE.sub("\n", HYPHENATION_RE.sub("", body))
-    for line in BULLET_RE.sub("\n", body).split("\n"):
-        line = re.sub(r"\s+", " ", line).strip()
-        if not line:
-            continue
-        start = 0
-        for match in SENTENCE_END_RE.finditer(line):
-            before = line[start:match.start()].rstrip("\"'”’)]")
-            last_word = re.findall(r"[\wçğıöşüÇĞİÖŞÜ.]+$", before)
-            word = turkish_lower(last_word[0].rstrip(".")) if last_word else ""
-            if word in ABBREVIATIONS or len(word) == 1 or (word.isdigit() and len(word) <= 2):
-                continue
-            sentences.append(line[start:match.start()].strip())
-            start = match.end()
-        sentences.append(line[start:].strip())
+    for line in body.split("\n"):
+        for is_unit, text in list_pieces(line):
+            sentences += [text] if is_unit else cut_sentences(text)
     return [s for s in sentences if len(s) >= MIN_SENTENCE_CHARS and len(s.split()) >= MIN_SENTENCE_WORDS]
 
 

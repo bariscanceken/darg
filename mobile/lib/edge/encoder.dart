@@ -1,4 +1,5 @@
-/// The phone's E5 encoder: reads the exported int8 model (src/edge/export_model.py) and embeds a question.
+/// The phone's E5 encoder: reads the exported int8 model (src/edge/export_model.py) and embeds a question; the same
+/// class runs the reranker (src/edge/export_reranker.py: file version 2, a score from the first token).
 ///
 /// Same file format and arithmetic as the numpy reference src/edge/encoder.py (BERT: embeddings + LayerNorm,
 /// 12 x [self-attention, LayerNorm, GELU feed-forward, LayerNorm], mean pooling, L2 normalisation). Weights are
@@ -11,7 +12,8 @@ import 'dart:typed_data';
 
 const _magic = 'DE5Q';
 const _version = 1;
-const _layerNormEps = 1e-12;
+const _scoreVersion = 2;
+const _layerNormEps = 1e-12; // version 1 (E5); version 2 files give their own
 
 class _Linear {
   _Linear(this.weights, this.bias, this.outputs, this.inputs);
@@ -20,12 +22,33 @@ class _Linear {
   final Float32List bias;
   final int outputs, inputs;
 
-  /// y[t] = x[t] W^T + b for the n rows of x.
+  /// y[t] = x[t] W^T + b for the n rows of x. Four rows share each pass over a weight row (the weights are read a
+  /// quarter as often); every output is still summed in the same order, so the result is the same.
   Float32List apply(Float32List x, int n) {
     final lanes = inputs ~/ 4;
     final xv = Float32x4List.view(x.buffer, x.offsetInBytes, n * lanes);
     final y = Float32List(n * outputs);
-    for (var t = 0; t < n; t++) {
+    var t = 0;
+    for (; t + 4 <= n; t += 4) {
+      final x0 = t * lanes, x1 = x0 + lanes, x2 = x1 + lanes, x3 = x2 + lanes;
+      for (var o = 0; o < outputs; o++) {
+        final wBase = o * lanes;
+        var a0 = Float32x4.zero(), a1 = Float32x4.zero(), a2 = Float32x4.zero(), a3 = Float32x4.zero();
+        for (var k = 0; k < lanes; k++) {
+          final w = weights[wBase + k];
+          a0 += xv[x0 + k] * w;
+          a1 += xv[x1 + k] * w;
+          a2 += xv[x2 + k] * w;
+          a3 += xv[x3 + k] * w;
+        }
+        final b = bias[o];
+        y[t * outputs + o] = a0.x + a0.y + a0.z + a0.w + b;
+        y[(t + 1) * outputs + o] = a1.x + a1.y + a1.z + a1.w + b;
+        y[(t + 2) * outputs + o] = a2.x + a2.y + a2.z + a2.w + b;
+        y[(t + 3) * outputs + o] = a3.x + a3.y + a3.z + a3.w + b;
+      }
+    }
+    for (; t < n; t++) {
       final xBase = t * lanes;
       for (var o = 0; o < outputs; o++) {
         final wBase = o * lanes;
@@ -101,6 +124,10 @@ class E5Encoder {
     this._tokenType,
     this._embeddingNorm,
     this._layers,
+    this.eps,
+    this._dense,
+    this._out,
+    this._outBias,
   );
 
   factory E5Encoder.fromBytes(Uint8List bytes) {
@@ -109,9 +136,17 @@ class E5Encoder {
     }
     final reader = _Reader(bytes)..offset = 4;
     final version = reader.u32();
-    if (version != _version) throw FormatException('model file version $version, expected $_version');
+    if (version != _version && version != _scoreVersion) {
+      throw FormatException('model file version $version, expected $_version or $_scoreVersion');
+    }
     final vocab = reader.u32(), hidden = reader.u32(), layers = reader.u32(), heads = reader.u32();
     final intermediate = reader.u32(), positions = reader.u32();
+    var eps = _layerNormEps, head = 0;
+    if (version == _scoreVersion) {
+      eps = reader.data.getFloat32(reader.offset, Endian.little);
+      reader.offset += 4;
+      head = reader.u32();
+    }
     final (words, wordScales) = reader.quantized(vocab, hidden);
     final position = reader.floats(positions * hidden);
     final tokenType = reader.floats(hidden);
@@ -125,6 +160,9 @@ class E5Encoder {
       final ln2 = (reader.floats(hidden), reader.floats(hidden));
       list.add(_Layer(q, k, v, o, ln1, up, down, ln2));
     }
+    final dense = head == 1 ? reader.linear(hidden, hidden) : null;
+    final out = head == 1 ? reader.floats(hidden) : null;
+    final outBias = head == 1 ? reader.floats(1)[0] : 0.0;
     if (reader.offset != bytes.length) throw const FormatException('model file has trailing bytes');
     return E5Encoder._(
       vocab,
@@ -138,6 +176,10 @@ class E5Encoder {
       tokenType,
       embeddingNorm,
       list,
+      eps,
+      dense,
+      out,
+      outBias,
     );
   }
 
@@ -146,8 +188,12 @@ class E5Encoder {
   final Float32List _wordScales, _position, _tokenType;
   final (Float32List, Float32List) _embeddingNorm;
   final List<_Layer> _layers;
+  final double eps; // LayerNorm epsilon
+  final _Linear? _dense; // score head (reranker): dense + tanh, then a weight vector and bias
+  final Float32List? _out;
+  final double _outBias;
 
-  static void _layerNorm(Float32List x, int n, int h, (Float32List, Float32List) norm) {
+  void _layerNorm(Float32List x, int n, int h, (Float32List, Float32List) norm) {
     final (gamma, beta) = norm;
     for (var t = 0; t < n; t++) {
       final base = t * h;
@@ -161,7 +207,7 @@ class E5Encoder {
         final d = x[base + c] - mean;
         variance += d * d;
       }
-      final inv = 1 / math.sqrt(variance / h + _layerNormEps);
+      final inv = 1 / math.sqrt(variance / h + eps);
       for (var c = 0; c < h; c++) {
         x[base + c] = (x[base + c] - mean) * inv * gamma[c] + beta[c];
       }
@@ -181,8 +227,49 @@ class E5Encoder {
     return sign * y;
   }
 
+  static double _tanh(double x) {
+    if (x > 20) return 1;
+    if (x < -20) return -1;
+    final e = math.exp(2 * x);
+    return (e - 1) / (e + 1);
+  }
+
   /// Mean-pooled, L2-normalised vector of one token sequence (no padding); ids must be < [positions] long.
   Float32List encodeIds(List<int> ids) {
+    final n = ids.length, h = hidden;
+    final x = _hiddenStates(ids);
+    final pooled = Float32List(h);
+    var norm = 0.0;
+    for (var c = 0; c < h; c++) {
+      var sum = 0.0;
+      for (var t = 0; t < n; t++) {
+        sum += x[t * h + c];
+      }
+      pooled[c] = sum / n;
+    }
+    for (var c = 0; c < h; c++) {
+      norm += pooled[c] * pooled[c];
+    }
+    norm = math.sqrt(norm);
+    for (var c = 0; c < h; c++) {
+      pooled[c] = pooled[c] / norm;
+    }
+    return pooled;
+  }
+
+  /// The score head on the first token: the reranker's relevance score for "<s> question </s></s> sentence </s>".
+  double scoreIds(List<int> ids) {
+    final dense = _dense, out = _out;
+    if (dense == null || out == null) throw StateError('this model file has no score head');
+    final first = dense.apply(_hiddenStates(ids), 1);
+    var score = _outBias;
+    for (var c = 0; c < hidden; c++) {
+      score += _tanh(first[c]) * out[c];
+    }
+    return score;
+  }
+
+  Float32List _hiddenStates(List<int> ids) {
     final n = ids.length, h = hidden;
     if (n > positions) throw ArgumentError('at most $positions tokens');
     var x = Float32List(n * h);
@@ -244,22 +331,6 @@ class E5Encoder {
       _layerNorm(down, n, h, layer.ln2);
       x = down;
     }
-    final pooled = Float32List(h);
-    var norm = 0.0;
-    for (var c = 0; c < h; c++) {
-      var sum = 0.0;
-      for (var t = 0; t < n; t++) {
-        sum += x[t * h + c];
-      }
-      pooled[c] = sum / n;
-    }
-    for (var c = 0; c < h; c++) {
-      norm += pooled[c] * pooled[c];
-    }
-    norm = math.sqrt(norm);
-    for (var c = 0; c < h; c++) {
-      pooled[c] = pooled[c] / norm;
-    }
-    return pooled;
+    return x;
   }
 }

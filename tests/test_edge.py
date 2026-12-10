@@ -25,7 +25,7 @@ from src.edge import fixtures, release
 from src.edge.embed_pack import read_vectors, write_vectors
 from src.edge.encoder import Encoder, erf
 from src.edge.export_model import quantize_rows, write_model
-from src.edge.offline_answer import (AFTER, BM25, DURING, PREPARE, RUBBLE, SPEC, TEXTS, OfflineAssistant, Places,
+from src.edge.offline_answer import (AFTER, BM25, DURING, EXCLUDED, PREPARE, RUBBLE, SPEC, TEXTS, OfflineAssistant, Places,
                                      Rules, read_vectors64)
 from src.edge.text import (compose_turkish, fold, lexical_tokens, repair_coded_dashes, sentence_quality, split_sentences,
                            turkish_lower)
@@ -78,6 +78,61 @@ class TextTest(unittest.TestCase):
                          "her 10–20 yılda (8,0–8,9), doğu–batı; haz\x18rl\x18\x03\x18")
         words = {"aile", "afet", "haz", "rl", "ve", "plan", "için", "yap"}
         self.assertEqual(sentence_quality("Aile afet haz\x18rl\x18 ve afet plan\x18 için yap\x18n.", words, set()), 0)
+
+
+class PackTwoTest(unittest.TestCase):
+    """Release v2 pack building: lists kept with their intro, sentence kinds, section hazards."""
+
+    def test_list_kept_with_its_intro(self):
+        body = ("Eğer bina içerisindeyseniz şunları kesinlikle yapmayın: • Oradan oraya koşmayın. • Balkona çıkmayın. "
+                "• Pencere ve balkondan atlamayın. Öncelikle şu noktalardan uzak durun: • Pencereler • Kapılar "
+                "• Asılı çiçekler ve saksılar")
+        self.assertEqual(split_sentences(body), [
+            "Eğer bina içerisindeyseniz şunları kesinlikle yapmayın: Oradan oraya koşmayın. Balkona çıkmayın. "
+            "Pencere ve balkondan atlamayın.",
+            "Öncelikle şu noktalardan uzak durun: Pencereler; Kapılar; Asılı çiçekler ve saksılar"])
+        # without an intro ending in ":" the items stay separate (and too short ones are not sentences)
+        self.assertEqual(split_sentences("Hazırlık • Çantanızı kapının yanında tutun. • Su"),
+                         ["Çantanızı kapının yanında tutun."])
+
+    def test_sentence_kinds(self):
+        from src.edge.pack import sentence_kind
+
+        self.assertEqual(sentence_kind("Merdiven ve asansörleri kullanmayın."), "act")
+        self.assertEqual(sentence_kind("Sarsıntı hissedilir hissedilmez ocaklardaki ateşleri kapatmalıyız."), "act")
+        self.assertEqual(sentence_kind("Bu nedenle, ister evde, okulda, dışarıda, ister başka bir yerde olalım, deprem "
+                                       "anında kendimizi nasıl koruyacağımızı bilmek önemlidir."), "generic")
+        self.assertEqual(sentence_kind("İkinci tatbikat için kimsenin beklemediği bir anda “ARTÇI DEPREM!” diye bağırın."),
+                         "drill")
+        self.assertIsNone(sentence_kind("Faylar genellikle hareket yönlerine göre isimlendirilir."))
+
+    def test_section_hazard(self):
+        from src.edge.pack import header_hazard
+
+        self.assertEqual(header_hazard("Rehber › XI. DEPREME HAZIRIZ... PEKİ YA DİĞERLERİ? › Tanımlar › SEL"), "sel")
+        self.assertEqual(header_hazard("Rehber › 3. DAKİKA › Yangın › Deprem Sonrası Çıkan Yangın Sırasında"), "yangın")
+        self.assertEqual(header_hazard("Rehber › DEPREM SIRASINDA YAPILMASI GEREKENLER › Korku ve Panik"), "deprem")
+        self.assertIsNone(header_hazard("Sel Rehberi › Giriş"))  # the document title never decides
+
+
+class RerankerFileTest(unittest.TestCase):
+    """The reranker's form of the model file (version 2) and sentence pairs."""
+
+    def test_score_head_file(self):
+        data, sequences, scores = fixtures.tiny_model(seed=11, score=True)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "reranker.bin"
+            path.write_bytes(data)
+            encoder = Encoder(path)
+        self.assertEqual((encoder.head, round(encoder.eps, 6)), (1, 1e-5))
+        self.assertEqual([round(encoder.score_ids(ids), 7) for ids in sequences], scores)
+
+    def test_sentence_pair(self):
+        tokenizer = UnigramTokenizer.from_dict(fixtures.small_tokenizer()[0])
+        ids = tokenizer.encode_pair("deprem olursa", "Bina içi: Merdiven ve asansörleri kullanmayın.", 160)
+        self.assertEqual(ids[0], tokenizer.bos_id)
+        self.assertEqual(ids.count(tokenizer.eos_id), 3)
+        self.assertEqual(len(tokenizer.encode_pair("deprem sırasında evde ne yapmalıyım", "Çök kapan tutun.", 8)), 8)
 
 
 class FixtureTest(unittest.TestCase):
@@ -213,6 +268,34 @@ class RulesTest(unittest.TestCase):
             self.assertEqual(PLACES.detect(question), province, question)
 
 
+class RulesTwoTest(unittest.TestCase):
+    """Release v2 rules; an older release's rules (without them) give exactly the earlier flags and text."""
+
+    def setUp(self):
+        self.rules = Rules.compile(SPEC["rules"])
+        old = {k: v for k, v in SPEC["rules"].items() if k not in {
+            "damagedBuilding", "behavior", "drillAsked", "hazards", "alwaysHazards", "colloquialWords",
+            "colloquialPrefixes"}}
+        self.old = Rules.compile(old)
+
+    def test_spoken_forms(self):
+        self.assertEqual(self.rules.normalize("deprem olunca napcam şimdi?"), "deprem olunca ne yapcam şimdi?")
+        self.assertEqual(self.rules.normalize("Nerde buluşalım"), "nerede buluşalım")
+        self.assertEqual(self.rules.normalize("depremde napmam lazim"), "depremde ne yapmam lazim")
+        self.assertEqual(self.old.normalize("deprem olunca napcam"), "deprem olunca napcam")
+
+    def test_new_flags(self):
+        flags = self.rules.flags("Hasarlı binaya eşyalarımı almak için girebilir miyim?")
+        self.assertTrue(flags["damaged"])
+        self.assertTrue(self.rules.flags("Deprem sonrası eve geri dönebilir miyim")["damaged"])
+        self.assertTrue(self.rules.flags("Deprem anında balkona çıkmalı mıyım?")["behavior"])
+        self.assertFalse(self.rules.flags("Fay nedir?")["behavior"])
+        self.assertTrue(self.rules.flags("Evde tatbikat nasıl yapılır")["drill"])
+        self.assertEqual(self.rules.flags("Sel gelirse ne yapmalıyım")["hazards"], ["sel"])
+        self.assertEqual(self.rules.flags("Sarsıntı durunca ilk ne yapmalıyım?")["situation"], AFTER)
+        self.assertNotIn("damaged", self.old.flags("Hasarlı binaya girebilir miyim?"))
+
+
 class Bm25Test(unittest.TestCase):
     def test_scores(self):
         bm25 = BM25([["depre", "canta"], ["depre"], ["gaz", "vana", "gaz"]], k1=1.5, b=0.75)
@@ -314,6 +397,79 @@ class AnswerTest(unittest.TestCase):
         cosines = np.array([0.7, 0.7, 0.1])
         np.testing.assert_allclose(self.assistant.rank_passages("deprem sonrası", cosines, AFTER), [0.67, 0.7, 0.1])
         np.testing.assert_allclose(self.assistant.rank_passages("deprem", cosines, None), cosines)
+
+    def test_damaged_building_line(self):
+        texts = self.texts("Hasarlı binaya eşyalarımı almak için girebilir miyim?")
+        self.assertEqual(texts[0], TEXTS["damaged"])
+
+    def test_other_hazard_and_drill_are_left_out(self):
+        self.assistant.pack["passages"][1]["hazard"] = "sel"
+        self.assistant.__post_init__()
+        cosines = np.array([0.7, 0.7, 0.1])
+        scores = self.assistant.rank_passages("deprem", cosines, None, {"hazards": []})
+        self.assertEqual(scores[1], EXCLUDED)
+        scores = self.assistant.rank_passages("sel", cosines, None, {"hazards": ["sel"]})
+        self.assertEqual(scores[1], 0.7)
+        self.assistant.pack["sentences"][1]["kind"] = "drill"
+        self.assistant.__post_init__()
+        self.assertEqual(self.texts("Deprem sırasında ne yapmalıyım?"), ["Çök, kapan ve tutun hareketini hemen yapın."])
+        self.assertIn("Pencerelerden ve camlardan uzak durun.", self.texts("Deprem sırasında tatbikatta ne yapmalıyım?"))
+
+    def test_ready_answer_card(self):
+        self.assistant.pack["answerCards"] = [{"id": "ic-mekan", "title": "Bina içinde", "situation": DURING,
+                                               "hazard": None, "sentences": [1, 0], "questions": ["a", "b"]}]
+        self.assistant.card_vectors = np.array([unit(1, 0, 0, 0), unit(0, 1, 0, 0)])
+        self.assistant.__post_init__()
+        answer = self.assistant.answer("Deprem sırasında ne yapmalıyım?")  # asks what to do: cardMin
+        self.assertEqual(answer["card"], "ic-mekan")
+        self.assertEqual([s["text"] for s in answer["sentences"]],  # in the card's order
+                         ["Pencerelerden ve camlardan uzak durun.", "Çök, kapan ve tutun hareketini hemen yapın."])
+        self.assertIsNone(self.assistant.answer("Deprem sonrasında ne yapmalıyım?")["card"])  # another situation
+        self.vector = unit(0.5, 0, 0, 1)  # cosine 0.45 with the card's closest way of asking
+        self.assertIsNone(self.assistant.answer("Deprem sırasında ne yapmalıyım?")["card"])
+
+    def test_reranker_orders_the_best_candidates(self):
+        class Reranker:  # scores by the sentence: the second sentence first
+            def score_ids(self, ids):
+                return 2.0 if 9 in ids else 1.0
+
+        class Tokenizer:
+            def encode_pair(self, first, second, limit):
+                return [0, 9, 2] if second.startswith("Deprem sırasında: Pencerelerden") else [0, 2]
+
+        self.assistant.reranker = Reranker()  # type: ignore[assignment]
+        self.assistant.tokenizer = Tokenizer()  # type: ignore[assignment]
+        self.assistant.config.update(rerankCandidates=2, rerankShow=1)
+        answer = self.assistant.answer("Deprem sırasında ne yapmalıyım?")
+        self.assertEqual([s["text"] for s in answer["sentences"]], ["Pencerelerden ve camlardan uzak durun."])
+        self.assistant.config["rerankCandidates"] = 0  # off: the vector ranking as before
+        self.assertEqual(self.texts("Deprem sırasında ne yapmalıyım?")[0], "Çök, kapan ve tutun hareketini hemen yapın.")
+
+    def test_a_card_must_share_a_rare_word_of_the_question(self):
+        self.assistant.pack["answerCards"] = [{"id": "ic-mekan", "title": "Bina içinde", "situation": DURING,
+                                               "hazard": None, "sentences": [1, 0], "questions": ["a", "b"]}]
+        self.assistant.card_vectors = np.array([unit(1, 0, 0, 0), unit(0, 1, 0, 0)])
+        self.assistant.__post_init__()
+        self.assertEqual(self.assistant.answer("Deprem sırasında ne yapmalıyım?")["card"], "ic-mekan")
+        # "elektrik" and "teller" are in no passage and not in the card: the card is not this question's answer
+        self.assertIsNone(self.assistant.answer("Deprem sırasında elektrik telleri için ne yapmalıyım?")["card"])
+
+    def test_province_history_and_risk_come_from_the_card_only(self):
+        answer = self.assistant.answer("Kahramanmaraş'ta deprem riski var mı")
+        self.assertEqual([s["text"] for s in answer["sentences"]], ["İl Doğu Anadolu Fay Zonu üzerindedir."])
+        self.assertEqual(answer["sources"][0]["kind"], "card")
+        answer = self.assistant.answer("Bursa'da daha önce büyük deprem oldu mu")  # no card: said, no guide noise
+        self.assertEqual(answer["kind"], "no_answer")
+        self.assertEqual(answer["notes"], [TEXTS["noCard"].replace("{province}", "Bursa")])
+        self.assertFalse(self.assistant.rules.flags("Hatay'da deprem oldu mu hiç")["situation"])
+        self.assertIn("historical_earthquakes", self.assistant.rules.flags("Hatay'da deprem oldu mu hiç")["card_fields"])
+
+    def test_entering_a_building_is_never_off_topic_nor_answered_with_faults(self):
+        self.vector = unit(0, 0, 0, 1)  # far from every passage
+        answer = self.assistant.answer("Kahramanmaraş'ta eve girmek tehlikeli mi")
+        self.assertNotEqual(answer["kind"], "off_topic")
+        self.assertEqual(answer["sentences"][0]["text"], TEXTS["damaged"])
+        self.assertNotIn("İl Doğu Anadolu Fay Zonu üzerindedir.", [s["text"] for s in answer["sentences"]])
 
     def test_order_groups_sentences_by_passage(self):
         self.assertEqual(self.assistant.order([3, 1, 0]), [3, 0, 1])

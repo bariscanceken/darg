@@ -19,19 +19,73 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from src.rag.situation import header_situation
 from src.rag.source_routing import source_type
 
-from .text import WORD_RE, nfc, repair_coded_dashes, sentence_quality, split_sentences, turkish_lower
+from .text import WORD_RE, fold, nfc, repair_coded_dashes, sentence_quality, split_sentences, turkish_lower
 
 CHUNKS_FILE = Path("data/processed/chunks/afad_earthquake_chunks_v5.jsonl")
 CARD_DIR = Path("data/province_cards")
+ANSWER_CARDS_FILE = Path("data/edge_cards/cards_v1.json")
+# The independent test the cards are measured on (edge_test_v2_KRITER.md); v1 is closed and never run again.
+TEST_FILES = (Path("data/evaluation/edge_test_v2.jsonl"),)
 GAZETTEER_FILE = Path("data/geo/turkiye_il_ilce.json")
-OUTPUT_DIR = Path("data/edge/pack_v1")
-PACK_VERSION = 1
+OUTPUT_DIR = Path("data/edge/pack_v2")
+PACK_VERSION = 2
+
+# The hazard a section is about, from its headers (deepest first, the document title never decides): the guides
+# put flood, fire, landslide... advice next to the earthquake advice ("Eğer sel suları evinizin etrafında hâlâ
+# mevcut ise eve girmeyin" is not an answer about returning home after an earthquake). Specific hazards are checked
+# before "deprem" ("Deprem Sonrası Çıkan Yangın Sırasında" is fire advice).
+HAZARDS = (
+    ("sel", re.compile(r"\bsel\b|\bsel(de|den|e|i|in|ler)\b|taşkın|su baskın")),
+    ("yangın", re.compile(r"yangın")),
+    ("heyelan", re.compile(r"heyelan|kaya düşme|toprak kayma")),
+    ("çığ", re.compile(r"\bç[ıi][ğç]\b")),
+    ("kbrn", re.compile(r"kimyasal|biyolojik|radyolojik|nükleer|kbrn|endüstriyel|tehlikeli madde")),
+    ("salgın", re.compile(r"salgın|pandemi|bulaşıcı")),
+    ("terör", re.compile(r"terör|bomba")),
+    ("iklim", re.compile(r"kuraklık|fırtına|kasırga|hortum|yıldırım|aşırı sıcak|meteorolojik")),
+    ("tsunami", re.compile(r"tsunami")),
+    ("deprem", re.compile(r"deprem|sarsıntı|çök-kapan-tutun")),
+)
+# Sentence kinds (on folded text), used for "what should I do" questions:
+# - "act": tells what to do; a clause ends in an imperative ("kapatın", "kullanmayın"), a necessity ("yapmalıyız",
+#   "uzak durulmalıdır") or "gerekir";
+# - "generic": a frame, not advice: it lists many places ("ister evde, okulda, dışarıda… olalım") or says knowing is
+#   important;
+# - "drill": about a drill ("İkinci tatbikat için … ARTÇI DEPREM! diye bağırın"), shown only when one is asked about.
+ACT_WORD_RE = re.compile(r"(y?[iu]n|y?[iu]n[iu]z|m[ae]li(dir|yiz|siniz|yim|sin)?|gerek(ir|mektedir|lidir|iyor))$")
+SETTING_RES = [re.compile(p) for p in (r"\bev(de|imizde|lerde|inizde)?\b", r"\bokul", r"\bdisari",
+                                       r"\bis ?yer", r"alisveris merkez", r"saglik kurum", r"baska bir yer")]
+GENERIC_SETTINGS = 3
+FRAME_RE = re.compile(r"(bilmek|bilmemiz|bilinmesi|ogrenmek|ogrenmemiz)[a-z]* (cok )?onemli")
+DRILL_RE = re.compile(r"tatbikat|\bprova")
+
+
+def header_hazard(header: str) -> str | None:
+    for part in reversed([turkish_lower(p) for p in header.split("›")][1:]):
+        for name, pattern in HAZARDS:
+            if pattern.search(part):
+                return name
+    return None
+
+
+def sentence_kind(text: str) -> str | None:
+    folded = fold(text)
+    if DRILL_RE.search(folded):
+        return "drill"
+    if sum(bool(p.search(folded)) for p in SETTING_RES) >= GENERIC_SETTINGS or FRAME_RE.search(folded):
+        return "generic"
+    for clause in re.split(r"[.;:!?]", folded):
+        words = re.findall(r"[a-z]+", clause)
+        if words and ACT_WORD_RE.search(words[-1]):
+            return "act"
+    return None
 
 GLOSSARIES = {"sozluk.pdf", "Afet-Yönetim-Terimleri-Sözlüğü.pdf"}
 BROCHURES = {"deprem_takibi.pdf", "fayin_merkezi.pdf", "yonetmelik_brosur.pdf", "afad_red.pdf", "gozlem_aglari.pdf",
@@ -45,6 +99,7 @@ COMMON_NAME_MIN_SHARE = 0.3
 TOKEN_EDGE = ".,;:!?()[]\"“”'’"
 KNOWN_STEM_MIN_WORDS = 3
 MIN_QUALITY = 0.8
+FRAGMENT_WORDS = 6
 CARD_FIELDS = ("faults", "high_risk_districts", "historical_earthquakes", "assembly_areas", "temporary_shelters",
                "health_facilities", "other_hazards")
 
@@ -149,16 +204,55 @@ def build_pack(chunks: list[dict[str, Any]]) -> dict[str, Any]:
         passage_number = len(passages)
         passages.append({"doc": document_index[name], "header": header, "text": chunk["text"],
                          "pageStart": chunk["page_start"], "pageEnd": chunk["page_end"], "situation": situation,
-                         "chunkId": chunk["chunk_id"]})
+                         "hazard": header_hazard(header) if header else None, "chunkId": chunk["chunk_id"]})
         for sentence in split_sentences(body):
             normalized = " ".join(turkish_lower(sentence).split())
             if normalized in seen_sentences:
                 continue
             seen_sentences.add(normalized)
-            quality = sentence_quality(sentence, vocabulary, stems)
-            sentences.append({"passage": passage_number, "text": sentence, "shown": quality >= MIN_QUALITY})
-    return {"version": PACK_VERSION, "documents": documents, "passages": passages, "sentences": sentences,
+            # An intro whose list did not come with it ("…şöyle sıralanabilir:") says nothing on its own, nor does a
+            # list item left over where overlapping chunks cut a list ("Yanan ocak ve fırınlar").
+            fragment = sentence[-1] not in ".!?…)\"”’" and len(sentence.split()) < FRAGMENT_WORDS
+            shown = (sentence_quality(sentence, vocabulary, stems) >= MIN_QUALITY and not sentence.endswith(":")
+                     and not fragment)
+            sentences.append({"passage": passage_number, "text": sentence, "shown": shown,
+                              "kind": sentence_kind(sentence)})
+    pack = {"version": PACK_VERSION, "documents": documents, "passages": passages, "sentences": sentences,
             "cards": build_cards(library), "gazetteer": build_gazetteer(chunks)}
+    pack["answerCards"] = build_answer_cards(pack)
+    return pack
+
+
+def build_answer_cards(pack: dict[str, Any], path: Path = ANSWER_CARDS_FILE) -> list[dict[str, Any]]:
+    """Ready answers for the situations the guides cover (data/edge_cards): AFAD sentences of the pack in a fixed
+    order, found by their text, and the ways people ask for them. A way of asking that is close to a question of an
+    independent test set is removed by the rule train_data uses for training questions, so no test question is
+    answered by a card written for it."""
+    if not path.exists():
+        return []
+    from .train_data import close_to_test
+
+    cards = json.loads(path.read_text(encoding="utf-8"))
+    index = {" ".join(turkish_lower(s["text"]).split()): i for i, s in enumerate(pack["sentences"]) if s["shown"]}
+    missing = [(card["id"], text) for card in cards for text in card["sentences"]
+               if " ".join(turkish_lower(text).split()) not in index]
+    if missing:
+        raise ValueError("card sentences not shown in the pack: " + "; ".join(f"{c}: {t[:60]}" for c, t in missing))
+    tests = [json.loads(line)["question"] for path in TEST_FILES if path.exists()
+             for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    asked = [question for card in cards for question in card["questions"]]
+    removed = {question for question, _, _ in close_to_test(asked, tests)} if tests else set()
+    result = []
+    for card in cards:
+        questions = [q for q in card["questions"] if q not in removed]
+        if questions:
+            result.append({"id": card["id"], "title": card["title"], "situation": card.get("situation"),
+                           "hazard": card.get("hazard"),
+                           "sentences": [index[" ".join(turkish_lower(t).split())] for t in card["sentences"]],
+                           "questions": questions})
+    print(f"answer cards: {len(result)} of {len(cards)}; ways of asking removed as close to a test question: "
+          f"{len(removed)} of {len(asked)}")
+    return result
 
 
 def main() -> None:

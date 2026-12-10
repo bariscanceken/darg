@@ -7,6 +7,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -35,13 +36,20 @@ class OfflinePackInfo {
   int get totalBytes => files.fold(0, (sum, file) => sum + file.size);
 }
 
-/// Loads the installed pack from [dir] (manifest.json, pack.json, vectors.bin, e5.bin, tokenizer.json).
+/// Loads the installed pack from [dir] (manifest.json, pack.json, vectors.bin, cards.bin if the release has ready
+/// answer cards, e5.bin, tokenizer.json).
 OfflineAssistant loadOfflineAssistant(String dir) {
   Map<String, dynamic> json(String name) => jsonDecode(File('$dir/$name').readAsStringSync()) as Map<String, dynamic>;
   final manifest = json('manifest.json');
   return OfflineAssistant(
     pack: json('pack.json'),
     vectors: OfflineVectors.fromBytes(File('$dir/vectors.bin').readAsBytesSync()),
+    reranker: File('$dir/reranker.bin').existsSync()
+        ? E5Encoder.fromBytes(File('$dir/reranker.bin').readAsBytesSync())
+        : null,
+    cardVectors: File('$dir/cards.bin').existsSync()
+        ? OfflineVectors.fromBytes(File('$dir/cards.bin').readAsBytesSync())
+        : null,
     encoder: E5Encoder.fromBytes(File('$dir/e5.bin').readAsBytesSync()),
     tokenizer: UnigramTokenizer.fromJson(json('tokenizer.json')),
     spec: manifest['spec'] as Map<String, dynamic>,
@@ -64,6 +72,8 @@ ChatMessage offlineMessage(Map<String, Object?> result) {
         title: s['title'] as String?,
         documentId: s['documentId'] as String?,
         firstPage: s['firstPage'] as int?,
+        section: s['section'] as String?,
+        sectionTitle: s['sectionTitle'] as String?,
       ),
   ];
   final notes = (result['notes'] as List).cast<String>();
@@ -204,6 +214,41 @@ class OfflineStore extends ChangeNotifier {
     }
   }
 
+  /// How fast this phone answers offline: loading the pack and model (if not loaded yet) and the time per answer
+  /// for a few questions, in seconds (Kütüphane › Çevrimdışı asistan › Hız testi).
+  Future<({double load, double average, double longest, int memoryMb})?> speedTest() async {
+    final dir = _dir;
+    if (dir == null || !isInstalled) return null;
+    _idle?.cancel();
+    try {
+      final watch = Stopwatch()..start();
+      final engine = await (_engine ??= _Engine.start(dir.path));
+      final load = watch.elapsedMilliseconds / 1000;
+      final times = <double>[];
+      for (final question in _speedQuestions) {
+        watch.reset();
+        await engine.ask(question);
+        times.add(watch.elapsedMilliseconds / 1000);
+      }
+      final average = times.reduce((a, b) => a + b) / times.length;
+      final memoryMb = ProcessInfo.currentRss ~/ (1024 * 1024); // the whole app, with the loaded models
+      debugPrint('offline speed: load ${load}s, answers $times, memory ${memoryMb}MB');
+      return (load: load, average: average, longest: times.reduce(math.max), memoryMb: memoryMb);
+    } catch (error) {
+      debugPrint('offline speed test failed: $error');
+      await _stopEngine();
+      return null;
+    } finally {
+      _idle = Timer(_idleTimeout, _stopEngine);
+    }
+  }
+
+  static const _speedQuestions = [
+    'Deprem anında nasıl korunmalıyım?',
+    'Afet ve acil durum çantası nerede saklanmalı?',
+    'Depremden sonra binanın hasarını kim değerlendirir?',
+  ];
+
   Future<void> _stopEngine() async {
     _idle?.cancel();
     final engine = _engine;
@@ -260,9 +305,31 @@ Future<void> _work(List<Object> args) async {
     final question = (message as List)[0] as String;
     final reply = message[1] as SendPort;
     try {
-      reply.send(assistant.answer(question));
+      reply.send(withSections(assistant.passages, assistant.answer(question)));
     } catch (error) {
       reply.send('$error');
     }
   }
+}
+
+// Display only, as the pack's sentence splitter (src/edge/text.py): line-break hyphenation of the PDFs
+// ("bak- terinin"; a capital after the hyphen is a real one) and control characters of broken fonts.
+final _hyphenation = RegExp(r'(?<=[a-zçğıöşüâîû])[-­]\s+(?=[a-zçğıöşüâîû])');
+final _control = RegExp(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]');
+
+/// The answer with the text of each AFAD source's section (its pack passage), so the chat can show the section
+/// without internet. Only the app adds these keys; the answer itself stays the reference's (parity).
+Map<String, Object?> withSections(List<Map<String, dynamic>> passages, Map<String, Object?> result) {
+  for (final source in (result['sources'] as List).cast<Map<String, Object?>>()) {
+    final passage = source['passage'];
+    if (passage is! int || passage < 0 || passage >= passages.length) continue;
+    final record = passages[passage];
+    final header = record['header'] as String? ?? '';
+    var text = record['text'] as String;
+    if (header.isNotEmpty && text.startsWith(header)) text = text.substring(header.length);
+    source['section'] = text.replaceAll(_hyphenation, '').replaceAll(_control, ' ').trim();
+    final path = header.split('›').skip(1).map((part) => part.trim()).where((part) => part.isNotEmpty);
+    if (path.isNotEmpty) source['sectionTitle'] = path.join(' › ');
+  }
+  return result;
 }

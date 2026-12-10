@@ -1,0 +1,909 @@
+[
+ {
+  "id": "bina-ici",
+  "title": "Deprem sırasında bina içindeyseniz",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Eğer bina içerisindeyseniz depremi hissettiğinizde ayakta durmayın ve şunları kesinlikle yapmayın: Oradan oraya koşmayın. Balkona çıkmayın. Merdiven ve asansörleri kullanmayın. Pencere ve balkondan atlamayın.",
+   "Varsa sağlam bir sıranın ya da masanın altında veya yanında, yoksa pencereden, cam bölmelerden, kırılabilir, devrilebilir ve düşebilir eşyalardan uzak bir duvarın dibinde Çök-Kapan-Tutun hareketini yapın.",
+   "ÇÖKüp sağlam bir nesnenin altına girin veya yanına geçin.",
+   "Özellikle sırtınız pencerelere dönük bir şekilde KAPANıp başınızı ve ensenizi düşen cisimlerden koruyun.",
+   "Sarsıntı sona erene kadar, sallanan nesneyle beraber hareket edebilmek için nesneye TUTUNun."
+  ],
+  "questions": [
+   "deprem sırasında bina içindeysem ne yapmalıyım",
+   "evdeyken deprem olursa ne yapmalıyım",
+   "içerideyken sarsıntı başlarsa ne yapmalıyım",
+   "deprem anında evde nasıl korunurum",
+   "deprem sırasında evde nereye saklanmalıyım",
+   "bina içinde depreme yakalanırsam ne yapılır",
+   "deprem sirasinda evde ne yapmaliyim",
+   "sarsıntı başladı evdeyim ne yapayım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "mutfak",
+  "title": "Deprem sırasında mutfaktaysanız",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Eğer deprem anında mutfaktaysanız ve yanan bir ocak varsa şunları yapmalısınız: Sarsıntı hissedilir hissedilmez, yanan ocağı kapatın. Daha sonra Çök-Kapan-Tutun hareketini yapın.",
+   "Öncelikle sabitlemediyseniz şu noktalardan uzak durun: Pencereler; Kapılar; Cam bölmeler; Kütüphane; Lambalar; Tablolar; Asılı çiçekler ve saksılar; Raflar; Dolaplar; Kimyasallar; Yanan ocak ve fırınlar; Yüksek mobilyalar; Gevşek yapı elemanları (baca, asma tavan, kalorifer, vb.)"
+  ],
+  "questions": [
+   "mutfaktayken deprem olursa ne yapmalıyım",
+   "deprem anında ocak yanıyorsa ne yapmalıyım",
+   "yemek yaparken deprem olursa ne yapılır",
+   "deprem sırasında ocağı kapatmalı mıyım",
+   "mutfakta sarsıntıya yakalanırsam ne yapayım",
+   "depremde ocak acikken ne yapmaliyim"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "disarida",
+  "title": "Deprem sırasında dışarıdaysanız",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Dışarıdaysanız Bina, duvar, ağaç, direk, tabela ve elektrik telleri gibi devrilebilecek veya düşebilecek cisimlerden uzak durun.",
+   "Açık alanda: Açık alanlarda öncelikle binaların, kulelerin, su depolarının ve trafoların uzağında durmalısınız."
+  ],
+  "questions": [
+   "dışarıdayken deprem olursa ne yapmalıyım",
+   "sokakta deprem olursa ne yapılır",
+   "açık alanda deprem olursa nerede durmalıyım",
+   "deprem anında dışarıda nelerden uzak durmalıyım",
+   "yolda yürürken deprem olursa ne yapayım",
+   "disarida deprem olursa ne yapmaliyim"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "arac-surucu",
+  "title": "Araç kullanırken deprem olursa",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Hareket eden bir araçta sürücüyseniz Depremi hissedince enerji hatları, köprü ve viyadüklerden uzak bir yerde aracınızı dikkatlice yolun sağına çekip motoru kapatın.",
+   "Deprem tamamen durana kadar aracınızı terk etmeyin.",
+   "Bilgilenmek için radyonuzu açın.",
+   "Kontak anahtarını aracın üzerinde ve kapıları kilitlemeden bırakın.",
+   "Kendi aracınızı ve başka birinin aracını tahliye olmak veya bir yere ulaşmak için kullanmaya kalkışmayın."
+  ],
+  "questions": [
+   "araba kullanırken deprem olursa ne yapmalıyım",
+   "araç sürerken deprem olursa ne yapılır",
+   "trafikteyken deprem olursa arabayı nereye çekmeliyim",
+   "deprem sırasında arabadan inmeli miyim",
+   "direksiyondayken sarsıntı başlarsa ne yapayım",
+   "araba kullanirken deprem olursa"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "arac-yolcu",
+  "title": "Hareket eden bir araçta yolcuysanız",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Hareket eden bir araçta yolcuysanız Araç tamamen durana kadar koltuğunuzda kalın.",
+   "Köprü, altgeçit, enerji nakil hatları ve trafik ışıklarına uzak bir yerde aracın dikkatli ve yavaş bir şekilde yolun sağına çekilerek durmasını isteyin.",
+   "Durduğunuz yerde Çök-Kapan-Tutun hareketini yapın."
+  ],
+  "questions": [
+   "araçta yolcuyken deprem olursa ne yapmalıyım",
+   "arabada yolcu olarak giderken deprem olursa ne yapılır",
+   "araç içindeyken deprem olursa yolcular ne yapmalı",
+   "yolcu koltuğundayken sarsıntı başlarsa ne yapayım",
+   "aractaki yolcular depremde ne yapmali"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "cok-kapan-tutun",
+  "title": "Çök-Kapan-Tutun",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Çök-Kapan-Tutun: Deprem, uçak kazası, heyelan, bomba patlaması ve bomba tehdidi, yıldırım ve hortum gibi tehlikelerde bu yöntem uygulanır.",
+   "Vücudun kapladığı alanı küçülten bu davranış, bizi havada uçuşan, saçılan ve dökülen cisimlerden koruyacak ve onlara hedef olmayacak bir yerde yapılmalıdır.",
+   "ÇÖKüp sağlam bir nesnenin altına girin veya yanına geçin.",
+   "Özellikle sırtınız pencerelere dönük bir şekilde KAPANıp başınızı ve ensenizi düşen cisimlerden koruyun.",
+   "Sarsıntı sona erene kadar, sallanan nesneyle beraber hareket edebilmek için nesneye TUTUNun.",
+   "Nesneyi tutan kollarınızın üzerine yüzünüzü koyarak uçuşan cisimlerden gözlerinizi ve yüzünüzü koruyun."
+  ],
+  "questions": [
+   "çök kapan tutun nedir",
+   "çök kapan tutun nasıl yapılır",
+   "deprem anında doğru pozisyon nedir",
+   "depremde nasıl bir pozisyon almalıyım",
+   "cok kapan tutun hareketi nasil yapilir",
+   "kendimi korumak için hangi pozisyonu almalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "korku-panik",
+  "title": "Deprem korkusu ve panik",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Depremden korkuyorsanız, korkularınızı etrafınızdakilerle paylaşın.",
+   "Depremler korkutucu olabilir ama unutmayın, sarsıntı kısa sürede sona erecektir.",
+   "Ayrıca panik durumunu engellemek için, paniğe kapılmamış gibi davranmaya çalışın.",
+   "Paniğe kapılmak sadece depremin yaratacağı zararı artıracaktır."
+  ],
+  "questions": [
+   "depremden çok korkuyorum ne yapmalıyım",
+   "deprem anında panik olmamak için ne yapılır",
+   "sarsıntıda paniğe kapılırsam ne yapayım",
+   "deprem korkusuyla nasıl başa çıkarım",
+   "depremde panik yapmamak icin ne yapmali"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "bedensel-engelli",
+  "title": "Bedensel engelliler deprem sırasında",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Uygulanması gereken davranışlar şöyle özetlenebilir: Tekerlekli sandalyedeyseniz, kendinizi sandalyeden yere atmayın. Tekerlek frenini devreye sokun, tutunun.",
+   "Oturuyorsanız yerinizde kalın ve mümkünse kafanızı koruyun.",
+   "Ayaktaysanız oturun veya düşmeyi engellemek için vücudunuza destek verin ve başınızı koruyun.",
+   "Gece yatarken protez gibi özel cihazlarınızı yakınınızda ve kolay ulaşabileceğiniz bir yerde bulundurun."
+  ],
+  "questions": [
+   "tekerlekli sandalyedeyken deprem olursa ne yapmalıyım",
+   "bedensel engelli biri deprem anında ne yapmalı",
+   "yürüyemeyen biri depremde nasıl korunur",
+   "tekerlekli sandalye kullanıyorum deprem olursa",
+   "bedensel engelliler deprem sirasinda ne yapmali"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "gorme-engelli",
+  "title": "Görme engelliler deprem sırasında",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Görme engelli kişi, deprem anında, bilmediği bir ortamdaysa ve yanında bir refakatçisi yoksa çevresindekilerden yardım istemelidir.",
+   "Bu kişi, hedef küçülterek vücudunu korurken aynı zamanda refakatçisi veya kendisine yardımcı olabilecek herhangi bir kişi aracılığıyla, çevreden gelebilecek tehlikelere karşı da kendini koruyabilir.",
+   "Yanında kendisine yardımcı olabilecek bir kişi olsun veya olmasın görme engelli bir kişinin deprem anında kendini koruması için en büyük silahı duyma yeteneğidir; zira sarsıntı nedeniyle etrafında yıkılabilecek, üzerine düşebilecek veya başka herhangi bir yolla kendisine zarar verebilecek tehlikeleri her ne kadar göremese de olası tehlikelerden bazılarının habercisi olan sesleri duyabilir.",
+   "Durumu veya yaşı ne olursa olsun, görme engelli kişinin deprem anında paniğe kapılmaması önemlidir."
+  ],
+  "questions": [
+   "görme engelli biri deprem anında ne yapmalı",
+   "görme engelliyim deprem olursa nasıl korunurum",
+   "gözleri görmeyen kişi depremde ne yapmalı",
+   "görme engelli bireyler deprem sırasında neye dikkat etmeli",
+   "gorme engelli deprem aninda ne yapar"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "isitme-engelli",
+  "title": "İşitme engelliler deprem sırasında",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "İşitme engelli bir kişi deprem anında kendini korumak üzere hedef küçülterek Çök-Kapan-Tutun hareketini yapmalıdır.",
+   "Diğer kişilerden farklı olarak işitme engelli kişilerin en çok dikkat etmesi gereken konu, bir yandan hedef küçültüp vücutlarını korurken, diğer yandan gözleriyle dışarıdan gelebilecek tehlikelere karşı sürekli alarmda olmaktır.",
+   "Üzerlerine düşebilecek cisimler ile yıkılabilecek yapısal olmayan elemanlar, bu kişiler için en büyük sorunu teşkil etmektedir.",
+   "İşitme engelli kişinin, afet anında varlığını başkalarına duyurabilmek için kullanmak üzere düdük veya benzer bir aleti üzerinde veya yakın bir yerde bulundurması yararlı olacaktır."
+  ],
+  "questions": [
+   "işitme engelli biri deprem anında ne yapmalı",
+   "işitme engelliyim deprem olursa ne yapmalıyım",
+   "duyma engelli kişi depremde nasıl korunur",
+   "isitme engelliler deprem sirasinda ne yapmali",
+   "sağır biri deprem sırasında neye dikkat etmeli"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "zihinsel-engelli",
+  "title": "Zihinsel engelliler deprem sırasında",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Zihinsel engelli kişiler durumlarına göre deprem sırasında kendilerini koruyabilir veya koruyamazlar.",
+   "Kendini koruyabilecek konumda olanlar, sarsıntının başlamasıyla birlikte hedef küçültmeli ve Çök-Kapan-Tutun hareketini yapmalıdır.",
+   "Kendilerini koruyamayacak durumda olan veya istem dışı olarak, bulunduğu yerde hareketli veya hareketsiz şekilde kalma ihtimali olan engellilerin deprem anında etraflarındakilerin yardımına ihtiyaçları vardır.",
+   "Depremden en az zararla kurtulabilmek için bu kişilerin mutlaka önceden hazırlanmış planlarının olması gerekmektedir."
+  ],
+  "questions": [
+   "zihinsel engelli biri deprem anında ne yapmalı",
+   "zihinsel engelli çocuğumu depremde nasıl korurum",
+   "zihinsel engelliler deprem sırasında nasıl korunur",
+   "zihinsel engelli bireye depremde nasıl yardım edilir"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "enkaz",
+  "title": "Enkaz altında kalırsanız",
+  "situation": "enkaz altında",
+  "sentences": [
+   "Enkaz altındaysanız Kibrit, çakmak yakmayın.",
+   "Rastgele hareket etmeyin ve toz çıkartmayın.",
+   "Ağzınızı elinizle veya varsa bir mendille kapatın.",
+   "Böyle bir durumda enerjinizi boşa harcamayın, paniğe kapılmadan bekleyin.",
+   "Yaralıysanız, özellikle herhangi bir kırık varsa hareket etmemeye çalışarak bekleyin.",
+   "İlerleyen saatlerde borulara veya duvarlara bir cisimle vurun ki yeriniz belli olsun.",
+   "Varsa düdük ve el feneri de kullanabilirsiniz."
+  ],
+  "questions": [
+   "enkaz altında kaldım ne yapmalıyım",
+   "göçük altındayım ne yapayım",
+   "enkaz altında nasıl hayatta kalınır",
+   "enkaz altında kalırsam yerimi nasıl belli ederim",
+   "bina çöktü altında kaldım",
+   "enkaz altindayim ne yapmaliyim",
+   "sıkıştım çıkamıyorum ne yapmalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "sarsinti-sonrasi",
+  "title": "Sarsıntı durunca ilk yapılacaklar",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Sarsıntı durunca, kendinizi ve çevrenizdekileri kontrol edin; paniğe kapılmadan ancak hızlı biçimde, önceki sayfalarda yer alan Aile Afet Planı'nda belirlediğiniz buluşma yerine gidin.",
+   "Sakin olun, paniğe kapılmayın.",
+   "Depremden sonra artçı sarsıntılara hazırlıklı olun.",
+   "Sağlam bir ayakkabı ve hava şartlarına uygun bir şekilde giyinin.",
+   "Güvenliğiniz için gaz kaçağı ve yanıcı madde sızıntısı olmadığından emin olana dek kibrit ateşlemeyin, ışıkları kapalıysa açmayın, açıksa söndürmeyin.",
+   "Hasar görmüş binalardan uzak durun."
+  ],
+  "questions": [
+   "deprem bittikten sonra ilk ne yapmalıyım",
+   "sarsıntı geçince ne yapılır",
+   "depremden hemen sonra yapılması gerekenler nelerdir",
+   "deprem durdu şimdi ne yapayım",
+   "deprem sonrası ilk dakikalarda ne yapmalıyım",
+   "deprem bitti ne yapmaliyim"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "artci",
+  "title": "Artçı depremler",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Büyük bir depremin ardından daha hafif sarsıntılar meydana gelir; bunlara “artçı depremler” adı verilir.",
+   "Artçı depremler ana şoktan sonra ortalama 2-3 ay, hatta 1 yıl sürebilir.",
+   "Artçı deprem olduğu ya da sallanmanın yeniden başlaması durumunda tekrar “ÇÖK, KAPAN, TUTUN” hareketi için hazırlıklı olun.",
+   "Hasar görmüş binalardan uzak durun."
+  ],
+  "questions": [
+   "artçı deprem olursa ne yapmalıyım",
+   "artçı sarsıntılarda ne yapılır",
+   "artçılar ne kadar sürer",
+   "depremden sonra artçı gelirse ne yapayım",
+   "artci sarsinti olunca ne yapmali",
+   "artçı depremlere karşı nasıl korunurum"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "gaz-kacagi",
+  "title": "Gaz kokusu ve doğalgaz kaçağı",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Bu sebeple, evinizde veya binanızda gaz kokusu hissederseniz aşağıdaki kurallara dikkat edin ve etrafınızdakileri de bu kurallara uymaları için uyarın: Elektrik düğmelerini kapalıysa açmayın, açıksa kapatmayın.",
+   "Elektrik sigortalarını, anahtar, şalter ve elektrikli aletleri açıp kapatmayın.",
+   "Bulunduğunuz ortamı gaz kokusu duyduğunuz yerden başlayarak havalandırın.",
+   "Size ait sayacın giriş tarafında bulunan vanayı kapatın (Doğalgaz vanası tesisat borusu ile aynı yöndeyken ‘’açık’’, tesisat borusu ile 90° açı yaptığında ‘’kapalı’’ konumdadır).",
+   "Mümkünse 24 saat kesintisiz hizmet veren 187 numaralı DOĞALGAZ ARIZA hattını arayın.",
+   "Eğer doğalgazı bina dışındaki kutudan kapatırsanız, kesinlikle tekrar açmaya çalışmayın."
+  ],
+  "questions": [
+   "gaz kokusu alıyorum ne yapmalıyım",
+   "doğalgaz kaçağı varsa ne yapılır",
+   "depremden sonra gaz vanasını kapatmalı mıyım",
+   "gaz kaçağında ışığı açabilir miyim",
+   "dogalgaz kokusu var ne yapayim",
+   "gaz kaçağı olunca nereyi aramalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "yangin",
+  "title": "Deprem sonrası çıkan yangında",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Alev ya da duman görür, yanık kokusu alırsak hemen “Yangın var!” diye bağırarak etraftakileri uyarmalıyız.",
+   "Önce kendi güvenliğimiz önemlidir; yangın yerinden hemen uzaklaşmalıyız.",
+   "Duman ya da yanık kokusu başka bir odadan geliyorsa, kapıyı elimizin tersiyle kontrol etmeliyiz; sıcaksa açmamalıyız.",
+   "Telaşa kapılmadan tahliye kurallarına uymalı, yangın yerini boşaltmalıyız.",
+   "Eğer binadan çıkışımız olanaksızsa yatak altlarına veya dolaplara saklanmamalı, kendimizi pencereden dışarıdakilere göstermeliyiz.",
+   "Dumandan boğulmamak için, yardım gelene kadar eğilerek veya çömelerek ilerlemeli, mümkünse ağzımızı ve burnumuzu ıslak mendil veya bez parçasıyla örterek nefes almalıyız.",
+   "Giysimiz tutuşursa durup, yere yatıp yuvarlanmalıyız.",
+   "Yanıklara hiçbir şey sürmeyip, yanığı soğutmak için 10-15 dakika su altında tutmalıyız."
+  ],
+  "questions": [
+   "depremden sonra yangın çıkarsa ne yapmalıyım",
+   "evde yangın çıktı ne yapayım",
+   "yangın anında ne yapılır",
+   "duman gelirse nasıl kaçmalıyım",
+   "yangin cikti ne yapmaliyim",
+   "giysim tutuşursa ne yapmalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor",
+  "hazard": "yangın"
+ },
+ {
+  "id": "ilk-yardim",
+  "title": "Yaralıya ilk yardım",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "İlkyardım temel uygulamaları üç kavramdan oluşur (K-B-K): KORUMA: Olay yerinde güvenliğin sağlanması BİLDiRME: Acil yardım ekiplerinin harekete geçirilmesi KURTARMA: Hasta/yaralıya ilkyardım işlemlerinin yapılması KORUMA: Kaza ya da olay yerinde yangın, gaz kaçağı, hızla giden araçlar gibi tehlike oluşturabilecek etkenler varsa, öncelikle kendinizin ve hasta ya da yaralının can güvenliğini sağlamalısınız.",
+   "Patlama ya da yangın tehlikesi varsa, hasta ya da yaralıyı dikkatlice olay yerinden uzaklaştırmak gerekir.",
+   "Ancak bu mümkün değilse hasta/yaralıyı asla yerinden kımıldatmayın.",
+   "BİLDİRME: Kendinizin ve hasta ya da yaralının güvenliğini sağladıktan sonra olayı/kazayı sağlıkla ilgili acil yardım telefonunu (112) arayarak bildirmelisiniz.",
+   "Kendinize ve yakınlarınıza afetlerde yardımcı olabilmeniz için mutlaka ilkyardım eğitimi almalısınız."
+  ],
+  "questions": [
+   "yaralıya nasıl ilk yardım yapılır",
+   "depremde yaralanan birine ne yapmalıyım",
+   "ilk yardımın temel kuralları nelerdir",
+   "yaralıyı yerinden oynatmalı mıyım",
+   "ilk yardim nasil yapilir",
+   "112'yi arayınca ne söylemeliyim"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "tahliye",
+  "title": "Evinizi tahliye etmeniz gerekirse",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Yetkililerin hoparlör, radyo gibi çeşitli iletişim araçlarından yapacakları uyarılar doğrultusunda hareket edin.",
+   "Koruyucu giysiler ve sağlam ayakkabılar giyin.",
+   "İlaç, kimlik gibi kişisel eşyalarınızı yanınıza alın.",
+   "Yetkililerin belirttiği tahliye yollarını kullanın.",
+   "Eğer tahliye anında vaktiniz varsa:: Elektrik, su ve doğalgaz vanalarını kapatın.",
+   "Tanıdıklarınıza nereye gittiğinizi haber verin.",
+   "“Tehlike geçti” değerlendirmesi gelene kadar binaya tekrar hiçbir nedenle girmeyin."
+  ],
+  "questions": [
+   "evi tahliye etmem gerekirse ne yapmalıyım",
+   "binayı boşaltırken nelere dikkat etmeliyim",
+   "tahliye sırasında ne yapılır",
+   "evden çıkarken yanıma ne almalıyım",
+   "binadan tahliye nasil yapilir",
+   "evimizi boşaltmamız gerekirse ne yapalım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "bina-donus",
+  "title": "Deprem sonrası binaya dönüş",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "“Tehlike geçti” değerlendirmesi gelene kadar binaya tekrar hiçbir nedenle girmeyin.",
+   "Hasar görmüş binalardan uzak durun.",
+   "Ağır hasarlı binaların artçı bir depremle yıkılma ihtimali olduğundan ve buradaki çalışmalar farklı profesyonel ekipman ve bilgi gerektirdiğinden bu tür binalarda çalışma yapılmamalıdır.",
+   "Binanıza girmek istediğinizde aşağıdakilere dikkat edin: Binayı tekrar kontrol edin.",
+   "Tehlikeleri belirleyin ve önlem alın."
+  ],
+  "questions": [
+   "depremden sonra eve dönebilir miyim",
+   "hasarlı binaya girmek güvenli mi",
+   "eşyalarımı almak için eve girebilir miyim",
+   "deprem sonrası binaya ne zaman girilir",
+   "evime geri donebilir miyim",
+   "çatlak olan binaya girilir mi"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "arama-kurtarma",
+  "title": "Enkaz altındakilere yardım",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Görünürde yaralı yoksa, enkazın belli yerlerinden içeriye doğru seslenerek, içeride kimse olup olmadığını anlamaya çalışın.",
+   "Ses aldığınız andan itibaren enkaz altındaki afetzedeyle konuşun ve moralini yüksek tutmaya çalışın.",
+   "Ekipler geldikten sonra çekilin ve ancak sizden istendiğinde yardım edin.",
+   "Bilinçsizce yapılan müdahaleler can kurtarmak yerine belki de can kayıplarına veya sakat kalmalara yol açabilecektir.",
+   "Ağır hasarlı binaların artçı bir depremle yıkılma ihtimali olduğundan ve buradaki çalışmalar farklı profesyonel ekipman ve bilgi gerektirdiğinden bu tür binalarda çalışma yapılmamalıdır."
+  ],
+  "questions": [
+   "enkaz altındaki birine nasıl yardım edebilirim",
+   "yıkılan binada ses duyuyorum ne yapmalıyım",
+   "enkazda kalan komşuma nasıl yardım ederim",
+   "arama kurtarma ekipleri gelene kadar ne yapmalıyım",
+   "enkaz altindaki insanlara nasil yardim edilir"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "haberlesme",
+  "title": "Deprem sonrası haberleşme",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Telefonları meşgul etmeyin, sadece acil durumlarda kullanın; sms atmayı tercih edin.",
+   "Aile fertlerini, bir afet veya acil durumdan sonra bölge içi veya dışındaki aile bağlantı kişisini mümkün olduğunda hemen araması için uyarın.",
+   "Herkes acil bir durum veya afetten sonra fiziksel durumunu ve bulunduğu yeri haber vermelidir.",
+   "Bölge dışındaki aile bağlantısını oluşturan kişinin de bu durumdan haberdar edilmesini isteyin."
+  ],
+  "questions": [
+   "depremden sonra ailemle nasıl haberleşirim",
+   "deprem sonrası telefonla aramalı mıyım",
+   "yakınlarıma nasıl ulaşırım",
+   "deprem sonrasi telefon hatlari mesgulse ne yapmaliyim",
+   "ailemden haber alamıyorum ne yapmalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "psikolojik",
+  "title": "Depremden sonra kendinize yardımcı olmak",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Kendinize Yardımcı Olmak İçin: Yaşadığınız olayı konuşmaktan kaçınmayın.",
+   "Olayla ilgili duygu ve düşüncelerinizi çevrenizdekilerle paylaşın.",
+   "Yaşamın anlamını düşünün ve geleceğe yönelik planlar yapmaya çalışın.",
+   "Afet yaşamış kişilerde tüm bu belirtilerin görülmesi normal ve doğaldır.",
+   "Ancak bu yakınmalar gün geçtikçe azalmıyor ve yaşamınızı güçleştiriyorsa, baş etmede zorlanıyorsanız ruh sağlığı uzmanlarına başvurmalısınız.",
+   "Paylaşmaktan, konuşmaktan ve yardım aramaktan kaçınmayın.",
+   "Yaşanan bir afetten sonra etkilenenler, ani ve daha sonra ortaya çıkabilecek semptomlara göre psikososyal ihtiyaçlar için kurulan barınma merkezlerindeki psikososyal birimlere giderek veya bulundukları ildeki Aile, Çalışma ve Sosyal Hizmet İl Müdürlüklerine başvurarak ücretsiz danışma hizmeti alabilirler."
+  ],
+  "questions": [
+   "depremden sonra kendimi çok kötü hissediyorum",
+   "deprem travmasıyla nasıl başa çıkarım",
+   "depremden sonra uyuyamıyorum normal mi",
+   "psikolojik destek nereden alınır",
+   "deprem sonrasi psikolojim bozuldu ne yapmaliyim",
+   "yaşadıklarımı unutamıyorum ne yapmalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "cocuk-korku",
+  "title": "Çocuklar afetten sonra",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Özellikle bir kaza veya afet durumunda çocuklar da yetişkinlerden yardım ister.",
+   "Bir olayda sizin nasıl davrandığınız onların nasıl davranması gerektiğini gösterecektir.",
+   "Eğer paniğe kapılırsanız onların korkuları daha da artacaktır.",
+   "Sakin davranarak, çocuklara neler olduğunu anlatın ve yardım geleceğini söyleyin."
+  ],
+  "questions": [
+   "çocuğum depremden çok korkuyor ne yapmalıyım",
+   "depremden sonra çocuklara nasıl destek olunur",
+   "çocuğa deprem nasıl anlatılır",
+   "korkan çocuğu nasıl sakinleştiririm",
+   "cocugum deprem sonrasi korkuyor"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "tsunami",
+  "title": "Tsunamiden korunma",
+  "situation": null,
+  "sentences": [
+   "Bu nedenle, denizde ve deniz kıyısındayken bir deprem hissedildiğinde ve/veya deniz çekilmesi gözlendiğinde tsunami tehlikesini hatırlamalıyız.",
+   "Tsunamiden korunmak için şunları yapın: Tehlikeyi hissettiğinizde hemen ve hızla yüksek yerlere doğru gidip deniz kıyısından uzaklaşın.",
+   "Depremden sonra olası bir tsunami uyarısı için radyo dinleyin ve uyarı yapıldığında deniz kıyısından yüksek yerlere doğru uzaklaşın.",
+   "Tsunaminin ilk dalgası geldikten sonra tehlikenin geçtiğini sanmayın; bazen ikinci dalga ilkinden daha büyük ve yıkıcı olabilir.",
+   "“Tehlike geçti!” denilene kadar kıyılara yaklaşmayın.",
+   "Bu nedenle merak ederek tsunami tehlikesi olan kıyılara gitmeyin."
+  ],
+  "questions": [
+   "deniz kıyısındayken deprem olursa ne yapmalıyım",
+   "tsunamiden nasıl korunurum",
+   "sahilde deprem olursa ne yapılır",
+   "deniz çekilirse ne yapmalıyım",
+   "tsunami gelirse nereye gitmeliyim",
+   "kiyidayken deprem olursa"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor",
+  "hazard": "tsunami"
+ },
+ {
+  "id": "su",
+  "title": "Deprem sonrası içme suyu",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Şebeke suyu: Afetten sonra şebeke suyunu kullanmak mümkün olmayabilir.",
+   "Suyun temizlenmesi için en güvenilir yol birkaç yöntemi birlikte kullanmaktır.",
+   "En kolay yöntemler süzme, klorlama veya kaynatmadır.",
+   "Temiz su elde etmek için su iyice kaynatılmalıdır.",
+   "Kaynadıktan sonra da, on dakikadan daha fazla süre ateşte tutulmalıdır.",
+   "Soğuduktan sonra içilebilir, ancak tadı pek de iyi olmayacaktır.",
+   "Klorlama için en kolay işlem, çamaşır suyu kullanmaktır.",
+   "Su temiz ise bir litre suya iki damla, su bulanıksa veya yağmur suyu ise dört damla çamaşır suyu katılması genellikle kullanma suyu için yeterlidir."
+  ],
+  "questions": [
+   "depremden sonra su nasıl temizlenir",
+   "içme suyu nasıl arıtılır",
+   "şebeke suyu içilir mi",
+   "suyu kaynatarak içebilir miyim",
+   "su temizlemek icin camasir suyu kullanilir mi",
+   "deprem sonrası güvenli su nasıl bulunur"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "su-yiyecek-stok",
+  "title": "72 saat için yiyecek ve su",
+  "situation": "hazırlık",
+  "sentences": [
+   "Hiçbir yerden yardım almaksızın en az 72 saat (3 gün) boyunca kendi başınıza hayatta kalma mücadelesi vermek için yiyecek ve suyunuzu da hazırlayın.",
+   "Su: Afet ve acil durumlarda kişi başına 2.5-3 litre içmek için, 12 litre temizlik ve yemek pişirmek için günde toplam 15 litre suya ihtiyaç vardır.",
+   "3 gün için ise kişi başına en az 12 litre içme suyu stoklanmalıdır.",
+   "Gıda: Saklanan gıda ürünlerinin büyük bir bölümü, bozulmayan, açıldıktan sonra ısıtmaya veya buzdolabına koymaya gerek olmayan cinsten olmalıdır.",
+   "Tuzlu kraker, tuzlu kuruyemiş gibi susatan gıdalardan uzak durulmalıdır.",
+   "Kullanılmayan suyu altı ayda bir değiştirmeliyiz."
+  ],
+  "questions": [
+   "ne kadar su stoklamalıyım",
+   "afet için evde hangi yiyecekler saklanmalı",
+   "kişi başı ne kadar su gerekir",
+   "72 saat için yiyecek ve su hazırlığı nasıl yapılır",
+   "deprem icin kac litre su biriktirmeliyim",
+   "acil durum için gıda stoğu nasıl olmalı"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "canta",
+  "title": "Afet ve acil durum çantası",
+  "situation": "hazırlık",
+  "sentences": [
+   "Afet ve Acil Durum Çantası’nın içinde şunlar yer alabilir: Çakı, düdük Nakit para Kâğıt, kalem Battaniye veya uyku tulumu",
+   "Kişisel afet ve acil durum çantası kolay taşınabilecek büyüklükte olmalıdır.",
+   "Çanta evde çabuk erişilebilir bir yerde, mümkünse tahliye yolu üzerinde, çıkış kapısının yakınında bulunmalıdır.",
+   "Afet ve Acil Durum Çantası’nın nerede olduğunu, tüm aile üyeleri bilmelidir."
+  ],
+  "questions": [
+   "deprem çantasına neler konur",
+   "afet ve acil durum çantası nasıl hazırlanır",
+   "acil durum çantasında neler olmalı",
+   "deprem çantası nerede durmalı",
+   "deprem cantasi icin malzeme listesi",
+   "afet çantama ne koymalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "aile-plani",
+  "title": "Aile afet planı",
+  "situation": "hazırlık",
+  "sentences": [
+   "Ailece mutlaka afetlere hazırlık ve bir afet planı yapmalısınız.",
+   "Evimizin bir krokisini çizerek, çıkış yolu belirlemeliyiz.",
+   "Bunun için afet sonrası Buluşma Yeri belirlemeliyiz.",
+   "Afet sonrasında ailemizin yanında değilsek onlarla nasıl haberleşeceğimizi belirlemeliyiz.",
+   "Şehirlerarası haberleşme daha önce ve kolay sağlanabildiği için, şehir dışından aranacak kişinin belirlenmesi ve afetten sonra mümkün olduğunda herkesin o kişiyi arayıp kendisi hakkında bilgi vererek diğer aile fertleri hakkında bilgi alması gerekir.",
+   "Özetle, afetlerde ilk 72 saat olarak adlandırılan, en az 3 günlük süreyi kapsayan bir Aile Afet Planı yapmanız gerekir."
+  ],
+  "questions": [
+   "aile afet planı nasıl yapılır",
+   "aile afet planında neler olmalı",
+   "deprem için ailece nasıl plan yaparız",
+   "buluşma yeri nasıl belirlenir",
+   "aile afet plani hazirlama",
+   "afet planı yaparken nelere dikkat etmeliyiz"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "sabitleme",
+  "title": "Eşyaları sabitleme",
+  "situation": "hazırlık",
+  "sentences": [
+   "Bu nedenle, evde alınacak basit tedbirler (eşyaların sabitlenmesi gibi) afet anında yaralanmaları önleyebilecektir.",
+   "Tüm eşyalarınızı sallantıya karşı hemen sabitleyin…",
+   "Dolap, kitaplık, büfe gibi devrilebilecek veya kayabilecek eşyaları duvara ve/veya döşemeye sabitlemek için Şekil 7’dekine benzer adımları izleyip uyarılara dikkat edin.",
+   "Evimizde ailemizle birlikte, kayarak ya da düşerek bize zarar verecek eşyaları Tespit Etmeliyiz.",
+   "Sonra tehlikeli eşyaların riskini nasıl azaltacağımızı Belirlemeliyiz.",
+   "En son belirlediğimiz eşyaları Sabitlemeli veya Yerlerini Değiştirmeliyiz."
+  ],
+  "questions": [
+   "eşyaları depreme karşı nasıl sabitlerim",
+   "dolapları duvara nasıl sabitlemeliyim",
+   "evde depreme karşı ne gibi önlemler alınır",
+   "tehlike avı nedir",
+   "esyalari sabitlemek neden onemli",
+   "devrilebilecek eşyalar için ne yapmalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "guvenli-yer",
+  "title": "Evde güvenli yerler",
+  "situation": "hazırlık",
+  "sentences": [
+   "Tehlike avı yapmak ve güvenli yerleri belirlemek için evinizin her odasının fotoğrafını çekin.",
+   "Sonra bu fotoğrafların üzerinde güvenli ve riskli yerleri aşağıdaki ölçütlere göre işaretleyin.",
+   "Güvenli yerler şunlardır: Sağlam bir nesnenin altı veya yanı Koridor içleri Sabitleme yapılmamışsa veya güvenli hale getirilmemişse riskli yerler şunlardır: Cam ve ayna çevresi Düşebilecek herhangi bir nesnenin altı (asma tavanlar, havalandırma boruları, aydınlatma elemanları) Fırın Buzdolabı Mutfak dolapları Kapı araları Yapısal olmayan riskleri azaltmaya yönelik olarak tabloda listelenen işleri yapmak için evde bir işbölümü belirlemelisiniz.",
+   "Unutmayın, deprem anında mümkün olduğunca bu güvenli yerleri kullanmaya çalışmalısınız."
+  ],
+  "questions": [
+   "evde güvenli yerler nerelerdir",
+   "depremde evin neresi güvenli",
+   "güvenli yerleri nasıl belirlerim",
+   "tehlike avı nasıl yapılır",
+   "evdeki riskli yerleri nasil belirlerim"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "tatbikat",
+  "title": "Deprem tatbikatı",
+  "situation": "hazırlık",
+  "sentences": [
+   "Ailece, sınıfça veya arkadaşlarımızla, deprem olunca ne yapacağımızın provalarını yaparsak deprem başladığında reflekslerimiz otomatik olarak bizi doğru davranışlarda bulunmaya yöneltecektir.",
+   "Şimdi tatbikatı yöneten bir aile ferdinin okuyacağı yandaki metin eşliğinde hareketli bir Çök-Kapan-Tutun uygulaması yapmalısınız.",
+   "Bu tatbikatı yöneten bir aile ferdi Çök-Kapan-Tutun tatbikatı için yan sayfadakileri okurken, diğerleri de yapılması gerekenleri uygulamalıdır.",
+   "Tatbikatlar hem deprem anında yapılması gerekenleri, hem de depremden sonra tahliyeyi kapsamalı ve engelli kişilerin en sık bulunduğu yerlerin tümünde (ev, okul, işyeri) uygulanmalıdır.",
+   "Tatbikatların farklı zaman dilimlerinde, örneğin hem gündüz hem de gece uygulanması faydalı olacaktır."
+  ],
+  "questions": [
+   "deprem tatbikatı nasıl uygulanır",
+   "evde ailece tatbikat nasıl yaparız",
+   "çök kapan tutun tatbikatı nasıl yapılır",
+   "tatbikat neden önemli",
+   "deprem provasi nasil yapilir"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "toplanma-alani",
+  "title": "Toplanma alanını öğrenmek",
+  "situation": "hazırlık",
+  "sentences": [
+   "İkamet ettiğiniz adrese en yakın toplanma alanını belirleyin,",
+   "Alanın adres ve koordinat bilgilerini kaydedin, www.turkiye.gov.tr üzerinden öğrenebilirsiniz.",
+   "Harita özelliğinden alanın yerini öğrenin, T.C. İÇİŞLERİ BAKANLIĞI Size en yakın “Afet ve Acil Durum Toplanma Alanlarını “",
+   "Afet ve Acil Durum Planınıza bu alanı ekleyin,",
+   "Alanı önceden görün ve alana gidiş için alternatif rotalar belirleyin,",
+   "Aile bireyleri ile bu alanı paylaşın, (alan bilgisi adres olarak paylaşılabileceği gibi alanda bulunan tabela üzerindeki karekod okutularak da paylaşılabilir."
+  ],
+  "questions": [
+   "toplanma alanımı nasıl öğrenirim",
+   "en yakın toplanma alanı nasıl bulunur",
+   "toplanma alanı nerede öğrenilir",
+   "e-devlette toplanma alanı nasıl bakılır",
+   "toplanma alanini nasil bulurum"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "dogru-pozisyon",
+  "title": "Deprem sırasında doğru pozisyon",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Bu nedenle, kişi öncelikle bulunduğu mekândaki serbest hareket eden eşyalardan uzak bir konumda durmalıdır.",
+   "Devrilmeyeceğine veya hareket etmeyeceğine emin olunan bir eşyanın yanı, genellikle güvenli bir konumdur.",
+   "Ancak bu eşyanın yakınlarında kişinin üzerine devrilecek dolap, büfe, televizyon, avize gibi başka eşyalar olmamasına dikkat edilmelidir.",
+   "İki diz kapağı yere değecek şekilde çökmek emniyetlidir.",
+   "Bir elle en yakındaki eşya veya duvara tutunulurken, diğer el başın üstüne kalkan yapılır.",
+   "Varsa, kalkan olarak bir yastık da kullanılabilir."
+  ],
+  "questions": [
+   "deprem anında hangi pozisyonu almalıyım",
+   "gece yataktayken deprem olursa ne yapmalıyım",
+   "uyurken deprem olursa nasıl korunurum",
+   "depremde başımı nasıl korumalıyım",
+   "yastıkla başımı korumalı mıyım",
+   "sarsıntıda yere çökmek doğru mu"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "hayat-ucgeni",
+  "title": "Hayat üçgeni",
+  "situation": "deprem sırasında",
+  "sentences": [
+   "Hayatta kalmak için yeterli büyüklükteki bu boşluklara “hayat üçgeni” de denir.",
+   "Genellikle dirençli bir eşya tarafından, çöken yapısal unsurların desteklenmesiyle oluşur.",
+   "Bu nedenle, bu tür eşyaların etrafı güvenli olabilecek yerlerdir.",
+   "Dolayısıyla bu tür yerlerde çöküp kapanarak, koruyucu bir pozisyon alınabilir.",
+   "Bununla birlikte yapıların çökme şeklinin önceden tahmin edilmesi mümkün olmadığından, yaşam üçgeninin nasıl oluşacağını kestirmek zordur.",
+   "Bireylerin deprem sırasında sağduyulu davranarak çevrelerini doğru değerlendirmeleri önemlidir."
+  ],
+  "questions": [
+   "hayat üçgeni nedir",
+   "hayat üçgeni mi çök kapan tutun mu",
+   "deprem anında hayat üçgenine mi girmeliyim",
+   "yaşam üçgeni doğru mu",
+   "hayat ucgeni gercek mi"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "sonrasi-disarida",
+  "title": "Deprem sonrası dışarıdaki tehlikeler",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Yıkılmış elektrik hatlarından uzak durun.",
+   "Üzerinize düşebilecek cisimlerden uzak durun.",
+   "Hasar görmüş binalardan uzak durun.",
+   "Kırık cam, döküntü, çivi gibi tehlikelerden korunmak için bot veya sağlam ayakkabı ve eldiven giyin.",
+   "Açık alanda: Açık alanlarda öncelikle binaların, kulelerin, su depolarının ve trafoların uzağında durmalısınız."
+  ],
+  "questions": [
+   "depremden sonra sokakta nelere dikkat etmeliyim",
+   "elektrik direkleri devrilmişse ne yapmalıyım",
+   "deprem sonrası dışarıda güvenli yer neresi",
+   "kopmuş elektrik kablolarına yaklaşmak tehlikeli mi",
+   "depremden sonra hangi yerlerden uzak durmalıyım"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "acil-evraklar",
+  "title": "Acil durum evrakları",
+  "situation": "hazırlık",
+  "sentences": [
+   "Evrakların birer fotokopisi destek ağındaki kişilerle paylaşılmalıdır.",
+   "Evraklar su geçirmez bir poşet içerisinde muhafaza edilmelidir.",
+   "malzemeleri ile önemli evraklarınızın örneklerinin bulunduğu Afet ve Acil Durum Çantası hazırlayın."
+  ],
+  "questions": [
+   "deprem çantasına hangi belgeleri koymalıyım",
+   "önemli evrakları nasıl saklamalıyım",
+   "acil durum evrakları nelerdir",
+   "kimlik ve tapu fotokopilerini nerede tutmalıyım",
+   "evraklari su gecirmez posette mi saklamaliyim"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "yerinde-siginak",
+  "title": "Yerinde sığınak (tehlikeli madde)",
+  "situation": null,
+  "sentences": [
+   "Deprem olsun veya olmasın aşağıdaki durumlarda hemen “yerinde sığınak” uygulaması yapılmalıdır: Çevrede tehlikeli madde riski oluştuğunda Beklenmedik bir koku veya patlama sesi duyulduğunda Büyük bir duman, buhar bulutu veya ateş görüldüğünde Ciltte veya gözde olağandışı bir şekilde tahriş oluştuğunda ya da solunum güçlüğü ortaya çıktığında Yerinde sığınak uygulamasını aşağıdaki adımları takip ederek yapabilirsiniz: Ev içinde aile bireylerinizle birlikte önceden bir “sığınak odası” seçin.",
+   "Yerinde sığınak uygulaması yapmanızı gerektirecek bir tehlike halinde şunları yapın: Dışarıdaysanız hemen içeri girin, ailenizdeki herkesin içeri girmesini sağlayın.",
+   "Yerinde sığınak uygulaması yaparken aşağıdakileri hatırlayın: Evin/binanın kapı ve havalandırma gibi tüm hava girişlerini kapatın veya içeriden tıkayın.",
+   "Kapıların altından hava girişini ıslak havluyla veya bezlerle kesin.",
+   "“Tehlike geçti” işareti verilmeden olduğunuz yerden ayrılmayın."
+  ],
+  "questions": [
+   "tehlikeli madde sızarsa ne yapmalıyım",
+   "zehirli gaz yayılırsa evde nasıl korunurum",
+   "yerinde sığınak nasıl yapılır",
+   "dışarıda kimyasal tehlike varsa ne yapılır",
+   "fabrikadan zehirli duman yayılırsa"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor",
+  "hazard": "kbrn"
+ },
+ {
+  "id": "yangin-sondurucu",
+  "title": "Yangın söndürücü kullanımı",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Yangın söndürme cihazını kullanmayı biliyorsanız yangını söndürmeye çalışın.",
+   "Başarılı olamazsanız ve yangın söndüremeyeceğiniz kadar büyükse etraftaki insanları uyarın, binayı tahliye edin ve itfaiyeye haber verin.",
+   "Eğer yangın küçükse ve çalışır durumda bir yangın söndürücünüz varsa P.A.S.S. kısaltmasına uygun bir şekilde yangını söndürmeye çalışın.",
+   "1. Pimi çek: Yangın söndürme cihazının üzerinde bulunan metal pimi zorlayarak çekin.",
+   "2. Ateşe yönelt: Yangın söndürücünün hortumunu ateşin kaynağına doğru yöneltin.",
+   "3. Sık: Yangın söndürücüyü belli bir mesafede durarak ve rüzgârı arkanıza alarak ateşin kaynağına sıkın."
+  ],
+  "questions": [
+   "yangın söndürücü nasıl kullanılır",
+   "yangın tüpü nasıl çalıştırılır",
+   "pass yöntemi nedir",
+   "küçük bir yangını nasıl söndürürüm",
+   "yangin sondurme cihazi kullanimi"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor",
+  "hazard": "yangın"
+ },
+ {
+  "id": "bolgesel-tahliye",
+  "title": "Bölgesel tahliye",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Eğer bir bölge tamamıyla risk altındaysa bölgesel tahliye yapılabilir.",
+   "Eğer resmi makamlar tahliye emri verdiyse, bu emre uyulması gerekir.",
+   "Eğer bina güvenli değilse, hava şartlarının ve yolların müsaade ettiği ölçüde daha güvenli bir bölgeye gidin.",
+   "Tavsiye edilen tahliye yollarını takip edin.",
+   "Kısa yolları deneyerek kendinizi tehlikeye atmayın.",
+   "Kapınıza da ne zaman, hangi yoldan ve nereye gittiğinize dair bir not asın.",
+   "Afet ve acil durum çantanızı yanınıza alın."
+  ],
+  "questions": [
+   "bölgeden tahliye edilirsek ne yapmalıyız",
+   "şehirden ayrılmamız gerekirse nelere dikkat etmeliyim",
+   "tahliye emri verilirse ne yapılır",
+   "deprem bölgesinden başka şehre giderken ne yapmalıyım",
+   "bolgesel tahliye nasil yapilir"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "baskasina-destek",
+  "title": "Afetzedeye psikolojik destek",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Afetzedeler için psikolojik ilkyardım aşağıdaki şekilde özetlenebilir: Destek verin : Konuşun.",
+   "Dinleyin : Afetzedenin söylediklerini dinleyin.",
+   "Sempati gösterin : Afetzedelerin duygularının normal olduğunu belirtin.",
+   "Güven verin : Afetzedelerin şahsi bilgilerini başkalarına aktarmayın."
+  ],
+  "questions": [
+   "depremzede birine nasıl destek olabilirim",
+   "travma yaşayan birine ne söylemeliyim",
+   "psikolojik ilk yardım nedir",
+   "yakınını kaybeden birine nasıl yardım ederim",
+   "korkmuş bir komşumu nasıl sakinleştiririm"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "hasar-tespiti",
+  "title": "Hasar tespiti ve itiraz",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Hasar tespit, meydana gelen deprem, sel, yangın vb. afetlerin binaya verdiği hasarın gözlemsel olarak değerlendirilerek, hasarsız, az, BULMUYORSAM İTİRAZ HAKKIM VAR MI?: orta, ağır/yıkık olarak sınıflandırılması işlemi olup, afet sonrasında gerçekleştirilecek olan acil yardım, kira yardımı, hak sahipliği ve yer seçimine esas teşkil eden hazırlık mahiyetinde işlemdir.",
+   "Hasar Tespiti binanın daha sonra meydana gelecek herhangi bir afet (örneğin deprem sonrası artçı şok) karşısındaki dayanıklılık veya sağlamlık değerlendirmesi değildir.",
+   "Şehir merkezlerinde, il afet ve acil durum müdürlükleri ile çevre ve şehircilik il müdürlüklerine doğrudan başvuru yapılabileceği gibi, ilçe, belde ve köylerde kaymakamlıklara da dilekçeyle başvuru yapılabilir.",
+   "Açıklanan sonuçlara, askıya çıktığı gün itibari ile 30 günlük yasal sürede itiraz edilebilir.",
+   "30 Günlük yasal ilan süresi içinde şehir merkezlerinde Çevre ve Şehircilik İl Müdürlüklerine doğrudan başvuru yapılabileceği gibi, ilçe, belde ve köylerde Kaymakamlıklara da dilekçeyle başvuru yapılabilir."
+  ],
+  "questions": [
+   "hasar tespiti için nereye başvurmalıyım",
+   "evimin hasar tespiti nasıl yapılır",
+   "hasar tespit sonucuna itiraz edebilir miyim",
+   "hasar tespiti ne demek",
+   "binama hasar tespiti yaptırmak istiyorum"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "tuvalet-hijyen",
+  "title": "Afet sonrası tuvalet ve hijyen",
+  "situation": "deprem sonrasında",
+  "sentences": [
+   "Tuvaletin yeri barınılan alanın uzağında kalmalıdır.",
+   "Tuvaletler kesinlikle su kaynaklarına karışabilecek yerlere kurulmamalı, söz konusu kaynaklara en az 30 m mesafede olmalıdır.",
+   "Bu tip tuvaletlerin temizliği dışkının kazılan çukurdan çıkan toprakla örtülmesiyle yapılır.",
+   "Ayrıca tuvaletin içinde de temizlik amaçlı su ve mümkünse dezenfektan bulunmalıdır.",
+   "El yıkama için normal sabun, deterjan veya mikrop öldürücü sabunlar kullanılabilir."
+  ],
+  "questions": [
+   "depremden sonra tuvalet ihtiyacı nasıl karşılanır",
+   "geçici tuvalet nasıl yapılır",
+   "afet sonrası hijyen için ne yapmalıyım",
+   "el yıkamak için ne kullanmalıyım",
+   "çadır kentte temizlik nasıl sağlanır"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "destek-agi",
+  "title": "Destek ağı",
+  "situation": "hazırlık",
+  "sentences": [
+   "Destek ağı, engelli bir kişinin bir deprem anında ve sonrasında yardım alabileceği kişilerden oluşur.",
+   "Bu kişilerin kimler olabileceği aşağıda belirtilmiştir: Aile/akraba/arkadaş; Komşular; Muhtarlık/resmi görevliler; Yerel afet gönüllüleri; Yaşadığımız, okuduğumuz veya çalıştığımız yerdeki görevliler Engelli kişi için depreme hazırlık çalışmaları kapsamında mutlaka kendi yakın çevresindeki tanıdıklarıyla böyle bir ağ oluşturulmalıdır",
+   "Engelli bireyin ve ailesinin destek grubundaki kişilerle birlikte bir acil durum planı yapması gereklidir.",
+   "Bütün bunlar için depreme hazırlık çalışmaları kapsamında mutlaka yakın çevrenizdeki tanıdıklarınızla bir destek ağı oluşturmalısınız."
+  ],
+  "questions": [
+   "destek grubu ne demek",
+   "afette yardım edecek kişileri nasıl belirlerim",
+   "engelli birey için yardım edecek kişiler nasıl seçilir",
+   "komşularla nasıl bir yardım planı yapabilirim"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ },
+ {
+  "id": "ilk-72-saat",
+  "title": "İlk 72 saat",
+  "situation": "hazırlık",
+  "sentences": [
+   "Unutmayın ki, 72 saat veya daha uzun bir süre yalnız başınıza kalabilirsiniz.",
+   "Hiçbir yerden yardım almaksızın en az 72 saat (3 gün) boyunca kendi başınıza hayatta kalma mücadelesi vermek için yiyecek ve suyunuzu da hazırlayın.",
+   "Bu durumda profesyonel ekipler, afet bölgesine ulaşım saatler aldığı için anında müdahale gerçekleştiremez.",
+   "Birey ve ailelerin işte böyle durumlar için afetlere önceden hazırlanmış olması gerekir."
+  ],
+  "questions": [
+   "ilk 72 saat neden önemli",
+   "depremden sonra yardım ne zaman gelir",
+   "afetten sonra kaç gün kendi başımıza kalabiliriz",
+   "72 saat hazırlığı ne demek"
+  ],
+  "status": "taslak: Claude, 7 Aralık 2026; uzman onayı bekliyor"
+ }
+]
